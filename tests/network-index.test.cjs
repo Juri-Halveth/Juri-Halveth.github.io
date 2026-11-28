@@ -80,6 +80,34 @@ test('a newer HEAD cannot inherit the old reviewed README description or test cl
   assert.equal(old.historical, true); assert.equal(old.freshness.state, 'OLDER_REVIEWED_REVISION');
   assert.equal(require('../data/site-catalog.json').source_date, '2026-11-02');
 });
+test('the known Cannon name and localized descriptions reach the same public module', async () => {
+  const {searchNetwork} = await import('../network-search.mjs');
+  const {search, network} = makeNetworkIndex(root);
+  const id = 'module:halveth-scarlet:singularity-cannon';
+  const url = 'https://juri-halveth.github.io/halveth-scarlet/forschung/singularity-cannon/';
+  for (const query of ['Singularity Cannon', 'singularity-cannon', 'Kanone', 'Attraktor', 'Attractors', 'Аттракторы', 'Unreal II']) {
+    const result = searchNetwork(search, query, {kinds: ['module']})[0];
+    assert.equal(result?.id, id, query);
+    assert.equal(result.url, url, query);
+    assert.equal(result.repositoryId, 'repo:juri-halveth/halveth-scarlet');
+    assert.equal(result.historical, false);
+    assert.equal(result.editorialState, 'CURRENT');
+  }
+  assert.ok(network.entries.some(entry => entry.id === id && entry.url === url));
+  assert.ok(network.relations.some(edge => edge.to === id && edge.from === 'repo:juri-halveth/halveth-scarlet'));
+});
+test('Cannon does not stay discoverable when its repository leaves the public inventory', async t => {
+  const {searchNetwork} = await import('../network-search.mjs');
+  const temporary = fixture(t), value = structuredClone(inventory);
+  const removedId = 'repo:juri-halveth/halveth-scarlet';
+  value.repositories = value.repositories.filter(repo => repo.repositoryId !== removedId);
+  for (const repo of value.repositories) repo.readme.mentionedRepositories = repo.readme.mentionedRepositories.filter(name => name !== 'halveth-scarlet');
+  saveInventory(temporary, value);
+  const {search, network} = makeNetworkIndex(temporary);
+  assert.deepEqual(searchNetwork(search, 'Singularity Cannon'), []);
+  assert.ok(!network.entries.some(entry => entry.repositoryId === removedId));
+  assert.ok(!network.relations.some(edge => edge.from === removedId || edge.to === removedId));
+});
 test('repositories removed from the public census cannot persist as active documents or graph endpoints', t => {
   const temporary = fixture(t), value = structuredClone(inventory);
   const removed = value.repositories.find(repo => repo.name === 'console-only');

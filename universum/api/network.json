@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "7120902a3f32db24d127ba13372a3231567ac36416484a2de3b68db2dd196ef4",
+  "revision": "e015eb53e74a2455842b9325e25406719479a61df72c241c299989ffb4fff11c",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -51,15 +51,15 @@
     "catalogEntries": 18,
     "catalogProjectEntries": 16,
     "portfolioCards": 13,
-    "documents": 72,
-    "currentSearchDocuments": 29,
+    "documents": 73,
+    "currentSearchDocuments": 30,
     "historicalDocuments": 40,
     "defaultHiddenDocuments": 43,
     "withdrawnRepositoryEntries": 3,
     "uncataloguedPublicRepositories": 5,
-    "modules": 4,
+    "modules": 5,
     "independentSites": 5,
-    "relations": 36
+    "relations": 37
   },
   "sources": [
     {
@@ -84,7 +84,7 @@
     },
     {
       "path": "data/network-entries.json",
-      "sha256": "33b27fb3b4282efc32abbac406059c5895d4a4f7610e21e474f9303196dfd2ee",
+      "sha256": "a50cbb7512566ebf86247979654387fec52b65699c11424072ffec7b99509238",
       "role": "REVIEWED_ADDITIVE_PUBLIC_ENTRIES"
     },
     {
@@ -116,7 +116,7 @@
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "21bec5ad6c34114cd68865c0d475e9bf013dc92969e5c1af7b3445caba2e960a",
+    "sha256": "ee08543273e53a4b87a0e030c983d7a423d86adb4a51403a5da2bca9ccd81da7",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [
@@ -799,6 +799,23 @@
       }
     },
     {
+      "id": "module:halveth-scarlet:singularity-cannon",
+      "kind": "module",
+      "repositoryId": "repo:juri-halveth/halveth-scarlet",
+      "title": {
+        "de": "Singularity Cannon · virtuelle Kanone und Attraktoren",
+        "en": "Singularity Cannon · virtual cannon and attractors",
+        "ru": "Singularity Cannon · виртуальная пушка и аттракторы"
+      },
+      "url": "https://juri-halveth.github.io/halveth-scarlet/forschung/singularity-cannon/",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-scarlet/blob/532fe0dcd6240c66f51163eb33ae098151037b78/forschung/singularity-cannon/README.md",
+        "revision": "532fe0dcd6240c66f51163eb33ae098151037b78",
+        "observedAt": "2026-11-28T18:45:47.460Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      }
+    },
+    {
       "id": "module:website:lichtpunkt",
       "kind": "module",
       "repositoryId": "repo:juri-halveth/juri-halveth.github.io",
@@ -959,6 +976,19 @@
         "url": "https://github.com/Juri-Halveth/console-only/blob/9fb4e0ec8d94ef464f369f0c1e70082b61a12732/README.md",
         "revision": "9fb4e0ec8d94ef464f369f0c1e70082b61a12732",
         "observedAt": "2026-11-17T22:22:49.772Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      },
+      "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
+    },
+    {
+      "id": "entry:module:halveth-scarlet:singularity-cannon",
+      "type": "PUBLIC_ENTRY_OF_REPOSITORY",
+      "from": "repo:juri-halveth/halveth-scarlet",
+      "to": "module:halveth-scarlet:singularity-cannon",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-scarlet/blob/532fe0dcd6240c66f51163eb33ae098151037b78/forschung/singularity-cannon/README.md",
+        "revision": "532fe0dcd6240c66f51163eb33ae098151037b78",
+        "observedAt": "2026-11-28T18:45:47.460Z",
         "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
       },
       "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
