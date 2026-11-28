@@ -238,8 +238,9 @@ Originalgespräche und lokale Journale sind nicht Teil dieser Webvorschau.
 
 `/suche/`, `/en/suche/` und `/ru/suche/` durchsuchen denselben öffentlichen
 Bestand. Die Eingabefelder in `/arbeiten/` und im Starship Lab zeigen
-zusätzlich Treffer aus diesem Index. KORRIDOT, die GG24-Zeitspur und der
-Lichtpunkt sind eigene Einstiege mit einer Repository-Zuordnung. Weitere
+zusätzlich Treffer aus diesem Index. KORRIDOT, die GG24-Zeitspur, der
+Lichtpunkt und die [Singularity Cannon](https://juri-halveth.github.io/halveth-scarlet/forschung/singularity-cannon/)
+sind eigene Einstiege mit einer Repository-Zuordnung. Weitere
 öffentliche Websites werden als getrennte Veröffentlichungen erfasst; eine
 gleiche Bezeichnung belegt keine gleiche Codeversion.
 

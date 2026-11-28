@@ -13,8 +13,8 @@ Stichworte. Der gemeinsame Abfragekern ist `network-search.mjs`.
 
 - Öffentliche Repository-Metadaten und beschreibende Auszüge aus dem README
   des beobachteten Standardbranch-HEADs.
-- Geprüfte zusätzliche Einstiege, darunter KORRIDOT, die GG24-Förder-Zeitspur
-  und der Lichtpunkt. Ein Moduleinstieg zählt nicht als weiteres Repository
+- Geprüfte zusätzliche Einstiege, darunter KORRIDOT, die GG24-Förder-Zeitspur,
+  der Lichtpunkt und die Singularity Cannon. Ein Moduleinstieg zählt nicht als weiteres Repository
   oder als neue Portfolio-Karte.
 - Explizit geprüfte öffentliche Websites mit eigenem Beobachtungsdatum.
   Solche Sites erhalten ohne Nachweis keine Repository- oder Commitzuordnung.
@@ -26,6 +26,13 @@ Branches, Git-Historien, private Quellen, lokalen Journale oder Gesprächsarchiv
 Auch die vollständigen Inhalte externer Websites werden nicht eingelesen.
 Ein Begriff ohne Treffer bedeutet deshalb nur: kein Treffer in dieser
 ausgewiesenen Indexabdeckung. Das ist kein Beleg, dass die Arbeit nie existiert hat.
+
+Ein neuer oder umbenannter Moduleinstieg wird in `data/network-entries.json`
+mit seiner direkten Adresse, Repository-Zuordnung, geprüften Quellrevision und
+den bekannten Namen in `aliases` aufgenommen. Eine allgemeine Beschreibung
+wie „Attraktoren“ ersetzt den Produktnamen „Singularity Cannon“ nicht. Ein
+Regressionstest muss den bekannten Namen bis zum richtigen Moduleinstieg
+verfolgen; der automatische README-Kurzauszug allein erfasst Unterseiten nicht.
 
 Die drei redaktionell zurückgezogenen Spielpräsentationen bleiben aus der
 Standardauswahl und den aktuellen Portfolio-Karten ausgeschlossen. Ihre

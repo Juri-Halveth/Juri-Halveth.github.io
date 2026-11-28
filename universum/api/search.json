@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "7120902a3f32db24d127ba13372a3231567ac36416484a2de3b68db2dd196ef4",
+  "revision": "e015eb53e74a2455842b9325e25406719479a61df72c241c299989ffb4fff11c",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -51,15 +51,15 @@
     "catalogEntries": 18,
     "catalogProjectEntries": 16,
     "portfolioCards": 13,
-    "documents": 72,
-    "currentSearchDocuments": 29,
+    "documents": 73,
+    "currentSearchDocuments": 30,
     "historicalDocuments": 40,
     "defaultHiddenDocuments": 43,
     "withdrawnRepositoryEntries": 3,
     "uncataloguedPublicRepositories": 5,
-    "modules": 4,
+    "modules": 5,
     "independentSites": 5,
-    "relations": 36
+    "relations": 37
   },
   "documents": [
     {
@@ -788,6 +788,48 @@
       "freshness": {
         "state": "OLDER_REVIEWED_REVISION",
         "observedHead": "c09cbac93c78152c68a29347131814257bf0975f",
+        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
+      }
+    },
+    {
+      "id": "module:halveth-scarlet:singularity-cannon",
+      "repositoryId": "repo:juri-halveth/halveth-scarlet",
+      "kind": "module",
+      "title": {
+        "de": "Singularity Cannon · virtuelle Kanone und Attraktoren",
+        "en": "Singularity Cannon · virtual cannon and attractors",
+        "ru": "Singularity Cannon · виртуальная пушка и аттракторы"
+      },
+      "summary": {
+        "de": "Ein langsames Projektil lenkt Partikel und Objekte ab; Schüsse lassen sich zurücknehmen. Eigenständige Spielsimulation mit projizierter Tiefe und Offline-Paket. Keine Berechnung relativistischer Gravitation.",
+        "en": "A slow projectile deflects particles and objects; shots can be undone. An original game simulation with projected depth and an offline package. It does not compute relativistic gravity.",
+        "ru": "Медленный снаряд отклоняет частицы и объекты; выстрелы можно отменять. Самостоятельная игровая симуляция с проекцией глубины и офлайн-пакетом. Релятивистская гравитация не рассчитывается."
+      },
+      "url": "https://juri-halveth.github.io/halveth-scarlet/forschung/singularity-cannon/",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-scarlet/blob/532fe0dcd6240c66f51163eb33ae098151037b78/forschung/singularity-cannon/README.md",
+        "revision": "532fe0dcd6240c66f51163eb33ae098151037b78",
+        "observedAt": "2026-11-28T18:45:47.460Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      },
+      "aliases": [
+        "Singularity Cannon",
+        "singularity-cannon",
+        "SCARLET Cannon",
+        "Kanone",
+        "Singularitätskanone",
+        "Attraktoren",
+        "Attractors",
+        "Аттракторы",
+        "Пушка"
+      ],
+      "text": "Singularity Cannon virtuelle Kanone Attraktoren Partikel Projektil Spielsimulation Schwarzes Loch black hole чёрная дыра WebGL Canvas Rücknahme Undo Offline-Paket Unreal II inspiriertes Motiv ohne Originaldateien des Spiels",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": [],
+      "freshness": {
+        "state": "OLDER_REVIEWED_REVISION",
+        "observedHead": "f4aa107a0fc73906c16442d11214d37f34e4f78b",
         "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
       }
     },

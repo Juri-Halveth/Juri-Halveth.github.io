@@ -142,6 +142,43 @@
       "historical": false,
       "editorialState": "CURRENT",
       "relatedRepositoryIds": []
+    },
+    {
+      "id": "module:halveth-scarlet:singularity-cannon",
+      "repositoryId": "repo:juri-halveth/halveth-scarlet",
+      "kind": "module",
+      "title": {
+        "de": "Singularity Cannon · virtuelle Kanone und Attraktoren",
+        "en": "Singularity Cannon · virtual cannon and attractors",
+        "ru": "Singularity Cannon · виртуальная пушка и аттракторы"
+      },
+      "summary": {
+        "de": "Ein langsames Projektil lenkt Partikel und Objekte ab; Schüsse lassen sich zurücknehmen. Eigenständige Spielsimulation mit projizierter Tiefe und Offline-Paket. Keine Berechnung relativistischer Gravitation.",
+        "en": "A slow projectile deflects particles and objects; shots can be undone. An original game simulation with projected depth and an offline package. It does not compute relativistic gravity.",
+        "ru": "Медленный снаряд отклоняет частицы и объекты; выстрелы можно отменять. Самостоятельная игровая симуляция с проекцией глубины и офлайн-пакетом. Релятивистская гравитация не рассчитывается."
+      },
+      "url": "https://juri-halveth.github.io/halveth-scarlet/forschung/singularity-cannon/",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-scarlet/blob/532fe0dcd6240c66f51163eb33ae098151037b78/forschung/singularity-cannon/README.md",
+        "revision": "532fe0dcd6240c66f51163eb33ae098151037b78",
+        "observedAt": "2026-11-28T18:45:47.460Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      },
+      "aliases": [
+        "Singularity Cannon",
+        "singularity-cannon",
+        "SCARLET Cannon",
+        "Kanone",
+        "Singularitätskanone",
+        "Attraktoren",
+        "Attractors",
+        "Аттракторы",
+        "Пушка"
+      ],
+      "text": "Singularity Cannon virtuelle Kanone Attraktoren Partikel Projektil Spielsimulation Schwarzes Loch black hole чёрная дыра WebGL Canvas Rücknahme Undo Offline-Paket Unreal II inspiriertes Motiv ohne Originaldateien des Spiels",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": []
     }
   ],
   "sharedSources": [

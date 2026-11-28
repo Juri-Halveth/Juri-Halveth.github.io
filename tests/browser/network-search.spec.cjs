@@ -1,6 +1,16 @@
 'use strict';
 const {test,expect}=require('@playwright/test');
 
+test('the Cannon name opens its public module in every search language', async({page})=>{
+ for(const [prefix,query] of [['','Kanone'],['en/','Singularity Cannon'],['ru/','Аттракторы']]){
+  await page.goto('/'+prefix+'suche/?q='+encodeURIComponent(query));
+  const result=page.locator('[data-network-id="module:halveth-scarlet:singularity-cannon"]');
+  await expect(result).toBeVisible();
+  await expect(result.locator('h3 a')).toHaveAttribute('href','https://juri-halveth.github.io/halveth-scarlet/forschung/singularity-cannon/');
+  await expect(result).toContainText('Singularity Cannon');
+ }
+});
+
 test('public network search connects GG24, Lichtpunkt and external sites from a shareable URL',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/suche/?q=GG24');
