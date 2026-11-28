@@ -108,6 +108,29 @@ test('Cannon does not stay discoverable when its repository leaves the public in
   assert.ok(!network.entries.some(entry => entry.repositoryId === removedId));
   assert.ok(!network.relations.some(edge => edge.from === removedId || edge.to === removedId));
 });
+test('public network views are discoverable by their own names and keep their source-only scope', async () => {
+  const {searchNetwork} = await import('../network-search.mjs');
+  const {search, network} = makeNetworkIndex(root);
+  const views = [
+    {id: 'module:website:fadennetz', url: 'https://juri-halveth.github.io/universum/faden/', names: ['Fadennetz', 'Quellnetz', 'Verbindungen', 'source relations', 'связи источников']},
+    {id: 'module:website:netzsuche', url: 'https://juri-halveth.github.io/suche/', names: ['Netzsuche', 'Netz durchsuchen', 'public network search', 'поиск проектов']}
+  ];
+  for (const view of views) {
+    for (const includeArchive of [false, true]) for (const query of view.names) {
+      const result = searchNetwork(search, query, {includeArchive})[0];
+      assert.equal(result?.id, view.id, query);
+      assert.equal(result.url, view.url, query);
+      assert.equal(result.repositoryId, 'repo:juri-halveth/juri-halveth.github.io');
+      assert.equal(result.editorialState, 'CURRENT');
+      assert.equal(result.historical, false);
+    }
+    assert.ok(network.entries.some(entry => entry.id === view.id && entry.url === view.url));
+    assert.ok(network.relations.some(edge => edge.to === view.id && edge.from === 'repo:juri-halveth/juri-halveth.github.io' && edge.type === 'PUBLIC_ENTRY_OF_REPOSITORY'));
+  }
+  assert.ok(searchNetwork(search, 'Netz').some(doc => doc.id === views[0].id));
+  assert.equal(network.coverage.runtimeVerified, false);
+  assert.equal(network.counts.repositories, inventory.repositories.length);
+});
 test('repositories removed from the public census cannot persist as active documents or graph endpoints', t => {
   const temporary = fixture(t), value = structuredClone(inventory);
   const removed = value.repositories.find(repo => repo.name === 'console-only');
