@@ -4,6 +4,73 @@
   "coverage": "Reviewed additive public entry points. Modules are not additional repositories or portfolio cards.",
   "documents": [
     {
+      "id": "module:website:fadennetz",
+      "repositoryId": "repo:juri-halveth/juri-halveth.github.io",
+      "kind": "module",
+      "title": {
+        "de": "Fadennetz · öffentliche Quellbeziehungen",
+        "en": "Fadennetz · public source relations",
+        "ru": "Fadennetz · публичные связи источников"
+      },
+      "summary": {
+        "de": "Öffentliche Repositories und Module als bewegliches Netz oder Liste öffnen. Fäden zeigen README-Verweise, zugehörige Module und gleiche Quellbytes; sie zeigen keine laufenden Programmverbindungen.",
+        "en": "Open public repositories and modules in a moving graph or a list. Edges identify README links, repository modules and identical source bytes; they do not show running program connections.",
+        "ru": "Открывайте публичные репозитории и модули в виде графа или списка. Линии показывают ссылки README, принадлежность модулей и совпадающие байты исходников, а не соединения работающих программ."
+      },
+      "url": "https://juri-halveth.github.io/universum/faden/",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/b1a4ba7459d405cf6809da8b1b3717d283d141b7/universum/faden/index.html",
+        "revision": "b1a4ba7459d405cf6809da8b1b3717d283d141b7",
+        "observedAt": "2026-11-28T22:43:27.214Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      },
+      "aliases": [
+        "Fadennetz",
+        "Faden-Netz",
+        "HALVETH Netz",
+        "Quellnetz",
+        "Verbindungen",
+        "source relations",
+        "связи источников"
+      ],
+      "text": "Fadennetz öffentliches Netz Quellnetz Verbindungen öffentliche Repositories Module README Quellenbeziehungen Herkunft source relations graph связи источников",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": []
+    },
+    {
+      "id": "module:website:netzsuche",
+      "repositoryId": "repo:juri-halveth/juri-halveth.github.io",
+      "kind": "module",
+      "title": {
+        "de": "Netzsuche · öffentliche Projekte finden",
+        "en": "Netzsuche · public network search",
+        "ru": "Netzsuche · поиск публичных проектов"
+      },
+      "summary": {
+        "de": "Öffentliche Projekte, Module und ausgewählte Websites über Namen und Beschreibungen finden. Die Suche verwendet README-Auszüge und geprüfte Einstiege; private Quellen, lokale Journale und vollständige Dateiinhalte gehören nicht zum Index.",
+        "en": "Find public projects, modules and selected websites by name and description. Search uses README excerpts and reviewed entry points; private sources, local journals and full file contents are outside its index.",
+        "ru": "Находите публичные проекты, модули и выбранные сайты по именам и описаниям. Поиск использует выдержки README и проверенные входы; приватные источники, локальные журналы и полные тексты файлов не индексируются."
+      },
+      "url": "https://juri-halveth.github.io/suche/",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/b1a4ba7459d405cf6809da8b1b3717d283d141b7/DATA-NETWORK.md",
+        "revision": "b1a4ba7459d405cf6809da8b1b3717d283d141b7",
+        "observedAt": "2026-11-28T22:43:27.214Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      },
+      "aliases": [
+        "Netzsuche",
+        "Netz durchsuchen",
+        "public network search",
+        "поиск проектов"
+      ],
+      "text": "Netzsuche Netz durchsuchen öffentliche Projekte finden Module Aliasse Quellenkatalog public network search поиск проектов",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": []
+    },
+    {
       "id": "module:console-only:korridot",
       "repositoryId": "repo:juri-halveth/console-only",
       "kind": "module",

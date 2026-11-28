@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "e015eb53e74a2455842b9325e25406719479a61df72c241c299989ffb4fff11c",
+  "revision": "fa63314926d9ead88367b7777176e8951b89bd0c04613558efa0f27fc41335d8",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -51,15 +51,15 @@
     "catalogEntries": 18,
     "catalogProjectEntries": 16,
     "portfolioCards": 13,
-    "documents": 73,
-    "currentSearchDocuments": 30,
+    "documents": 75,
+    "currentSearchDocuments": 32,
     "historicalDocuments": 40,
     "defaultHiddenDocuments": 43,
     "withdrawnRepositoryEntries": 3,
     "uncataloguedPublicRepositories": 5,
-    "modules": 5,
+    "modules": 7,
     "independentSites": 5,
-    "relations": 37
+    "relations": 39
   },
   "sources": [
     {
@@ -84,7 +84,7 @@
     },
     {
       "path": "data/network-entries.json",
-      "sha256": "a50cbb7512566ebf86247979654387fec52b65699c11424072ffec7b99509238",
+      "sha256": "17a8e9cb71a820313b5bc2553e597d214fa70282200edd0d02eef1a775bc2b8c",
       "role": "REVIEWED_ADDITIVE_PUBLIC_ENTRIES"
     },
     {
@@ -116,7 +116,7 @@
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "ee08543273e53a4b87a0e030c983d7a423d86adb4a51403a5da2bca9ccd81da7",
+    "sha256": "366ab875d2353c8702df91d1f91205fba358fa2d4b4062a85861a690c263e70c",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [
@@ -816,6 +816,23 @@
       }
     },
     {
+      "id": "module:website:fadennetz",
+      "kind": "module",
+      "repositoryId": "repo:juri-halveth/juri-halveth.github.io",
+      "title": {
+        "de": "Fadennetz · öffentliche Quellbeziehungen",
+        "en": "Fadennetz · public source relations",
+        "ru": "Fadennetz · публичные связи источников"
+      },
+      "url": "https://juri-halveth.github.io/universum/faden/",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/b1a4ba7459d405cf6809da8b1b3717d283d141b7/universum/faden/index.html",
+        "revision": "b1a4ba7459d405cf6809da8b1b3717d283d141b7",
+        "observedAt": "2026-11-28T22:43:27.214Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      }
+    },
+    {
       "id": "module:website:lichtpunkt",
       "kind": "module",
       "repositoryId": "repo:juri-halveth/juri-halveth.github.io",
@@ -846,6 +863,23 @@
         "url": "https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/fdd654282227529548d3df45a21d80a08fbf4cda/universum/lucineta/index.html",
         "revision": "fdd654282227529548d3df45a21d80a08fbf4cda",
         "observedAt": "2026-11-27T22:27:48Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      }
+    },
+    {
+      "id": "module:website:netzsuche",
+      "kind": "module",
+      "repositoryId": "repo:juri-halveth/juri-halveth.github.io",
+      "title": {
+        "de": "Netzsuche · öffentliche Projekte finden",
+        "en": "Netzsuche · public network search",
+        "ru": "Netzsuche · поиск публичных проектов"
+      },
+      "url": "https://juri-halveth.github.io/suche/",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/b1a4ba7459d405cf6809da8b1b3717d283d141b7/DATA-NETWORK.md",
+        "revision": "b1a4ba7459d405cf6809da8b1b3717d283d141b7",
+        "observedAt": "2026-11-28T22:43:27.214Z",
         "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
       }
     },
@@ -994,6 +1028,19 @@
       "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
     },
     {
+      "id": "entry:module:website:fadennetz",
+      "type": "PUBLIC_ENTRY_OF_REPOSITORY",
+      "from": "repo:juri-halveth/juri-halveth.github.io",
+      "to": "module:website:fadennetz",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/b1a4ba7459d405cf6809da8b1b3717d283d141b7/universum/faden/index.html",
+        "revision": "b1a4ba7459d405cf6809da8b1b3717d283d141b7",
+        "observedAt": "2026-11-28T22:43:27.214Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      },
+      "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
+    },
+    {
       "id": "entry:module:website:lichtpunkt",
       "type": "PUBLIC_ENTRY_OF_REPOSITORY",
       "from": "repo:juri-halveth/juri-halveth.github.io",
@@ -1015,6 +1062,19 @@
         "url": "https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/fdd654282227529548d3df45a21d80a08fbf4cda/universum/lucineta/index.html",
         "revision": "fdd654282227529548d3df45a21d80a08fbf4cda",
         "observedAt": "2026-11-27T22:27:48Z",
+        "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      },
+      "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
+    },
+    {
+      "id": "entry:module:website:netzsuche",
+      "type": "PUBLIC_ENTRY_OF_REPOSITORY",
+      "from": "repo:juri-halveth/juri-halveth.github.io",
+      "to": "module:website:netzsuche",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/b1a4ba7459d405cf6809da8b1b3717d283d141b7/DATA-NETWORK.md",
+        "revision": "b1a4ba7459d405cf6809da8b1b3717d283d141b7",
+        "observedAt": "2026-11-28T22:43:27.214Z",
         "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
       },
       "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
