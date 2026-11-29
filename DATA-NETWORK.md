@@ -14,8 +14,11 @@ Stichworte. Der gemeinsame Abfragekern ist `network-search.mjs`.
 - Öffentliche Repository-Metadaten und beschreibende Auszüge aus dem README
   des beobachteten Standardbranch-HEADs.
 - Geprüfte zusätzliche Einstiege, darunter KORRIDOT, die GG24-Förder-Zeitspur,
-  der Lichtpunkt und die Singularity Cannon. Ein Moduleinstieg zählt nicht als weiteres Repository
-  oder als neue Portfolio-Karte.
+  der Lichtpunkt, die Singularity Cannon sowie die Quellmodule
+  `next-action-navigator`, `prediction-audit` und `preimage-audit` aus dem
+  Forschungslabor. Die letzten drei führen zu revisionsfesten GitHub-Quellen;
+  daraus folgt keine veröffentlichte Browserlaufzeit. Ein Moduleinstieg zählt
+  nicht als weiteres Repository oder als neue Portfolio-Karte.
 - Explizit geprüfte öffentliche Websites mit eigenem Beobachtungsdatum.
   Solche Sites erhalten ohne Nachweis keine Repository- oder Commitzuordnung.
 - Bei aktivierter Archivauswahl zusätzlich die früheren Katalogbeschreibungen,

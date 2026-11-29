@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "fa63314926d9ead88367b7777176e8951b89bd0c04613558efa0f27fc41335d8",
+  "revision": "45170d017851426120782e2215b97810de96ce0484c2682bda51cbae3db82423",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -51,15 +51,15 @@
     "catalogEntries": 18,
     "catalogProjectEntries": 16,
     "portfolioCards": 13,
-    "documents": 75,
-    "currentSearchDocuments": 32,
+    "documents": 78,
+    "currentSearchDocuments": 35,
     "historicalDocuments": 40,
     "defaultHiddenDocuments": 43,
     "withdrawnRepositoryEntries": 3,
     "uncataloguedPublicRepositories": 5,
-    "modules": 7,
+    "modules": 10,
     "independentSites": 5,
-    "relations": 39
+    "relations": 42
   },
   "documents": [
     {
@@ -792,6 +792,122 @@
       }
     },
     {
+      "id": "module:halveth-forschungslabor:next-action-navigator",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "kind": "module",
+      "title": {
+        "de": "Nächster-Schritt-Navigator",
+        "en": "Next Action Navigator",
+        "ru": "Навигатор следующего шага"
+      },
+      "summary": {
+        "de": "Vier lokale Arbeitswege führen von Gegenstand und Quelle über Gegenmodell und kleinste Prüfung zu einem endlichen Stand. Das GENESIS-Labor verlinkt den Navigator als getrennten Anschluss; die erreichbare Adresse zeigt den Quellordner.",
+        "en": "Four local work paths lead from object and source through a countermodel and smallest check to a finite snapshot. The GENESIS lab links the navigator as a separate module; this address opens its source directory.",
+        "ru": "Четыре локальных рабочих маршрута ведут от предмета и источника через контрмодель и минимальную проверку к конечному состоянию. Лаборатория GENESIS ссылается на отдельный модуль; адрес открывает каталог исходников."
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/tree/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator/README.md",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_ENTRY_NO_BROWSER_DEPLOYMENT_CLAIM"
+      },
+      "aliases": [
+        "next-action-navigator",
+        "Nächster-Schritt-Navigator",
+        "Next Action Navigator",
+        "Nächster Schritt",
+        "Was tun wir jetzt?",
+        "Навигатор следующего шага"
+      ],
+      "text": "next-action-navigator Nächster-Schritt-Navigator Next Action Navigator GENESIS Handoff Arbeitsweg Gegenmodell smallest check",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": [],
+      "freshness": {
+        "state": "DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY",
+        "observedHead": "8e6b49c78c5ed8fbdf5d5010e11b4040b9013fff",
+        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
+      }
+    },
+    {
+      "id": "module:halveth-forschungslabor:prediction-audit",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "kind": "module",
+      "title": {
+        "de": "GENESIS · Beobachtungsspiegel",
+        "en": "GENESIS · Prediction Audit",
+        "ru": "GENESIS · проверка предсказания"
+      },
+      "summary": {
+        "de": "Der Code fixiert eine Makro-Vorhersage vor der Auswertung und vergleicht sie mit drei synthetischen Kontrollfällen. Ein externes Messergebnis oder unabhängiger Zeuge ist damit nicht belegt.",
+        "en": "The code fixes a macro prediction before evaluation and compares it with three synthetic controls. It does not establish an external measurement or independent witness.",
+        "ru": "Код фиксирует макропредсказание до оценки и сравнивает его с тремя синтетическими контрольными случаями. Это не внешнее измерение и не независимый свидетель."
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_SYNTHETIC_MODEL_ONLY"
+      },
+      "aliases": [
+        "prediction-audit",
+        "Prediction Audit",
+        "Beobachtungsspiegel",
+        "GENESIS Vorhersage",
+        "проверка предсказания"
+      ],
+      "text": "GENESIS prediction-audit Beobachtungsspiegel Vorhersage Makroansicht synthetische Kontrollen prediction evaluation",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": [],
+      "freshness": {
+        "state": "DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY",
+        "observedHead": "8e6b49c78c5ed8fbdf5d5010e11b4040b9013fff",
+        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
+      }
+    },
+    {
+      "id": "module:halveth-forschungslabor:preimage-audit",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "kind": "module",
+      "title": {
+        "de": "GENESIS · Rückfaser und Residuum",
+        "en": "GENESIS · Preimage Audit",
+        "ru": "GENESIS · проверка прообразов"
+      },
+      "summary": {
+        "de": "Der Code zählt Vorzustände einer ausdrücklich aufgezählten Fünferfamilie und rekonstruiert sie mit einem Zwei-Bit-Residuum. Er ist keine Umkehrfunktion für das ganze GENESIS-System.",
+        "en": "The code counts preimages in an explicitly enumerated five-state family and reconstructs them with a two-bit residual. It is not an inverse for the full GENESIS system.",
+        "ru": "Код считает прообразы в явно перечисленном семействе из пяти состояний и восстанавливает их с помощью двухбитного остатка. Это не обратная функция для всей системы GENESIS."
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_FINITE_MODEL_ONLY"
+      },
+      "aliases": [
+        "preimage-audit",
+        "Preimage Audit",
+        "Rückfaser",
+        "GENESIS Rückweg",
+        "Residualcode",
+        "проверка прообразов"
+      ],
+      "text": "GENESIS preimage-audit Rückfaser Vorzustand Nachzustand Sättigung Residuum zwei Bit preimage",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": [],
+      "freshness": {
+        "state": "DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY",
+        "observedHead": "8e6b49c78c5ed8fbdf5d5010e11b4040b9013fff",
+        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
+      }
+    },
+    {
       "id": "module:halveth-scarlet:singularity-cannon",
       "repositoryId": "repo:juri-halveth/halveth-scarlet",
       "kind": "module",
@@ -828,7 +944,7 @@
       "editorialState": "CURRENT",
       "relatedRepositoryIds": [],
       "freshness": {
-        "state": "OLDER_REVIEWED_REVISION",
+        "state": "DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY",
         "observedHead": "f4aa107a0fc73906c16442d11214d37f34e4f78b",
         "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
       }
@@ -868,7 +984,7 @@
       "editorialState": "CURRENT",
       "relatedRepositoryIds": [],
       "freshness": {
-        "state": "OLDER_REVIEWED_REVISION",
+        "state": "DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY",
         "observedHead": "13672e980c0b41c6624c679e5b15449e7da0269c",
         "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
       }
@@ -947,7 +1063,7 @@
       "editorialState": "CURRENT",
       "relatedRepositoryIds": [],
       "freshness": {
-        "state": "OLDER_REVIEWED_REVISION",
+        "state": "DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY",
         "observedHead": "13672e980c0b41c6624c679e5b15449e7da0269c",
         "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
       }
@@ -984,7 +1100,7 @@
       "editorialState": "CURRENT",
       "relatedRepositoryIds": [],
       "freshness": {
-        "state": "OLDER_REVIEWED_REVISION",
+        "state": "DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY",
         "observedHead": "13672e980c0b41c6624c679e5b15449e7da0269c",
         "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
       }
@@ -1761,7 +1877,7 @@
       "historical": true,
       "editorialState": "ARCHIVE",
       "freshness": {
-        "state": "OLDER_REVIEWED_REVISION",
+        "state": "DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY",
         "observedHead": "939bf986e6064ba3c24f7d74957a4ac950912526",
         "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
       }

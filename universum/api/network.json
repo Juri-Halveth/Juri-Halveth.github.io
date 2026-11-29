@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "fa63314926d9ead88367b7777176e8951b89bd0c04613558efa0f27fc41335d8",
+  "revision": "45170d017851426120782e2215b97810de96ce0484c2682bda51cbae3db82423",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -51,15 +51,15 @@
     "catalogEntries": 18,
     "catalogProjectEntries": 16,
     "portfolioCards": 13,
-    "documents": 75,
-    "currentSearchDocuments": 32,
+    "documents": 78,
+    "currentSearchDocuments": 35,
     "historicalDocuments": 40,
     "defaultHiddenDocuments": 43,
     "withdrawnRepositoryEntries": 3,
     "uncataloguedPublicRepositories": 5,
-    "modules": 7,
+    "modules": 10,
     "independentSites": 5,
-    "relations": 39
+    "relations": 42
   },
   "sources": [
     {
@@ -84,7 +84,7 @@
     },
     {
       "path": "data/network-entries.json",
-      "sha256": "17a8e9cb71a820313b5bc2553e597d214fa70282200edd0d02eef1a775bc2b8c",
+      "sha256": "af619bad7e54e7ad3dc755d3dbf78c9a8a77e30fb3ae6e74f0d6eda56b9261a7",
       "role": "REVIEWED_ADDITIVE_PUBLIC_ENTRIES"
     },
     {
@@ -116,7 +116,7 @@
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "366ab875d2353c8702df91d1f91205fba358fa2d4b4062a85861a690c263e70c",
+    "sha256": "fabe2fe2e7f253f5e9fd77ae0c11ce7f9af101e1c4cc61cfea1df95b70e9ca06",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [
@@ -799,6 +799,57 @@
       }
     },
     {
+      "id": "module:halveth-forschungslabor:next-action-navigator",
+      "kind": "module",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "title": {
+        "de": "Nächster-Schritt-Navigator",
+        "en": "Next Action Navigator",
+        "ru": "Навигатор следующего шага"
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/tree/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator/README.md",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_ENTRY_NO_BROWSER_DEPLOYMENT_CLAIM"
+      }
+    },
+    {
+      "id": "module:halveth-forschungslabor:prediction-audit",
+      "kind": "module",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "title": {
+        "de": "GENESIS · Beobachtungsspiegel",
+        "en": "GENESIS · Prediction Audit",
+        "ru": "GENESIS · проверка предсказания"
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_SYNTHETIC_MODEL_ONLY"
+      }
+    },
+    {
+      "id": "module:halveth-forschungslabor:preimage-audit",
+      "kind": "module",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "title": {
+        "de": "GENESIS · Rückfaser und Residuum",
+        "en": "GENESIS · Preimage Audit",
+        "ru": "GENESIS · проверка прообразов"
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_FINITE_MODEL_ONLY"
+      }
+    },
+    {
       "id": "module:halveth-scarlet:singularity-cannon",
       "kind": "module",
       "repositoryId": "repo:juri-halveth/halveth-scarlet",
@@ -1011,6 +1062,45 @@
         "revision": "9fb4e0ec8d94ef464f369f0c1e70082b61a12732",
         "observedAt": "2026-11-17T22:22:49.772Z",
         "scope": "REVIEWED_PUBLIC_ENTRY_DESCRIPTION_NOT_RUNTIME_OR_SCIENTIFIC_PROOF"
+      },
+      "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
+    },
+    {
+      "id": "entry:module:halveth-forschungslabor:next-action-navigator",
+      "type": "PUBLIC_ENTRY_OF_REPOSITORY",
+      "from": "repo:juri-halveth/halveth-forschungslabor",
+      "to": "module:halveth-forschungslabor:next-action-navigator",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator/README.md",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_ENTRY_NO_BROWSER_DEPLOYMENT_CLAIM"
+      },
+      "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
+    },
+    {
+      "id": "entry:module:halveth-forschungslabor:prediction-audit",
+      "type": "PUBLIC_ENTRY_OF_REPOSITORY",
+      "from": "repo:juri-halveth/halveth-forschungslabor",
+      "to": "module:halveth-forschungslabor:prediction-audit",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_SYNTHETIC_MODEL_ONLY"
+      },
+      "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
+    },
+    {
+      "id": "entry:module:halveth-forschungslabor:preimage-audit",
+      "type": "PUBLIC_ENTRY_OF_REPOSITORY",
+      "from": "repo:juri-halveth/halveth-forschungslabor",
+      "to": "module:halveth-forschungslabor:preimage-audit",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_FINITE_MODEL_ONLY"
       },
       "claimCeiling": "REVIEWED_PUBLIC_NAVIGATION_ENTRY"
     },

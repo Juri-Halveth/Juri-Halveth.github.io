@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network-entries.v1",
-  "reviewedAt": "2026-11-27T15:26:02Z",
+  "reviewedAt": "2026-11-29T12:41:35Z",
   "coverage": "Reviewed additive public entry points. Modules are not additional repositories or portfolio cards.",
   "documents": [
     {
@@ -243,6 +243,107 @@
         "Пушка"
       ],
       "text": "Singularity Cannon virtuelle Kanone Attraktoren Partikel Projektil Spielsimulation Schwarzes Loch black hole чёрная дыра WebGL Canvas Rücknahme Undo Offline-Paket Unreal II inspiriertes Motiv ohne Originaldateien des Spiels",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": []
+    },
+    {
+      "id": "module:halveth-forschungslabor:next-action-navigator",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "kind": "module",
+      "title": {
+        "de": "Nächster-Schritt-Navigator",
+        "en": "Next Action Navigator",
+        "ru": "Навигатор следующего шага"
+      },
+      "summary": {
+        "de": "Vier lokale Arbeitswege führen von Gegenstand und Quelle über Gegenmodell und kleinste Prüfung zu einem endlichen Stand. Das GENESIS-Labor verlinkt den Navigator als getrennten Anschluss; die erreichbare Adresse zeigt den Quellordner.",
+        "en": "Four local work paths lead from object and source through a countermodel and smallest check to a finite snapshot. The GENESIS lab links the navigator as a separate module; this address opens its source directory.",
+        "ru": "Четыре локальных рабочих маршрута ведут от предмета и источника через контрмодель и минимальную проверку к конечному состоянию. Лаборатория GENESIS ссылается на отдельный модуль; адрес открывает каталог исходников."
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/tree/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator/README.md",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_ENTRY_NO_BROWSER_DEPLOYMENT_CLAIM"
+      },
+      "aliases": [
+        "next-action-navigator",
+        "Nächster-Schritt-Navigator",
+        "Next Action Navigator",
+        "Nächster Schritt",
+        "Was tun wir jetzt?",
+        "Навигатор следующего шага"
+      ],
+      "text": "next-action-navigator Nächster-Schritt-Navigator Next Action Navigator GENESIS Handoff Arbeitsweg Gegenmodell smallest check",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": []
+    },
+    {
+      "id": "module:halveth-forschungslabor:prediction-audit",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "kind": "module",
+      "title": {
+        "de": "GENESIS · Beobachtungsspiegel",
+        "en": "GENESIS · Prediction Audit",
+        "ru": "GENESIS · проверка предсказания"
+      },
+      "summary": {
+        "de": "Der Code fixiert eine Makro-Vorhersage vor der Auswertung und vergleicht sie mit drei synthetischen Kontrollfällen. Ein externes Messergebnis oder unabhängiger Zeuge ist damit nicht belegt.",
+        "en": "The code fixes a macro prediction before evaluation and compares it with three synthetic controls. It does not establish an external measurement or independent witness.",
+        "ru": "Код фиксирует макропредсказание до оценки и сравнивает его с тремя синтетическими контрольными случаями. Это не внешнее измерение и не независимый свидетель."
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_SYNTHETIC_MODEL_ONLY"
+      },
+      "aliases": [
+        "prediction-audit",
+        "Prediction Audit",
+        "Beobachtungsspiegel",
+        "GENESIS Vorhersage",
+        "проверка предсказания"
+      ],
+      "text": "GENESIS prediction-audit Beobachtungsspiegel Vorhersage Makroansicht synthetische Kontrollen prediction evaluation",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "relatedRepositoryIds": []
+    },
+    {
+      "id": "module:halveth-forschungslabor:preimage-audit",
+      "repositoryId": "repo:juri-halveth/halveth-forschungslabor",
+      "kind": "module",
+      "title": {
+        "de": "GENESIS · Rückfaser und Residuum",
+        "en": "GENESIS · Preimage Audit",
+        "ru": "GENESIS · проверка прообразов"
+      },
+      "summary": {
+        "de": "Der Code zählt Vorzustände einer ausdrücklich aufgezählten Fünferfamilie und rekonstruiert sie mit einem Zwei-Bit-Residuum. Er ist keine Umkehrfunktion für das ganze GENESIS-System.",
+        "en": "The code counts preimages in an explicitly enumerated five-state family and reconstructs them with a two-bit residual. It is not an inverse for the full GENESIS system.",
+        "ru": "Код считает прообразы в явно перечисленном семействе из пяти состояний и восстанавливает их с помощью двухбитного остатка. Это не обратная функция для всей системы GENESIS."
+      },
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
+      "source": {
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
+        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
+        "observedAt": "2026-11-29T12:41:35Z",
+        "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_FINITE_MODEL_ONLY"
+      },
+      "aliases": [
+        "preimage-audit",
+        "Preimage Audit",
+        "Rückfaser",
+        "GENESIS Rückweg",
+        "Residualcode",
+        "проверка прообразов"
+      ],
+      "text": "GENESIS preimage-audit Rückfaser Vorzustand Nachzustand Sättigung Residuum zwei Bit preimage",
       "historical": false,
       "editorialState": "CURRENT",
       "relatedRepositoryIds": []
