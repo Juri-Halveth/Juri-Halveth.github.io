@@ -22,6 +22,21 @@ Die Gegenprobe verlangt:
 3. Gleicher Seed und gleiches Portalverhalten -> reproduzierbarer Verlauf.
 4. Portal später schließen -> spätere gegenseitige Signale enden, die bereits entstandene Geschichte wird nicht zurückgedreht.
 
+## Getrennter 3×3-Versuch T− / T+
+
+`tminus-tplus.mjs` ist ein reiner, synthetischer Modellkern neben dem 22×16-Browserlab. Er enumeriert alle 512 binären 3×3-Anfangszustände mit B3/S23 und **bei jedem Schritt dauerhaft totem Außenraum**. T− filtert die zu t1 passenden Vorgänger und die t0-Beobachtung; T+ berechnet für die verbleibenden Zustände eine festgelegte t2-Zielzelle. Der Kern zeigt die vollständige Kandidatenmenge, ein Gegenbeispielpaar bei Zielkonflikt und eine Tabelle aller neun t0-Zellen. Bereits bekannte Zellen sind als nicht erneut verfügbare Probe markiert.
+
+Die einzige zusätzliche Probe ist das Lesen **einer** zuvor bei t0 verdeckt aufgezeichneten Zelle bei t1. Der Auswerter erhält vor der Wahl weder den Archivzustand noch den Messwert. Die Auswahl minimiert die exakte Zahl der Fehler einer optimalen binären Mehrheitsentscheidung **unter der ausdrücklich synthetischen Gleichverteilung über die kompatiblen Anfangszustände**. Strukturzahlen zu nicht getrennten Gegenpaaren brauchen keine Verteilung. Eine Zellablesung ist eine Beobachtung und keine Steuerung; auch die gewählte Probe kann die Zielantwort mehrdeutig lassen.
+
+In diesem ersten Kern gibt es keine Eingabeaktion und keine Störung. Robuste Steuerung, verrauschte Sensoren, gespeicherte Gegenbeispiele und Geschwindigkeitsvergleiche mit anderen Verfahren sind spätere getrennte Fragen.
+
+```sh
+node --test tests/lucineta-tminus-tplus.test.cjs
+node tools/run-lucineta-tminus-tplus.cjs --out ergebnis.json
+```
+
+Der zweite Befehl schreibt nur dann eine Datei, wenn der Pfad noch nicht existiert. Die JSON-Ausgabe bindet Modellversion, lokalen Quellstand und Abfragezeit; sie behauptet keinen aktuellen Zustand einer externen Website. Das Test-Orakel verwendet eine unabhängige 2D-Implementierung. Für diesen kleinen vollständigen Raum ist kein Timeout nötig. Es gibt keinen behaupteten allgemeinen Geschwindigkeitsvorteil oder physikalischen Rückwärtsflug.
+
 ## Bedeutung der Namen
 
 - **LUCINET**: Konstruktionsperspektive, die etwas nach Regeln baut.
