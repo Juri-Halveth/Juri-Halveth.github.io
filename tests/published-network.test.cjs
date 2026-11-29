@@ -39,7 +39,7 @@ test('published readback binds exact files and all known network-view names to t
   }});
   assert.equal(result.files, 10);
   assert.equal(result.urls, 20);
-  assert.equal(result.views, 2);
+  assert.equal(result.views, 5);
   assert.ok(result.queries >= 18);
   assert.equal(manifest.inventoryObservedAt, JSON.parse(fs.readFileSync(path.join(root, 'universum/api/network.json'))).observedAt);
   for (const item of manifest.files) {
@@ -113,7 +113,7 @@ test('readback retries an older Pages byte state and accepts the exact tested st
   });
   const result = await verifyPublished(manifest, url, {attempts: 2, delayMs: 0, sleep: async () => {}});
   assert.equal(searchReads, 4);
-  assert.equal(result.views, 2);
+  assert.equal(result.views, 5);
 });
 
 test('each retry escapes a URL-bound stale Pages cache', async t => {
@@ -126,7 +126,7 @@ test('each retry escapes a URL-bound stale Pages cache', async t => {
     return cache.get(request.url);
   });
   const result = await verifyPublished(manifest, url, {attempts: 2, delayMs: 0, sleep: async () => {}});
-  assert.equal(result.views, 2);
+  assert.equal(result.views, 5);
   assert.equal(searchUrls.length, 2);
   assert.notEqual(searchUrls[0], searchUrls[1]);
   assert.match(searchUrls[0], /network_check=[a-f0-9]{12}-1/);

@@ -18,7 +18,13 @@ const STATIC_FILES = [
   ['suche/index.html', 'suche/'],
   ['universum/faden/index.html', 'universum/faden/']
 ];
-const IDS = ['module:website:fadennetz', 'module:website:netzsuche'];
+const IDS = [
+  'module:website:fadennetz',
+  'module:website:netzsuche',
+  'module:halveth-forschungslabor:next-action-navigator',
+  'module:halveth-forschungslabor:prediction-audit',
+  'module:halveth-forschungslabor:preimage-audit'
+];
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 // Read the URLs actually used by the Fadennetz page, including their version
@@ -65,7 +71,9 @@ function makeManifest(root = ROOT) {
     if (!entry || !Array.isArray(entry.aliases) || entry.aliases.length === 0) throw Error(`Missing public network view: ${id}`);
     const url = new URL(entry.url);
     if (url.protocol !== 'https:' || url.username || url.password) throw Error(`Invalid public view URL: ${id}`);
-    return {id, url: url.href, names: [...new Set([...Object.values(entry.title), ...entry.aliases])]};
+    if (typeof entry.repositoryId !== 'string' || !entry.repositoryId.startsWith('repo:')) throw Error(`Missing source repository for ${id}`);
+    return {id, url: url.href, repositoryId: entry.repositoryId,
+      names: [...new Set([...Object.values(entry.title), ...entry.aliases])]};
   });
   return {
     schema: SCHEMA,
@@ -88,7 +96,9 @@ function parseManifest(encoded) {
   }
   for (let i = 0; i < IDS.length; i++) {
     const item = value.views[i];
-    if (item.id !== IDS[i] || typeof item.url !== 'string' || !Array.isArray(item.names) || item.names.length === 0 || item.names.some(name => typeof name !== 'string' || !name.trim())) throw Error(`Build manifest view mismatch: ${i}`);
+    if (item.id !== IDS[i] || typeof item.url !== 'string' || typeof item.repositoryId !== 'string' ||
+        !item.repositoryId.startsWith('repo:') || !Array.isArray(item.names) || item.names.length === 0 ||
+        item.names.some(name => typeof name !== 'string' || !name.trim())) throw Error(`Build manifest view mismatch: ${i}`);
   }
   return value;
 }
@@ -156,8 +166,8 @@ async function verifyPublished(manifest, siteUrl, {fetchImpl = fetch, attempts =
       const result = searchNetwork(index, query, {includeArchive})[0];
       if (result?.id !== view.id || result.url !== view.url) throw Error(`Published search target mismatch for ${JSON.stringify(query)}`);
     }
-    if (!network.entries.some(entry => entry.id === view.id && entry.url === view.url)) throw Error(`Published graph entry missing: ${view.id}`);
-    if (!network.relations.some(relation => relation.from === 'repo:juri-halveth/juri-halveth.github.io' && relation.to === view.id && relation.type === 'PUBLIC_ENTRY_OF_REPOSITORY')) throw Error(`Published graph relation missing: ${view.id}`);
+    if (!network.entries.some(entry => entry.id === view.id && entry.url === view.url && entry.repositoryId === view.repositoryId)) throw Error(`Published graph entry missing: ${view.id}`);
+    if (!network.relations.some(relation => relation.from === view.repositoryId && relation.to === view.id && relation.type === 'PUBLIC_ENTRY_OF_REPOSITORY')) throw Error(`Published graph relation missing: ${view.id}`);
   }
   if (network.coverage?.runtimeVerified !== false) throw Error('Unexpected runtime coverage claim');
   return {files: manifest.files.length, urls: manifest.files.length * 2, views: manifest.views.length, queries: manifest.views.reduce((sum, view) => sum + view.names.length * 2, 0), repositories: network.counts.repositories, relations: network.counts.relations};
