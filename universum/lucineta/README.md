@@ -33,9 +33,12 @@ In diesem ersten Kern gibt es keine Eingabeaktion und keine Störung. Robuste St
 ```sh
 node --test tests/lucineta-tminus-tplus.test.cjs
 node tools/run-lucineta-tminus-tplus.cjs --out ergebnis.json
+node tools/render-lucineta-table.cjs --out probetabelle.md
 ```
 
 Der zweite Befehl schreibt nur dann eine Datei, wenn der Pfad noch nicht existiert. Die JSON-Ausgabe bindet Modellversion, lokalen Quellstand und Abfragezeit; sie behauptet keinen aktuellen Zustand einer externen Website. Das Test-Orakel verwendet eine unabhängige 2D-Implementierung. Für diesen kleinen vollständigen Raum ist kein Timeout nötig. Es gibt keinen behaupteten allgemeinen Geschwindigkeitsvorteil oder physikalischen Rückwärtsflug.
+
+Die dritte Ausgabe stellt **jede mögliche Antwort beider verfügbaren Probenzellenwerte** als Tabelle dar: Kandidatenzahl, beide Zielwertzahlen, Gewicht unter der deklarierten Gleichverteilung, Mehrheitsentscheidung und Fehlerzahl. Die bereits bekannte t0-Zelle bleibt als nicht wählbar markiert. Bei gleichem Zielwertstand wird deterministisch 0 ausgegeben; die Fehlerzahl ist in diesem Fall für beide Entscheidungen gleich. Das Dokument nennt auch algorithmische Rechen- und Speicherzähler sowie die Kosten der einen Archivablesung. Es verwendet vor der Probenwahl keinen tatsächlichen Archivwert. Es wird nur erzeugt, wenn der Zielpfad noch nicht existiert.
 
 ## Bedeutung der Namen
 
