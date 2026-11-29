@@ -5,15 +5,17 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
+const os = require('node:os');
+const {spawnSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
-const {makeManifest, parseManifest, verifyPublished} = require('../tools/verify-published-network.cjs');
+const {makeManifest, parseManifest, verifyPublished, fadenAssets, makeReceipt} = require('../tools/verify-published-network.cjs');
 
 const root = path.resolve(__dirname, '..');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 async function served(t, transform = (_, bytes) => bytes) {
   const manifest = makeManifest(root);
-  const byRoute = new Map(manifest.files.map(item => ['/' + item.route, item.file]));
+  const byRoute = new Map(manifest.files.map(item => [new URL(item.route, 'http://127.0.0.1/').pathname, item.file]));
   const server = http.createServer((request, response) => {
     const route = new URL(request.url, 'http://127.0.0.1').pathname;
     const file = byRoute.get(route);
@@ -35,17 +37,72 @@ test('published readback binds exact files and all known network-view names to t
     optionsSeen.push({target: target.href, cache: options.cache});
     return fetch(target, options);
   }});
-  assert.equal(result.files, 7);
-  assert.equal(result.urls, 14);
+  assert.equal(result.files, 10);
+  assert.equal(result.urls, 20);
   assert.equal(result.views, 2);
   assert.ok(result.queries >= 18);
+  assert.equal(manifest.inventoryObservedAt, JSON.parse(fs.readFileSync(path.join(root, 'universum/api/network.json'))).observedAt);
   for (const item of manifest.files) {
-    assert.ok(requested.includes('/' + item.route));
-    assert.ok(requested.some(route => route.startsWith('/' + item.route + '?network_check=')));
+    const canonical = new URL(item.route, url);
+    const canonicalRoute = `${canonical.pathname}${canonical.search}`;
+    assert.ok(requested.includes(canonicalRoute));
+    assert.ok(requested.some(route => route.startsWith(`${canonicalRoute}${canonical.search ? '&' : '?'}network_check=`)));
   }
-  assert.equal(optionsSeen.filter(item => item.target.includes('?network_check=') && item.cache === 'no-store').length, 7);
-  assert.equal(optionsSeen.filter(item => !item.target.includes('?') && item.cache === undefined).length, 7);
+  assert.equal(optionsSeen.filter(item => item.target.includes('network_check=') && item.cache === 'no-store').length, 10);
+  assert.equal(optionsSeen.filter(item => !item.target.includes('network_check=') && item.cache === undefined).length, 10);
   assert.equal(result.relations, JSON.parse(fs.readFileSync(path.join(root, 'universum/api/network.json'))).counts.relations);
+  const receipt = makeReceipt(manifest, url, result, null,
+    {runId: '123', runAttempt: '2', sourceCommit: 'a'.repeat(40), event: 'schedule'});
+  assert.equal(receipt.readback.status, 'PASSED');
+  assert.equal(receipt.testedManifest.files.length, 10);
+  assert.equal(receipt.run.id, '123');
+  assert.equal(receipt.inventoryObservedAt, manifest.inventoryObservedAt);
+});
+
+test('Fadennetz direct assets follow the actual versioned HTML URLs and reject unreviewed additions', () => {
+  const html = fs.readFileSync(path.join(root, 'universum/faden/index.html'), 'utf8');
+  assert.deepEqual(fadenAssets(html), [
+    ['universum/faden/style.css', 'universum/faden/style.css?v=20261127-2'],
+    ['universum/relation-model.js', 'universum/relation-model.js?v=20261127-1'],
+    ['universum/faden/app.js', 'universum/faden/app.js?v=20261128-2']
+  ]);
+  assert.match(fadenAssets(html.replace('app.js?v=20261128-2', 'app.js?v=NEXT'))[2][1], /v=NEXT$/);
+  assert.throws(() => fadenAssets(html.replace('</head>', '<script src="extra.js?v=1"></script></head>')),
+    /Unreviewed or duplicate Fadennetz dependency/);
+  assert.throws(() => fadenAssets(html.replace('</head>', "<link rel='stylesheet' href='extra.css?v=1'></head>")),
+    /Unreviewed or duplicate Fadennetz dependency/);
+});
+
+test('failed readback receipt keeps the tested inputs and a failed status', () => {
+  const manifest = makeManifest(root);
+  const receipt = makeReceipt(manifest, 'https://example.test/', null, Error('published file differs'),
+    {runId: '9', sourceCommit: 'b'.repeat(40)});
+  assert.equal(receipt.readback.status, 'FAILED');
+  assert.match(receipt.readback.error, /differs/);
+  assert.equal(receipt.testedManifest.files.length, 10);
+  assert.equal(receipt.run.sourceCommit, 'b'.repeat(40));
+});
+
+test('the CLI writes a failed per-run receipt even when its build manifest cannot be parsed', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'halveth-pages-receipt-'));
+  const out = path.join(dir, 'receipt.json');
+  t.after(() => { fs.unlinkSync(out); fs.rmdirSync(dir); });
+  const run = spawnSync(process.execPath,
+    [path.join(root, 'tools/verify-published-network.cjs'), 'verify', '--receipt', out],
+    {cwd: root, encoding: 'utf8', env: {...process.env,
+      HALVETH_PAGES_URL: 'https://example.test/', HALVETH_NETWORK_MANIFEST: 'invalid',
+      GITHUB_RUN_ID: '57', GITHUB_RUN_ATTEMPT: '2', GITHUB_SHA: 'a'.repeat(40), GITHUB_EVENT_NAME: 'schedule'}});
+  assert.equal(run.status, 1);
+  const receipt = JSON.parse(fs.readFileSync(out, 'utf8'));
+  assert.equal(receipt.readback.status, 'FAILED');
+  assert.equal(receipt.run.id, '57');
+  assert.equal(receipt.testedManifest, null);
+});
+
+test('published inventory time must match the bound build manifest', async t => {
+  const {manifest, url} = await served(t);
+  manifest.inventoryObservedAt = '2000-01-01T00:00:00.000Z';
+  await assert.rejects(verifyPublished(manifest, url, {attempts: 1}), /inventory time differs/);
 });
 
 test('readback retries an older Pages byte state and accepts the exact tested state', async t => {
