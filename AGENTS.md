@@ -6,6 +6,7 @@ These instructions apply only to this public static-site repository. They do not
 
 - Read this file, README.md, LICENSES.md, and the active task's named files before changing the site.
 - Inspect the current branch, status, diff, and target files. Preserve unrelated edits.
+- Before proposing a new view or function, search known names and aliases in the existing site, generators, data sources, and entry points. State the search coverage and the concrete gap. Extend the responsible existing component when it already serves the user outcome; an empty search result alone does not establish absence.
 - Make the smallest coherent change, add or update meaningful checks, and report what was actually tested.
 - Keep source files and generated website output consistent. Do not hand-edit generated files unless the generator contract requires it.
 - Do not publish, deploy, contact a recipient, change account settings, or create an external legal or financial commitment without explicit human approval.
