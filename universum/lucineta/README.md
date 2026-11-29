@@ -28,6 +28,8 @@ Die Gegenprobe verlangt:
 
 Die einzige zusätzliche Probe ist das Lesen **einer** zuvor bei t0 verdeckt aufgezeichneten Zelle bei t1. Der Auswerter erhält vor der Wahl weder den Archivzustand noch den Messwert. Die Auswahl minimiert die exakte Zahl der Fehler einer optimalen binären Mehrheitsentscheidung **unter der ausdrücklich synthetischen Gleichverteilung über die kompatiblen Anfangszustände**. Strukturzahlen zu nicht getrennten Gegenpaaren brauchen keine Verteilung. Eine Zellablesung ist eine Beobachtung und keine Steuerung; auch die gewählte Probe kann die Zielantwort mehrdeutig lassen.
 
+Aufgabe und Archivablesung werden jeweils einmal aus eigenen Datenfeldern übernommen; Getter werden abgewiesen. Die validierte Zellnummer und der validierte Wert sind genau die Werte, mit denen die anschließende Kandidatenfilterung rechnet.
+
 In diesem ersten Kern gibt es keine Eingabeaktion und keine Störung. Robuste Steuerung, verrauschte Sensoren, gespeicherte Gegenbeispiele und Geschwindigkeitsvergleiche mit anderen Verfahren sind spätere getrennte Fragen.
 
 ```sh

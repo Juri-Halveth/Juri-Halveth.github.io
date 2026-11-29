@@ -17,10 +17,44 @@ function checkBit(value) {
   if (value !== 0 && value !== 1) throw new RangeError('Observed cell value must be 0 or 1');
 }
 
-function exactKeys(value, allowed, name) {
-  if (Object.keys(value).some(key => !allowed.includes(key))) {
+// Capture caller data once from own data descriptors. A Proxy may expose one
+// value through property access and another later in the calculation.
+function snapshotRecord(value, allowed, name) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new TypeError(`${name} must be an object`);
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  if (Reflect.ownKeys(descriptors).some(key => typeof key !== 'string' || !allowed.includes(key))) {
     throw new TypeError(`${name} contains an unsupported field`);
   }
+  const snapshot = {};
+  for (const key of allowed) {
+    const descriptor = descriptors[key];
+    if (!descriptor) continue;
+    if (!Object.hasOwn(descriptor, 'value')) throw new TypeError(`${name} accessors are unsupported`);
+    snapshot[key] = descriptor.value;
+  }
+  return snapshot;
+}
+
+function snapshotObservations(value) {
+  if (!Array.isArray(value)) throw new TypeError('Task requires observations and target');
+  const length = Object.getOwnPropertyDescriptor(value, 'length')?.value;
+  if (!Number.isInteger(length) || length < 1 || length > 18) {
+    throw new RangeError('Observation count must be from 1 to 18');
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  if (Reflect.ownKeys(descriptors).some(key => key !== 'length' &&
+      (typeof key !== 'string' || !/^(0|[1-9][0-9]*)$/.test(key) || Number(key) >= length))) {
+    throw new TypeError('Observations contain an unsupported field');
+  }
+  return Array.from({ length }, (_, index) => {
+    const descriptor = descriptors[String(index)];
+    if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
+      throw new TypeError('Observation array must contain only own data entries');
+    }
+    return descriptor.value;
+  });
 }
 
 export function step3x3(state) {
@@ -47,27 +81,23 @@ export function step3x3(state) {
 }
 
 function validateTask(task) {
-  if (!task || typeof task !== 'object' || !Array.isArray(task.observations) ||
-      !task.target || typeof task.target !== 'object') {
+  if (!task || typeof task !== 'object' || Array.isArray(task)) {
     throw new TypeError('Task requires observations and target');
   }
-  exactKeys(task, ['observations', 'target'], 'Task');
-  exactKeys(task.target, ['time', 'index'], 'Target');
-  if (task.target.time !== 2) throw new RangeError('Target must be at logical time 2');
-  checkCell(task.target.index);
-  if (task.observations.length === 0 || task.observations.length > 18) {
-    throw new RangeError('Observation count must be from 1 to 18');
-  }
-  const observations = task.observations.map(observation => {
-    if (!observation || (observation.time !== 0 && observation.time !== 1)) {
+  const input = snapshotRecord(task, ['observations', 'target'], 'Task');
+  const target = snapshotRecord(input.target, ['time', 'index'], 'Target');
+  if (target.time !== 2) throw new RangeError('Target must be at logical time 2');
+  checkCell(target.index);
+  const observations = snapshotObservations(input.observations).map(raw => {
+    const observation = snapshotRecord(raw, ['time', 'index', 'value'], 'Observation');
+    if (observation.time !== 0 && observation.time !== 1) {
       throw new RangeError('Observation time must be 0 or 1');
     }
-    exactKeys(observation, ['time', 'index', 'value'], 'Observation');
     checkCell(observation.index);
     checkBit(observation.value);
     return { time: observation.time, index: observation.index, value: observation.value };
   });
-  return { observations, target: { time: 2, index: task.target.index } };
+  return { observations, target: { time: 2, index: target.index } };
 }
 
 function targetSummary(records, targetIndex) {
@@ -215,20 +245,24 @@ export function applyRecordedCellRead(analysis, read) {
     throw new TypeError('A live complete ambiguous analysis is required');
   }
   if (internal.readUsed) throw new RangeError('The selected archive cell was already read');
-  if (!read || read.kind !== 'RECORDED_T0_CELL_READ' ||
-      read.index !== internal.selectedProbeIndex || read.recordedAt !== 0 ||
-      read.availableAt !== 1 || read.readAt !== 1 || read.cost !== 1) {
+  const measurement = snapshotRecord(read,
+    ['kind', 'index', 'value', 'recordedAt', 'availableAt', 'readAt', 'cost'], 'Read');
+  if (measurement.kind !== 'RECORDED_T0_CELL_READ' ||
+      measurement.index !== internal.selectedProbeIndex || measurement.recordedAt !== 0 ||
+      measurement.availableAt !== 1 || measurement.readAt !== 1 || measurement.cost !== 1) {
     throw new RangeError('Read must match the selected archived t0 cell at t1');
   }
-  exactKeys(read, ['kind', 'index', 'value', 'recordedAt', 'availableAt', 'readAt', 'cost'], 'Read');
-  checkBit(read.value);
+  checkBit(measurement.value);
+  // A Proxy descriptor trap may re-enter this function while the input is
+  // being captured. Only one of those calls may consume the archive read.
+  if (internal.readUsed) throw new RangeError('The selected archive cell was already read');
   internal.readUsed = true;
-  const records = internal.candidateRecords.filter(record => bit(record.state0, read.index) === read.value);
+  const records = internal.candidateRecords.filter(record => bit(record.state0, measurement.index) === measurement.value);
   const candidates = records.map(record => record.state0);
   const summary = targetSummary(records, internal.targetIndex);
   return {
     modelId: MODEL_ID, logicalAsOf: 1,
-    measurement: { ...read, provenance: 'CALLER_DECLARED_UNVERIFIED' },
+    measurement: { ...measurement, provenance: 'CALLER_DECLARED_UNVERIFIED' },
     status: statusFor(summary.counts), candidateInitialStates: candidates,
     targetCounts: { zero: summary.counts[0], one: summary.counts[1] },
     structuralAmbiguity: { opposingPairs: summary.counts[0] * summary.counts[1], requiresPrior: false },

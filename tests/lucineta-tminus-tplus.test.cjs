@@ -176,6 +176,75 @@ test('unsupported times, hidden-state inputs and malformed measurements are reje
     secret: 'must not enter a result' }), /unsupported field/);
 });
 
+test('caller proxies cannot switch the validated target, observation or selected archive cell', async () => {
+  const { analyzeTrace, applyRecordedCellRead, PRIMARY_TASK } = await load();
+  const baseline = analyzeTrace(PRIMARY_TASK);
+  let targetReads = 0, observationReads = 0;
+  const target = new Proxy({ time: 2, index: 1 }, {
+    get(object, key, receiver) {
+      if (key === 'index') return ++targetReads === 1 ? 1 : 9;
+      return Reflect.get(object, key, receiver);
+    }
+  });
+  const observation = new Proxy({ time: 0, index: 4, value: 0 }, {
+    get(object, key, receiver) {
+      if (key === 'index') return ++observationReads === 1 ? 4 : 9;
+      return Reflect.get(object, key, receiver);
+    }
+  });
+  const prior = analyzeTrace({ observations: [observation, PRIMARY_TASK.observations[1]], target });
+  assert.deepEqual(prior.task, baseline.task);
+  assert.deepEqual(prior.targetCounts, baseline.targetCounts);
+  assert.equal(prior.selectedProbeIndex, baseline.selectedProbeIndex);
+
+  const selected = prior.selectedProbeIndex;
+  let indexReads = 0;
+  const read = new Proxy({ kind: 'RECORDED_T0_CELL_READ', index: selected, value: 0,
+    recordedAt: 0, availableAt: 1, readAt: 1, cost: 1 }, {
+    get(object, key, receiver) {
+      if (key === 'index') return ++indexReads === 1 ? selected : 2;
+      return Reflect.get(object, key, receiver);
+    }
+  });
+  const posterior = applyRecordedCellRead(prior, read);
+  assert.equal(posterior.measurement.index, selected);
+  assert.equal(posterior.candidateInitialStates.length, prior.probes[selected].bins[0].count);
+  assert.deepEqual(posterior.targetCounts,
+    { zero: prior.probes[selected].bins[0].target0, one: prior.probes[selected].bins[0].target1 });
+});
+
+test('accessor input is rejected before the one archive read is consumed', async () => {
+  const { analyzeTrace, applyRecordedCellRead, PRIMARY_TASK } = await load();
+  const target = { time: 2 };
+  Object.defineProperty(target, 'index', { enumerable: true, get: () => 1 });
+  assert.throws(() => analyzeTrace({ observations: PRIMARY_TASK.observations, target }), /accessors are unsupported/);
+
+  const prior = analyzeTrace(PRIMARY_TASK);
+  const read = { kind: 'RECORDED_T0_CELL_READ', index: prior.selectedProbeIndex, value: 0,
+    recordedAt: 0, availableAt: 1, readAt: 1, cost: 1 };
+  Object.defineProperty(read, 'value', { enumerable: true, get: () => 0 });
+  assert.throws(() => applyRecordedCellRead(prior, read), /accessors are unsupported/);
+  assert.equal(applyRecordedCellRead(prior, { ...read, value: 0 }).measurement.index,
+    prior.selectedProbeIndex);
+});
+
+test('descriptor-trap reentry cannot consume a selected archive cell twice', async () => {
+  const { analyzeTrace, applyRecordedCellRead, PRIMARY_TASK } = await load();
+  const prior = analyzeTrace(PRIMARY_TASK);
+  const read = { kind: 'RECORDED_T0_CELL_READ', index: prior.selectedProbeIndex, value: 0,
+    recordedAt: 0, availableAt: 1, readAt: 1, cost: 1 };
+  let nested = null;
+  const proxy = new Proxy(read, {
+    ownKeys(target) {
+      nested = applyRecordedCellRead(prior, read);
+      return Reflect.ownKeys(target);
+    }
+  });
+  assert.throws(() => applyRecordedCellRead(prior, proxy), /already read/);
+  assert.equal(nested.candidateInitialStates.length, prior.probes[read.index].bins[read.value].count);
+  assert.throws(() => applyRecordedCellRead(prior, read), /already read/);
+});
+
 test('post-read proof uses private original candidates, not a forged or mutated report', async () => {
   const { analyzeTrace, applyRecordedCellRead, PRIMARY_TASK } = await load();
   const prior = analyzeTrace(PRIMARY_TASK);
