@@ -62,9 +62,9 @@ async function boundedBytes(response, limit = 5_000_000) {
   return Buffer.concat(chunks, length);
 }
 
-async function fetchOne(base, item, fetchImpl) {
+async function fetchOne(base, item, fetchImpl, attempt) {
   const url = new URL(item.route, base);
-  url.searchParams.set('network_check', item.sha256.slice(0, 12));
+  url.searchParams.set('network_check', `${item.sha256.slice(0, 12)}-${attempt}`);
   const response = await fetchImpl(url, {cache: 'no-store', redirect: 'manual', signal: AbortSignal.timeout(15_000)});
   if (!response.ok) throw Error(`${item.file}: HTTP ${response.status}`);
   if (new URL(response.url).origin !== base.origin) throw Error(`${item.file}: redirected outside Pages origin`);
@@ -83,7 +83,7 @@ async function verifyPublished(manifest, siteUrl, {fetchImpl = fetch, attempts =
       files = new Map();
       const mismatches = [];
       for (const item of manifest.files) {
-        const bytes = await fetchOne(base, item, fetchImpl);
+        const bytes = await fetchOne(base, item, fetchImpl, attempt);
         const actual = sha256(bytes);
         if (actual !== item.sha256) mismatches.push(item.file);
         files.set(item.file, bytes);

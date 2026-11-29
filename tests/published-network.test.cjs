@@ -18,7 +18,7 @@ async function served(t, transform = (_, bytes) => bytes) {
     const route = new URL(request.url, 'http://127.0.0.1').pathname;
     const file = byRoute.get(route);
     if (!file) { response.writeHead(404).end(); return; }
-    const bytes = transform(file, fs.readFileSync(path.join(root, file)));
+    const bytes = transform(file, fs.readFileSync(path.join(root, file)), request);
     response.writeHead(200, {'content-type': file.endsWith('.json') ? 'application/json' : 'text/plain'}).end(bytes);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -45,6 +45,23 @@ test('readback retries an older Pages byte state and accepts the exact tested st
   const result = await verifyPublished(manifest, url, {attempts: 2, delayMs: 0, sleep: async () => {}});
   assert.equal(searchReads, 2);
   assert.equal(result.views, 2);
+});
+
+test('each retry escapes a URL-bound stale Pages cache', async t => {
+  const cache = new Map();
+  const searchUrls = [];
+  const {manifest, url} = await served(t, (file, bytes, request) => {
+    if (file !== 'universum/api/search.json') return bytes;
+    searchUrls.push(request.url);
+    if (!cache.has(request.url)) cache.set(request.url, cache.size === 0 ? Buffer.from('older index') : bytes);
+    return cache.get(request.url);
+  });
+  const result = await verifyPublished(manifest, url, {attempts: 2, delayMs: 0, sleep: async () => {}});
+  assert.equal(result.views, 2);
+  assert.equal(searchUrls.length, 2);
+  assert.notEqual(searchUrls[0], searchUrls[1]);
+  assert.match(searchUrls[0], /network_check=[a-f0-9]{12}-1/);
+  assert.match(searchUrls[1], /network_check=[a-f0-9]{12}-2/);
 });
 
 test('readback rejects different published bytes after a bounded retry window', async t => {
