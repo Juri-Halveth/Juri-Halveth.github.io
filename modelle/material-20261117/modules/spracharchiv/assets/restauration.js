@@ -11,33 +11,24 @@ for(const c of $$('.rcard')){if($('[aria-disabled="true"]',c)){const n=document.
 translate();window.HV_WEB_EDITION='2026.11-r2';
 })();
 
-// The November archive remains byte-for-byte readable in its original pages.
-// This current presentation layer corrects their historical decimal wording.
+// Keep the archival prose intact while translating the static correction.
 (()=>{
   'use strict';
   const pages=new Set(['forschung','Realitaet_Schichten_Modell','Realitaet_Strudel_Modell','Realitaet_Strudel_3D']);
   if(!pages.has(document.body.dataset.hvPage)||!document.querySelector('[data-historical-banner]'))return;
-  const historicalRevision='28234b75043349814b86fb0591bb6bfc3f842183';
-  const source='https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/'+historicalRevision+'/modelle/material-20261117/modules/spracharchiv/'+location.pathname.split('/').pop();
+  const note=document.querySelector('.hv-math-correction');
+  if(!note)return;
+  const heading=note.querySelector('strong'),body=note.querySelector('p');
+  const [detail,original]=note.querySelectorAll('a');
+  if(!heading||!body||!detail||!original)return;
   const copy={
-    de:{heading:'Korrektur: 0,999… = 1',body:'Die historische Beschriftung unten setzt 0,999… irrtümlich mit „nahe 1, nie 1“ gleich. Die unendliche Dezimalzahl ist exakt 1. Jeder endliche Wert der Folge 0,9; 0,99; 0,999; … liegt unter 1, ihr Grenzwert ist 1. Für einen einzelnen Wert unter 1 gilt p = 1 − ε mit 0 < ε < 1. Die Modellzahlen sind Illustrationen, keine Messwerte.',detail:'Mathematische Erläuterung',original:'Historischer Quellstand'},
+    de:{heading:heading.textContent,body:body.textContent,detail:detail.textContent,original:original.textContent},
     en:{heading:'Correction: 0.999… = 1',body:'The archived labels below incorrectly equate 0.999… with “close to 1, never 1”. The infinite decimal is exactly 1. Every finite term of 0.9, 0.99, 0.999, … is below 1, but the sequence has limit 1. For an individual value below 1, use p = 1 − ε with 0 < ε < 1. The model numbers are illustrations, not measurements.',detail:'Mathematical explanation',original:'Historical source'},
     ru:{heading:'Исправление: 0,999… = 1',body:'В исторических подписях ниже число 0,999… ошибочно названо «близким к 1, но никогда не равным 1». Бесконечная десятичная дробь в точности равна 1. Каждый конечный член последовательности 0,9; 0,99; 0,999; … меньше 1, но её предел равен 1. Для отдельного значения меньше 1 следует писать p = 1 − ε при 0 < ε < 1. Числа модели иллюстративны и не являются измерениями.',detail:'Математическое пояснение',original:'Исторический исходник'}
   };
-  const note=document.createElement('aside');
-  note.className='hv-math-correction';
-  note.setAttribute('role','note');
-  note.setAttribute('data-raz-skip','');
-  const heading=document.createElement('strong'),body=document.createElement('p'),links=document.createElement('p');
-  const detail=document.createElement('a'),original=document.createElement('a');
-  detail.href='notation.html';
-  original.href=source;
-  original.rel='noopener noreferrer';
-  links.append(detail,document.createTextNode(' · '),original);
-  note.append(heading,body,links);
-  document.body.insertBefore(note,document.body.firstChild);
   const render=()=>{
     const lang=Object.hasOwn(copy,document.documentElement.lang)?document.documentElement.lang:'de';
+    note.setAttribute('aria-label',copy[lang].heading);
     heading.textContent=copy[lang].heading;
     body.textContent=copy[lang].body;
     detail.textContent=copy[lang].detail;
