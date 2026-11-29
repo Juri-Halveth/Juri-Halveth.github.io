@@ -62,20 +62,25 @@ async function boundedBytes(response, limit = 5_000_000) {
   return Buffer.concat(chunks, length);
 }
 
-async function fetchOne(base, item, fetchImpl, attempt) {
+async function fetchOne(base, item, fetchImpl, attempt, cacheBusted) {
   const url = new URL(item.route, base);
-  url.searchParams.set('network_check', `${item.sha256.slice(0, 12)}-${attempt}`);
-  const response = await fetchImpl(url, {cache: 'no-store', redirect: 'manual', signal: AbortSignal.timeout(15_000)});
+  if (cacheBusted) url.searchParams.set('network_check', `${item.sha256.slice(0, 12)}-${attempt}`);
+  const options = {redirect: 'manual', signal: AbortSignal.timeout(15_000)};
+  if (cacheBusted) options.cache = 'no-store';
+  const response = await fetchImpl(url, options);
   if (!response.ok) throw Error(`${item.file}: HTTP ${response.status}`);
   if (new URL(response.url).origin !== base.origin) throw Error(`${item.file}: redirected outside Pages origin`);
   return boundedBytes(response);
 }
 
-async function verifyPublished(manifest, siteUrl, {fetchImpl = fetch, attempts = 8, delayMs = 5_000, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), searchModule = pathToFileURL(path.join(ROOT, 'network-search.mjs')).href} = {}) {
+async function verifyPublished(manifest, siteUrl, {fetchImpl = fetch, attempts = 8, delayMs = 5_000, sleep = ms => new Promise(resolve => setTimeout(resolve, ms))} = {}) {
   const base = new URL(siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`);
   if (!['https:', 'http:'].includes(base.protocol) || base.username || base.password) throw Error('Invalid Pages URL');
   if (!Number.isSafeInteger(attempts) || attempts < 1 || attempts > 12) throw Error('Invalid attempt count');
-  const {searchNetwork} = await import(searchModule);
+  const localSearch = path.join(ROOT, 'network-search.mjs');
+  const expectedSearch = manifest.files.find(item => item.file === 'network-search.mjs' && item.route === 'network-search.mjs');
+  if (!expectedSearch || sha256(fs.readFileSync(localSearch)) !== expectedSearch.sha256) throw Error('Local search core differs from tested build manifest');
+  const {searchNetwork} = await import(pathToFileURL(localSearch).href);
   let files;
   let lastMismatch;
   for (let attempt = 1; attempt <= attempts; attempt++) {
@@ -83,10 +88,12 @@ async function verifyPublished(manifest, siteUrl, {fetchImpl = fetch, attempts =
       files = new Map();
       const mismatches = [];
       for (const item of manifest.files) {
-        const bytes = await fetchOne(base, item, fetchImpl, attempt);
-        const actual = sha256(bytes);
-        if (actual !== item.sha256) mismatches.push(item.file);
-        files.set(item.file, bytes);
+        // Both the visitor URL and a cache-busted URL must serve the tested bytes.
+        for (const cacheBusted of [false, true]) {
+          const bytes = await fetchOne(base, item, fetchImpl, attempt, cacheBusted);
+          if (sha256(bytes) !== item.sha256) mismatches.push(`${item.file} (${cacheBusted ? 'cache-busted' : 'canonical'})`);
+          if (!cacheBusted) files.set(item.file, bytes);
+        }
       }
       if (mismatches.length) throw Error(`Published bytes differ from tested artifact: ${mismatches.join(', ')}`);
       lastMismatch = null;
@@ -110,7 +117,7 @@ async function verifyPublished(manifest, siteUrl, {fetchImpl = fetch, attempts =
     if (!network.relations.some(relation => relation.from === 'repo:juri-halveth/juri-halveth.github.io' && relation.to === view.id && relation.type === 'PUBLIC_ENTRY_OF_REPOSITORY')) throw Error(`Published graph relation missing: ${view.id}`);
   }
   if (network.coverage?.runtimeVerified !== false) throw Error('Unexpected runtime coverage claim');
-  return {files: manifest.files.length, views: manifest.views.length, queries: manifest.views.reduce((sum, view) => sum + view.names.length * 2, 0), repositories: network.counts.repositories, relations: network.counts.relations};
+  return {files: manifest.files.length, urls: manifest.files.length * 2, views: manifest.views.length, queries: manifest.views.reduce((sum, view) => sum + view.names.length * 2, 0), repositories: network.counts.repositories, relations: network.counts.relations};
 }
 
 async function main() {

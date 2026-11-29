@@ -27,12 +27,24 @@ async function served(t, transform = (_, bytes) => bytes) {
 }
 
 test('published readback binds exact files and all known network-view names to their targets', async t => {
-  const {manifest, url} = await served(t);
+  const requested = [];
+  const optionsSeen = [];
+  const {manifest, url} = await served(t, (_, bytes, request) => { requested.push(request.url); return bytes; });
   const encoded = Buffer.from(JSON.stringify(manifest)).toString('base64');
-  const result = await verifyPublished(parseManifest(encoded), url, {attempts: 1});
+  const result = await verifyPublished(parseManifest(encoded), url, {attempts: 1, fetchImpl: (target, options) => {
+    optionsSeen.push({target: target.href, cache: options.cache});
+    return fetch(target, options);
+  }});
   assert.equal(result.files, 7);
+  assert.equal(result.urls, 14);
   assert.equal(result.views, 2);
   assert.ok(result.queries >= 18);
+  for (const item of manifest.files) {
+    assert.ok(requested.includes('/' + item.route));
+    assert.ok(requested.some(route => route.startsWith('/' + item.route + '?network_check=')));
+  }
+  assert.equal(optionsSeen.filter(item => item.target.includes('?network_check=') && item.cache === 'no-store').length, 7);
+  assert.equal(optionsSeen.filter(item => !item.target.includes('?') && item.cache === undefined).length, 7);
   assert.equal(result.relations, JSON.parse(fs.readFileSync(path.join(root, 'universum/api/network.json'))).counts.relations);
 });
 
@@ -43,7 +55,7 @@ test('readback retries an older Pages byte state and accepts the exact tested st
     return bytes;
   });
   const result = await verifyPublished(manifest, url, {attempts: 2, delayMs: 0, sleep: async () => {}});
-  assert.equal(searchReads, 2);
+  assert.equal(searchReads, 4);
   assert.equal(result.views, 2);
 });
 
@@ -51,7 +63,7 @@ test('each retry escapes a URL-bound stale Pages cache', async t => {
   const cache = new Map();
   const searchUrls = [];
   const {manifest, url} = await served(t, (file, bytes, request) => {
-    if (file !== 'universum/api/search.json') return bytes;
+    if (file !== 'universum/api/search.json' || !request.url.includes('?network_check=')) return bytes;
     searchUrls.push(request.url);
     if (!cache.has(request.url)) cache.set(request.url, cache.size === 0 ? Buffer.from('older index') : bytes);
     return cache.get(request.url);
@@ -62,6 +74,26 @@ test('each retry escapes a URL-bound stale Pages cache', async t => {
   assert.notEqual(searchUrls[0], searchUrls[1]);
   assert.match(searchUrls[0], /network_check=[a-f0-9]{12}-1/);
   assert.match(searchUrls[1], /network_check=[a-f0-9]{12}-2/);
+});
+
+test('a fresh cache-busted URL cannot hide stale bytes at the normal visitor URL', async t => {
+  let freshReads = 0;
+  let canonicalReads = 0;
+  const {manifest, url} = await served(t, (file, bytes, request) => {
+    if (file !== 'universum/api/search.json') return bytes;
+    if (request.url.includes('?network_check=')) { freshReads++; return bytes; }
+    canonicalReads++;
+    return Buffer.from('older index');
+  });
+  await assert.rejects(verifyPublished(manifest, url, {attempts: 2, delayMs: 0, sleep: async () => {}}), /Published bytes differ.*search\.json \(canonical\)/);
+  assert.equal(freshReads, 2);
+  assert.equal(canonicalReads, 2);
+});
+
+test('search queries reject a local search core outside the tested build manifest', async t => {
+  const {manifest, url} = await served(t);
+  manifest.files.find(item => item.file === 'network-search.mjs').sha256 = '0'.repeat(64);
+  await assert.rejects(verifyPublished(manifest, url, {attempts: 1}), /Local search core differs from tested build manifest/);
 });
 
 test('readback rejects different published bytes after a bounded retry window', async t => {
