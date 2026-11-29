@@ -100,7 +100,7 @@ test('the known Cannon name and localized descriptions reach the same public mod
 test('GENESIS source modules resolve by their direct names without claiming a deployed browser view', async () => {
   const {searchNetwork} = await import('../network-search.mjs');
   const {search, network} = makeNetworkIndex(root);
-  const revision = 'eef9eec0abe5844e98f4a53364f40c24eb169b0e';
+  const revision = '7a364a7e7399e8ca67afc99d868970c1e7d8c7ba';
   const base = 'https://github.com/Juri-Halveth/halveth-forschungslabor/';
   const modules = [
     {name: 'next-action-navigator', id: 'module:halveth-forschungslabor:next-action-navigator', path: 'tree/' + revision + '/branches/next-action-navigator'},

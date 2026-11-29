@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "45170d017851426120782e2215b97810de96ce0484c2682bda51cbae3db82423",
+  "revision": "b26458cc40228ccde84c6af397e73fa2050c7ccca0cd20f44f31d4590b1fb9d1",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -805,11 +805,11 @@
         "en": "Four local work paths lead from object and source through a countermodel and smallest check to a finite snapshot. The GENESIS lab links the navigator as a separate module; this address opens its source directory.",
         "ru": "Четыре локальных рабочих маршрута ведут от предмета и источника через контрмодель и минимальную проверку к конечному состоянию. Лаборатория GENESIS ссылается на отдельный модуль; адрес открывает каталог исходников."
       },
-      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/tree/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator",
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/tree/7a364a7e7399e8ca67afc99d868970c1e7d8c7ba/branches/next-action-navigator",
       "source": {
-        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/next-action-navigator/README.md",
-        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
-        "observedAt": "2026-11-29T12:41:35Z",
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/7a364a7e7399e8ca67afc99d868970c1e7d8c7ba/branches/next-action-navigator/README.md",
+        "revision": "7a364a7e7399e8ca67afc99d868970c1e7d8c7ba",
+        "observedAt": "2026-11-29T13:14:24Z",
         "scope": "REVIEWED_PUBLIC_SOURCE_ENTRY_NO_BROWSER_DEPLOYMENT_CLAIM"
       },
       "aliases": [
@@ -844,11 +844,11 @@
         "en": "The code fixes a macro prediction before evaluation and compares it with three synthetic controls. It does not establish an external measurement or independent witness.",
         "ru": "Код фиксирует макропредсказание до оценки и сравнивает его с тремя синтетическими контрольными случаями. Это не внешнее измерение и не независимый свидетель."
       },
-      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/7a364a7e7399e8ca67afc99d868970c1e7d8c7ba/branches/genesis-state-lab/prediction-audit.js",
       "source": {
-        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/prediction-audit.js",
-        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
-        "observedAt": "2026-11-29T12:41:35Z",
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/7a364a7e7399e8ca67afc99d868970c1e7d8c7ba/branches/genesis-state-lab/prediction-audit.js",
+        "revision": "7a364a7e7399e8ca67afc99d868970c1e7d8c7ba",
+        "observedAt": "2026-11-29T13:14:24Z",
         "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_SYNTHETIC_MODEL_ONLY"
       },
       "aliases": [
@@ -882,11 +882,11 @@
         "en": "The code counts preimages in an explicitly enumerated five-state family and reconstructs them with a two-bit residual. It is not an inverse for the full GENESIS system.",
         "ru": "Код считает прообразы в явно перечисленном семействе из пяти состояний и восстанавливает их с помощью двухбитного остатка. Это не обратная функция для всей системы GENESIS."
       },
-      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
+      "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/7a364a7e7399e8ca67afc99d868970c1e7d8c7ba/branches/genesis-state-lab/preimage-audit.js",
       "source": {
-        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/eef9eec0abe5844e98f4a53364f40c24eb169b0e/branches/genesis-state-lab/preimage-audit.js",
-        "revision": "eef9eec0abe5844e98f4a53364f40c24eb169b0e",
-        "observedAt": "2026-11-29T12:41:35Z",
+        "url": "https://github.com/Juri-Halveth/halveth-forschungslabor/blob/7a364a7e7399e8ca67afc99d868970c1e7d8c7ba/branches/genesis-state-lab/preimage-audit.js",
+        "revision": "7a364a7e7399e8ca67afc99d868970c1e7d8c7ba",
+        "observedAt": "2026-11-29T13:14:24Z",
         "scope": "REVIEWED_PUBLIC_SOURCE_MODULE_FINITE_MODEL_ONLY"
       },
       "aliases": [
