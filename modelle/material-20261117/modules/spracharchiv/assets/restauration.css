@@ -12,3 +12,11 @@ html{scroll-padding-top:112px}body{overflow-x:clip}img,video{max-width:100%;heig
 /* Keep the model menu clear of the original sliders at the foot of the screen. */
 .hv-floating-menu{bottom:104px}
 @media(max-width:640px){.hv-floating-menu{bottom:104px;max-width:calc(100vw - 24px)}}
+
+.hv-math-correction{box-sizing:border-box;position:relative;z-index:30;width:min(680px,calc(100% - 32px));margin:12px auto;padding:12px 16px;border:1px solid #d6ad63;border-radius:12px;background:#1b2635;color:#f6eee0;box-shadow:0 8px 24px #0007;font:14px/1.45 system-ui,sans-serif}
+.hv-math-correction strong{display:block;color:#ffd99c;font-size:1.08em}
+.hv-math-correction p{margin:6px 0 0}
+.hv-math-correction a{color:#a8e4ff;text-decoration:underline}
+.hv-model-shell .hv-math-correction{position:fixed;top:62px;left:50%;transform:translateX(-50%);max-height:min(28vh,220px);overflow-y:auto;margin:0}
+@media(max-width:640px){.hv-model-shell .hv-math-correction{top:54px;max-height:26vh;font-size:12px;padding:9px 12px}}
+@media print{.hv-model-shell .hv-math-correction{position:static;transform:none;max-height:none}}

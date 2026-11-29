@@ -96,6 +96,33 @@ test('the known Cannon name and localized descriptions reach the same public mod
   assert.ok(network.entries.some(entry => entry.id === id && entry.url === url));
   assert.ok(network.relations.some(edge => edge.to === id && edge.from === 'repo:juri-halveth/halveth-scarlet'));
 });
+
+test('GENESIS source modules resolve by their direct names without claiming a deployed browser view', async () => {
+  const {searchNetwork} = await import('../network-search.mjs');
+  const {search, network} = makeNetworkIndex(root);
+  const revision = '7a364a7e7399e8ca67afc99d868970c1e7d8c7ba';
+  const base = 'https://github.com/Juri-Halveth/halveth-forschungslabor/';
+  const modules = [
+    {name: 'next-action-navigator', id: 'module:halveth-forschungslabor:next-action-navigator', path: 'tree/' + revision + '/branches/next-action-navigator'},
+    {name: 'prediction-audit', id: 'module:halveth-forschungslabor:prediction-audit', path: 'blob/' + revision + '/branches/genesis-state-lab/prediction-audit.js'},
+    {name: 'preimage-audit', id: 'module:halveth-forschungslabor:preimage-audit', path: 'blob/' + revision + '/branches/genesis-state-lab/preimage-audit.js'}
+  ];
+  for (const item of modules) {
+    const result = searchNetwork(search, item.name, {kinds: ['module']})[0];
+    assert.equal(result?.id, item.id, item.name);
+    assert.equal(result.url, base + item.path);
+    assert.equal(result.repositoryId, 'repo:juri-halveth/halveth-forschungslabor');
+    assert.equal(result.source.revision, revision);
+    assert.match(result.source.scope, /SOURCE_/);
+    const observedHead = inventory.repositories.find(repo => repo.repositoryId === result.repositoryId)?.head?.revision;
+    const expectedFreshness = observedHead === revision ? 'MATCHES_OBSERVED_HEAD'
+      : Date.parse(result.source.observedAt) > Date.parse(inventory.observedAt)
+        ? 'DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY' : 'OLDER_REVIEWED_REVISION';
+    assert.equal(result.freshness.state, expectedFreshness);
+    assert.ok(network.entries.some(entry => entry.id === item.id && entry.url === result.url));
+  }
+  assert.equal(searchNetwork(search, 'GHOST', {kinds: ['module']}).some(doc => modules.some(item => item.id === doc.id)), false);
+});
 test('Cannon does not stay discoverable when its repository leaves the public inventory', async t => {
   const {searchNetwork} = await import('../network-search.mjs');
   const temporary = fixture(t), value = structuredClone(inventory);

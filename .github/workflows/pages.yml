@@ -87,8 +87,17 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check the published network against tested bytes and search targets
         env:
           HALVETH_PAGES_URL: ${{ steps.deployment.outputs.page_url }}
           HALVETH_NETWORK_MANIFEST: ${{ needs.build.outputs.network_manifest }}
-        run: node tools/verify-published-network.cjs verify
+        run: node tools/verify-published-network.cjs verify --receipt "$RUNNER_TEMP/network-publication-receipt.json"
+      - name: Preserve the publication readback and its build inputs
+        if: ${{ always() && steps.deployment.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: network-publication-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/network-publication-receipt.json
+          if-no-files-found: error
+          retention-days: 90

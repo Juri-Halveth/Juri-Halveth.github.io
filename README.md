@@ -275,5 +275,12 @@ bleibt mit seinem tatsächlichen Beobachtungszeitpunkt erkennbar; nach zwei
 Tagen erscheint in der Netzsuche ein Altershinweis. Die Termine sind ein
 Aktualisierungsintervall und keine Echtzeitgarantie.
 
+Nach dem Deployment vergleicht ein eigener Nachtest zehn Netz- und
+Fadennetz-Dateien an den tatsächlich verwendeten URLs mit dem getesteten
+Build, einschließlich der versionierten Skript- und Stylesheet-Adressen.
+Run-ID, Quellcommit, Inventarzeit, Datei-Digests und Rückleseergebnis werden
+als separates GitHub-Actions-Artefakt für 90 Tage aufbewahrt. Der Abruf misst
+die Antwort für den CI-Runner, nicht jeden individuellen Browsercache.
+
 Weitere Details: [Datenvertrag](DATA-NETWORK.md) und
 [getrennte Domain-Veröffentlichungen](PUBLICATION-DOMAINS.md).

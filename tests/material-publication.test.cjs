@@ -137,3 +137,40 @@ test('custom-domain staging preserves source bytes and licences while changing o
   assert.deepEqual(staged('LICENSE-HALVETH-PIRL-2.0.md'), fs.readFileSync(path.join(root, 'LICENSE-HALVETH-PIRL-2.0.md')));
   assert.ok(staged('LICENSES.md').toString().includes('/blob/' + manifest.sourceCommit + '/modelle/material-20261117/README.md'));
 });
+
+test('archived decimal wording has a static DE correction and switches to EN and RU', async () => {
+  const archive = path.join(preview, 'modules/spracharchiv');
+  const script = fs.readFileSync(path.join(archive, 'assets/restauration.js'), 'utf8');
+  const files = ['forschung.html', 'Realitaet_Schichten_Modell.html', 'Realitaet_Strudel_Modell.html', 'Realitaet_Strudel_3D.html'];
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(archive, file), 'utf8');
+    const dom = new JSDOM(html, {
+      url: PREVIEW_BASE + 'modules/spracharchiv/' + file,
+      runScripts: 'outside-only'
+    });
+    dom.window.IntersectionObserver = class { observe() {} disconnect() {} };
+    try {
+      const correction = dom.window.document.querySelector('.hv-math-correction');
+      assert.ok(correction, file);
+      assert.equal(dom.window.document.querySelectorAll('.hv-math-correction').length, 1, file);
+      assert.match(correction.textContent, /Korrektur: 0,999… = 1/);
+      assert.match(correction.textContent, /0 < ε < 1/);
+      assert.ok(html.includes('data-historical-banner'), file);
+      dom.window.eval(script);
+      assert.equal(dom.window.document.querySelectorAll('.hv-math-correction').length, 1, file);
+      assert.match(correction.textContent, /0,999… = 1/);
+      assert.match(correction.textContent, /0 < ε < 1/);
+      const source = correction.querySelector('a[href*="/blob/"]');
+      assert.ok(source.href.includes('/blob/28234b75043349814b86fb0591bb6bfc3f842183/'), file);
+      assert.ok(source.href.endsWith('/' + file), file);
+      dom.window.document.documentElement.lang = 'en';
+      await new Promise(resolve => setImmediate(resolve));
+      assert.match(correction.textContent, /Correction: 0\.999… = 1/);
+      assert.match(correction.textContent, /not measurements/);
+      dom.window.document.documentElement.lang = 'ru';
+      await new Promise(resolve => setImmediate(resolve));
+      assert.match(correction.textContent, /Исправление: 0,999… = 1/);
+      assert.match(correction.textContent, /не являются измерениями/);
+    } finally { dom.window.close(); }
+  }
+});

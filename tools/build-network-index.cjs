@@ -70,7 +70,7 @@ function makeNetworkIndex(root) {
     }
     validateDocument(document, repositories);
     assert(!seen.has(document.id), 'duplicate document ID: ' + document.id); seen.add(document.id);
-    document.freshness = {state: document.kind === 'site' ? 'NO_COMMIT_BINDING' : !document.source.revision ? 'UNPINNED_SOURCE' : document.source.revision === repo.head.revision ? 'MATCHES_OBSERVED_HEAD' : 'OLDER_REVIEWED_REVISION',
+    document.freshness = {state: document.kind === 'site' ? 'NO_COMMIT_BINDING' : !document.source.revision ? 'UNPINNED_SOURCE' : document.source.revision === repo.head.revision ? 'MATCHES_OBSERVED_HEAD' : Date.parse(document.source.observedAt) > Date.parse(inventory.observedAt) ? 'DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY' : 'OLDER_REVIEWED_REVISION',
       observedHead: repo?.head.revision || null, inventoryObservedAt: inventory.observedAt};
     documents.push(document);
   }

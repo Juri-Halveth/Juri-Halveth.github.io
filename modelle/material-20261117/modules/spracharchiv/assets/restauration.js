@@ -10,3 +10,30 @@ for(const a of $$('a[target="_blank"]'))a.rel='noopener noreferrer';for(const cv
 for(const c of $$('.rcard')){if($('[aria-disabled="true"]',c)){const n=document.createElement('span');n.className='hv-missing';n.textContent=word('Datei nicht im Originalarchiv enthalten.','File absent from the original archive.','Файл отсутствует в исходном архиве.');c.append(n)}}
 translate();window.HV_WEB_EDITION='2026.11-r2';
 })();
+
+// Keep the archival prose intact while translating the static correction.
+(()=>{
+  'use strict';
+  const pages=new Set(['forschung','Realitaet_Schichten_Modell','Realitaet_Strudel_Modell','Realitaet_Strudel_3D']);
+  if(!pages.has(document.body.dataset.hvPage)||!document.querySelector('[data-historical-banner]'))return;
+  const note=document.querySelector('.hv-math-correction');
+  if(!note)return;
+  const heading=note.querySelector('strong'),body=note.querySelector('p');
+  const [detail,original]=note.querySelectorAll('a');
+  if(!heading||!body||!detail||!original)return;
+  const copy={
+    de:{heading:heading.textContent,body:body.textContent,detail:detail.textContent,original:original.textContent},
+    en:{heading:'Correction: 0.999… = 1',body:'The archived labels below incorrectly equate 0.999… with “close to 1, never 1”. The infinite decimal is exactly 1. Every finite term of 0.9, 0.99, 0.999, … is below 1, but the sequence has limit 1. For an individual value below 1, use p = 1 − ε with 0 < ε < 1. The model numbers are illustrations, not measurements.',detail:'Mathematical explanation',original:'Historical source'},
+    ru:{heading:'Исправление: 0,999… = 1',body:'В исторических подписях ниже число 0,999… ошибочно названо «близким к 1, но никогда не равным 1». Бесконечная десятичная дробь в точности равна 1. Каждый конечный член последовательности 0,9; 0,99; 0,999; … меньше 1, но её предел равен 1. Для отдельного значения меньше 1 следует писать p = 1 − ε при 0 < ε < 1. Числа модели иллюстративны и не являются измерениями.',detail:'Математическое пояснение',original:'Исторический исходник'}
+  };
+  const render=()=>{
+    const lang=Object.hasOwn(copy,document.documentElement.lang)?document.documentElement.lang:'de';
+    note.setAttribute('aria-label',copy[lang].heading);
+    heading.textContent=copy[lang].heading;
+    body.textContent=copy[lang].body;
+    detail.textContent=copy[lang].detail;
+    original.textContent=copy[lang].original;
+  };
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  render();
+})();
