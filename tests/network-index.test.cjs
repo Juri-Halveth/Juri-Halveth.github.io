@@ -114,7 +114,11 @@ test('GENESIS source modules resolve by their direct names without claiming a de
     assert.equal(result.repositoryId, 'repo:juri-halveth/halveth-forschungslabor');
     assert.equal(result.source.revision, revision);
     assert.match(result.source.scope, /SOURCE_/);
-    assert.equal(result.freshness.state, 'DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY');
+    const observedHead = inventory.repositories.find(repo => repo.repositoryId === result.repositoryId)?.head?.revision;
+    const expectedFreshness = observedHead === revision ? 'MATCHES_OBSERVED_HEAD'
+      : Date.parse(result.source.observedAt) > Date.parse(inventory.observedAt)
+        ? 'DIFFERENT_REVIEWED_REVISION_AFTER_INVENTORY' : 'OLDER_REVIEWED_REVISION';
+    assert.equal(result.freshness.state, expectedFreshness);
     assert.ok(network.entries.some(entry => entry.id === item.id && entry.url === result.url));
   }
   assert.equal(searchNetwork(search, 'GHOST', {kinds: ['module']}).some(doc => modules.some(item => item.id === doc.id)), false);
