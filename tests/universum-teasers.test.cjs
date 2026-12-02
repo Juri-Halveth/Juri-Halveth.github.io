@@ -15,7 +15,7 @@ const manifest = context.window.HALVETH_TEASERS;
 test('each catalog project has one distinct, local, attributed teaser and three source-scoped steps', () => {
   assert.equal(manifest.schema, 'halveth.teasers.v1');
   const ids = catalog.projects.map(project => project.id);
-  assert.equal(ids.length, 18);
+  assert.equal(ids.length, 17);
   assert.deepEqual(Object.keys(manifest.entries).sort(), ids.sort());
   const media = new Set();
   for (const project of catalog.projects) {
@@ -39,7 +39,7 @@ test('each catalog project has one distinct, local, attributed teaser and three 
 
 test('new SVG teasers are static, self-contained project schematics', () => {
   const files = fs.readdirSync(path.join(route, 'assets/teasers')).filter(name => name.endsWith('.svg'));
-  assert.equal(files.length, 13);
+  assert.equal(files.length, 12);
   for (const file of files) {
     const svg = fs.readFileSync(path.join(route, 'assets/teasers', file), 'utf8');
     assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);

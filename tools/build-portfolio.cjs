@@ -59,10 +59,12 @@ if(fs.existsSync(materialPreviewDir)){
  put('modelle/material-20261117/assets/build-info.js','globalThis.HALVETH_BUILD=Object.freeze('+JSON.stringify(build)+');\n');
 }
 put('universum/data/catalog.js','window.HALVETH_CATALOG =\n'+JSON.stringify(siteCatalog,null,2)+';\n');
-// Keep the two browser entry URLs bound to the exact file bytes served by Pages.
+const {buildAgentSpace}=require('./build-agent-space.cjs');
+buildAgentSpace(root,siteCatalog);
+// Keep the project catalog, identities and entry URLs bound to the exact file bytes served by Pages.
 const starshipIndex='universum/index.html';
 let starshipHtml=fs.readFileSync(path.join(root,starshipIndex),'utf8');
-for(const asset of ['data/catalog.js','app.js']){
+for(const asset of ['data/catalog.js','data/briefs.js','flight-model.js','teaser-manifest.js','app.js']){
  const currentDigest=createHash('sha256').update(fs.readFileSync(path.join(root,'universum',asset))).digest('hex').slice(0,12);
  const prefix='src="'+asset+'?v=';
  const chunks=starshipHtml.split(prefix);
@@ -70,8 +72,6 @@ for(const asset of ['data/catalog.js','app.js']){
  starshipHtml=chunks[0]+prefix+currentDigest+chunks[1].slice(12);
 }
 put(starshipIndex,starshipHtml);
-const {buildAgentSpace}=require('./build-agent-space.cjs');
-buildAgentSpace(root,siteCatalog);
 const {search:networkSearch}=require('./build-network-index.cjs').buildNetworkIndex(root);
 const routes=['','suche/','profil/','arbeiten/','koennen/','belege/','forschung/','modelle/','audits/','lernen/','motion/','handbuch/','pulsar/','zertifikate/','werkzertifikate/'];
 for(const lang of Object.keys(copy)){
@@ -145,4 +145,4 @@ put('llms.txt',[
 ].join('\n'));
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(copy).flatMap(l=>routes.filter(r=>!['pulsar/','zertifikate/','werkzertifikate/'].includes(r)).map(r=>'<url><loc>https://juri-halveth.github.io/'+(l==='de'?'':l+'/')+r+'</loc></url>')).join('')+'<url><loc>https://juri-halveth.github.io/universum/</loc></url><url><loc>https://juri-halveth.github.io/universum/lucineta/</loc></url></urlset>\n');
 put('profil/CV-Juri-Halveth.md','# Juri\n\nSoftwareentwicklung · interaktive Grafik · Lernangebote\n\nEntwicklung mit KI-Unterstützung.\n\n[Projekte und Arbeitsproben](https://juri-halveth.github.io/profil/)\n\nKontakt: juri@halveth.de\n');
-console.log(`Built ${routes.length*3+1} public pages with 13 curated projects from 18 public source entries.`);
+console.log(`Built ${routes.length*3+1} public pages with 13 curated projects from ${siteCatalog.projects.length} public source entries.`);

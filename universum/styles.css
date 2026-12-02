@@ -136,7 +136,6 @@
 .portal[data-signature=mein-lernportal] .portal-art{border-radius:4px 23px 4px 23px}
 .portal[data-signature=halveth-field-difference-lab] .portal-art{border-radius:3px;background:linear-gradient(90deg,hsla(var(--hue,190),85%,67%,.18) 0 47%,rgba(4,11,23,.96) 47% 53%,hsla(var(--hue,190),85%,67%,.3) 53%)}
 .portal[data-signature=c-drohne-red-room] .portal-art{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.portal[data-signature=halveth-realms] .portal-art{clip-path:polygon(50% 0,85% 13%,100% 50%,85% 87%,50% 100%,15% 87%,0 50%,15% 13%)}
 .portal[data-signature=fortuna] .portal-art{border-radius:50% 15% 50% 15%}
 .portal[data-signature=lernstudio] .portal-art{border-radius:18px 3px 18px 3px}
 

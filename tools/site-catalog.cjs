@@ -5,7 +5,7 @@ const {renderProjectEntrance}=require('./render-project-entrance.cjs');
 const {guideLink,renderVisitorCorridor}=require('./render-visitor-corridor.cjs');
 const languages=['de','en','ru'];
 const groups=['software','worlds','research','learning'];
-const withdrawnFromPortfolio=new Set(['halveth-unreal','halveth-realms','halveth-morrowind-genesis']);
+const withdrawnFromPortfolio=new Set(['halveth-unreal','halveth-morrowind-genesis']);
 const sourceLabels={de:{snapshot:'Quellstand',branch:'Code im Standardbranch'},en:{snapshot:'Source snapshot',branch:'Code on default branch'},ru:{snapshot:'Версия исходников',branch:'Код в основной ветке'}};
 const releaseLabels={de:'Windows-Release',en:'Windows release',ru:'Выпуск для Windows'};
 const prLabels={de:'Forschungsentwurf · PR',en:'Research draft · PR',ru:'Черновик исследования · PR'};
@@ -62,17 +62,18 @@ function publishedSubspaces(project){
  return (project.site.subspaces||[]).filter(row=>row.availability===undefined||row.availability==='PUBLISHED');
 }
 function validateSiteCatalog(catalog){
- if(catalog?.schema!=='halveth.portal.catalog.v1'||!Array.isArray(catalog.projects)||catalog.projects.length!==18)throw Error('Public catalog must bind current 18-entry snapshot');
+ if(catalog?.schema!=='halveth.portal.catalog.v1'||!Array.isArray(catalog.projects)||catalog.projects.length!==17)throw Error('Public catalog must bind current 17-entry selection');
  if(typeof catalog.source_date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(catalog.source_date)||new Date(catalog.source_date+'T00:00:00Z').toISOString().slice(0,10)!==catalog.source_date)throw Error('Invalid catalog source date');
  if(typeof catalog.inventory_observed_at!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(catalog.inventory_observed_at)||new Date(catalog.inventory_observed_at+'T00:00:00Z').toISOString().slice(0,10)!==catalog.inventory_observed_at)throw Error('Invalid inventory observation date');
  const inventory=catalog.inventory_counts;
  if(!inventory||!Number.isSafeInteger(inventory.owner_repositories)||!Number.isSafeInteger(inventory.public_repositories)||!Number.isSafeInteger(inventory.private_repositories)||!Number.isSafeInteger(inventory.public_pages)
-  ||inventory.public_repositories!==catalog.projects.length||inventory.private_repositories<0||inventory.public_pages<0||inventory.public_pages>inventory.public_repositories
+  ||inventory.public_repositories!==18||inventory.private_repositories<0||inventory.public_pages<0||inventory.public_pages>inventory.public_repositories
   ||inventory.owner_repositories!==inventory.public_repositories+inventory.private_repositories)throw Error('Inventory count mismatch');
  if(!Array.isArray(catalog.home_featured_ids)||catalog.home_featured_ids.length!==4||new Set(catalog.home_featured_ids).size!==4)throw Error('Four unique selected entries required');
  const ids=new Set(),repositories=new Set();let projectCount=0,metaCount=0;
  for(const p of catalog.projects){
   if(typeof p.id!=='string'||!/^[A-Za-z0-9.-]+$/.test(p.id)||ids.has(p.id))throw Error('Unique public catalog ID required');
+  if(p.id.toLowerCase()==='halveth-realms')throw Error('Retired game cannot reenter the public catalog');
   ids.add(p.id);
   if(p.visibility!=='public'||p.repository!==`Juri-Halveth/${p.id}`||repositories.has(p.repository))throw Error('Public repository identity mismatch');
   repositories.add(p.repository);
@@ -106,7 +107,7 @@ function validateSiteCatalog(catalog){
   if(p.site.revision!==null&&(typeof p.site.revision_observed_at!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(p.site.revision_observed_at)||new Date(p.site.revision_observed_at+'T00:00:00Z').toISOString().slice(0,10)!==p.site.revision_observed_at))throw Error('Pinned revision needs a valid observation date');
   if(p.site.revision!==null&&p.source_url!==`https://github.com/${p.repository}/tree/${p.site.revision}`)throw Error('Pinned source URL and revision mismatch');
  }
- if(projectCount!==16||metaCount!==2||!catalog.projects.find(p=>p.id==='Juri-Halveth'&&p.site.entry_type==='META')||!catalog.projects.find(p=>p.id==='Juri-Halveth.github.io'&&p.site.entry_type==='META'))throw Error('Project and meta entry split required');
+ if(projectCount!==15||metaCount!==2||!catalog.projects.find(p=>p.id==='Juri-Halveth'&&p.site.entry_type==='META')||!catalog.projects.find(p=>p.id==='Juri-Halveth.github.io'&&p.site.entry_type==='META'))throw Error('Project and meta entry split required');
  for(const id of catalog.home_featured_ids)if(!catalog.projects.some(p=>p.id===id&&p.site.entry_type==='PROJECT'))throw Error('Featured project missing');
  return catalog;
 }

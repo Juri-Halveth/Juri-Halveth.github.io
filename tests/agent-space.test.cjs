@@ -14,7 +14,7 @@ const {buildAgentSpace} = require('../tools/build-agent-space.cjs');
 
 test('agent overview addresses exactly the public catalog with exact context bytes', () => {
   assert.equal(overview.schema, 'halveth.agent-space.v1');
-  assert.equal(overview.count, 18);
+  assert.equal(overview.count, 17);
   assert.deepEqual(overview.projects.map(p => p.id), catalog.projects.map(p => p.id));
   assert.equal(overview.access.mode, 'READ_PUBLIC');
   assert.equal(overview.access.writes, false);
@@ -95,8 +95,9 @@ test('Seedspace agent context distinguishes its published scene from the local N
 
 test('a newer catalog source cannot inherit reviewed project claims', () => {
   const changed = structuredClone(catalog);
-  changed.projects[10].site.revision = 'a'.repeat(40);
-  changed.projects[10].source_url = 'https://github.com/Juri-Halveth/fortuna/tree/' + 'a'.repeat(40);
+  const fortuna = changed.projects.find(project => project.id === 'fortuna');
+  fortuna.site.revision = 'a'.repeat(40);
+  fortuna.source_url = 'https://github.com/Juri-Halveth/fortuna/tree/' + 'a'.repeat(40);
   assert.throws(() => buildAgentSpace(root, changed), /Project brief source drift: fortuna/);
-  assert.equal(overview.projects.length, 18);
+  assert.equal(overview.projects.length, 17);
 });

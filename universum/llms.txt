@@ -3,7 +3,7 @@
 Current observed public inventory, entry descriptions and coverage: https://juri-halveth.github.io/universum/api/network.json
 Shared public description search data: https://juri-halveth.github.io/universum/api/search.json
 Search entrance: https://juri-halveth.github.io/suche/
-Dated editorial selection (18 repository entries; source 2026-11-02): https://juri-halveth.github.io/universum/api/space.json
+Dated editorial selection (17 repository entries; source 2026-11-02): https://juri-halveth.github.io/universum/api/space.json
 Typed public project-topic relations: https://juri-halveth.github.io/universum/api/relations.json
 Relations are catalog membership snapshots, not causal links or live process events.
 The broader index states its exact coverage; it does not search every repository file, private source or external site.

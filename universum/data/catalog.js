@@ -3,7 +3,7 @@ window.HALVETH_CATALOG =
   "schema": "halveth.portal.catalog.v1",
   "source_date": "2026-11-02",
   "source_kind": "2026-11-02 editorial source review, supplemented by 2026-11-03 owner inventory and source-bound Pages observations; navigation, not complete runtime verification",
-  "inventory_scope": "Read-only owner inventory on 2026-11-03: 29 repositories, 18 public and 11 private; 11 public repositories with Pages configured. This catalog exposes only the 18 public entries. No private names exported.",
+  "inventory_scope": "Read-only owner inventory on 2026-11-03: 29 repositories, 18 public and 11 private; 11 public repositories with Pages configured. The current catalog presents 17 of those public entries. No private names exported.",
   "inventory_observed_at": "2026-11-03",
   "inventory_counts": {
     "owner_repositories": 29,
@@ -540,48 +540,6 @@ window.HALVETH_CATALOG =
             "scope": "Сцена представляет учебный случай."
           }
         }
-      }
-    },
-    {
-      "id": "halveth-realms",
-      "repository": "Juri-Halveth/halveth-realms",
-      "title": "HALVETH REALMS",
-      "tagline": "Eine erzeugte Welt mit speicherbarer Geschichte.",
-      "description": "Die lokale Electron-/WebGL-Vorschau verbindet Weltseed, Begegnungen und gespeicherte Veränderungen; sie ist ein Spielprototyp.",
-      "categories": [
-        "worlds"
-      ],
-      "kind": "Spielbare Desktop-Vorschau",
-      "url": "https://github.com/Juri-Halveth/halveth-realms/releases/tag/v0.2.0",
-      "action": "Windows-Vorschau v0.2.0 öffnen",
-      "evidence": "README gelesen",
-      "reviewed": true,
-      "visibility": "public",
-      "featured": false,
-      "source_url": "https://github.com/Juri-Halveth/halveth-realms/blob/main/README.md",
-      "site": {
-        "entry_type": "PROJECT",
-        "primary_category": "worlds",
-        "title": {
-          "de": "Spielwelten und Regeln erkunden",
-          "en": "Explore game worlds and rules",
-          "ru": "Исследовать игровые миры и правила"
-        },
-        "summary": {
-          "de": "Ein Spielprototyp mit dokumentierten Weltregeln und lokalem Startweg.",
-          "en": "A game prototype with documented world rules and a local start guide.",
-          "ru": "Игровой прототип с описанными правилами мира и локальным запуском."
-        },
-        "action": {
-          "de": "Code & Anleitung",
-          "en": "Code & guide",
-          "ru": "Код и руководство"
-        },
-        "status": "RELEASE_ENTRY",
-        "revision": null,
-        "editorial_state": "WITHDRAWN_FROM_PORTFOLIO",
-        "revision_observed_at": null,
-        "release_tag": "v0.2.0"
       }
     },
     {

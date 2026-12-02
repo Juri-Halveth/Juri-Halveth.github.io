@@ -26,12 +26,12 @@ test('scene identity order matches the published project and topic catalog', () 
 });
 
 test('each current project and topic has a stable distinct identity', () => {
-  assert.equal(flight.PROJECT_IDS.length, 18);
+  assert.equal(flight.PROJECT_IDS.length, 17);
   assert.equal(flight.TOPIC_IDS.length, 6);
   const projectMarks = flight.PROJECT_IDS.map((id, index) => flight.identity(id, index));
   const topicMarks = flight.TOPIC_IDS.map((id) => flight.topicIdentity(id));
-  assert.equal(new Set(projectMarks.map((mark) => mark.glyph)).size, 18);
-  assert.equal(new Set(projectMarks.map((mark) => mark.signature)).size, 18);
+  assert.equal(new Set(projectMarks.map((mark) => mark.glyph)).size, 17);
+  assert.equal(new Set(projectMarks.map((mark) => mark.signature)).size, 17);
   assert.equal(new Set(topicMarks.map((mark) => mark.glyph)).size, 6);
   assert.equal(new Set(topicMarks.map((mark) => mark.signature)).size, 6);
   assert.deepEqual(projectMarks.map((mark) => mark.signature), [...flight.PROJECT_IDS]);
@@ -45,7 +45,7 @@ test('project and topic world points keep their own IDs and never wrap', () => {
   const topics = flight.TOPIC_IDS.map((_, index) => flight.topicWorld(index));
   assert.deepEqual(projects.map((point) => point.id), [...flight.PROJECT_IDS]);
   assert.deepEqual(topics.map((point) => point.id), flight.TOPIC_IDS.map((id) => 'topic-' + id));
-  assert.equal(new Set([...projects, ...topics].map((point) => point.id)).size, 24);
+  assert.equal(new Set([...projects, ...topics].map((point) => point.id)).size, 23);
   assert(projects.every((point, index) => point.z === 40 + index * 11));
   assert(topics.every((point, index) => point.z === 30 + index * 36));
   assert(projects.every((point) => Math.hypot(point.x, point.y) > 2));
@@ -57,7 +57,7 @@ test('project and topic world points keep their own IDs and never wrap', () => {
       assert(projection.y > 24 && projection.y < 406, point.id + ' y at ' + width);
     }
   }
-  assert.throws(() => flight.projectWorld(18), /project index/);
+  assert.throws(() => flight.projectWorld(17), /project index/);
   assert.throws(() => flight.topicWorld(6), /topic index/);
 });
 

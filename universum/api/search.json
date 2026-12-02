@@ -1,10 +1,11 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "b26458cc40228ccde84c6af397e73fa2050c7ccca0cd20f44f31d4590b1fb9d1",
+  "revision": "22e9f6485788342f9fd44d349752fff3d6004a0541b1f589e8c0c918b71dd727",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
-    "repositoryScope": "Complete public owner inventory at observedAt, including forks and metadata repositories; README bytes are anonymously accessible.",
+    "inventoryRepositoryCount": 23,
+    "repositoryScope": "Published selection from the public owner inventory at observedAt, including forks and metadata repositories. Retired products are excluded from all search and network views.",
     "searchable": [
       "Public repository descriptions",
       "Reviewed README descriptions or bounded automatic excerpts at an observed HEAD",
@@ -29,7 +30,7 @@
     },
     "catalogSnapshot": {
       "date": "2026-11-02",
-      "records": 18
+      "records": 17
     },
     "researchSnapshot": {
       "date": "2026-10-21T22:37:24Z",
@@ -43,23 +44,23 @@
     "sourceChangedDoesNotInvalidateHistoricalEvidence": true
   },
   "counts": {
-    "repositories": 23,
+    "repositories": 22,
     "forks": 2,
-    "nonForkRepositories": 21,
+    "nonForkRepositories": 20,
     "metaRepositories": 2,
     "pagesConfigured": 12,
-    "catalogEntries": 18,
-    "catalogProjectEntries": 16,
+    "catalogEntries": 17,
+    "catalogProjectEntries": 15,
     "portfolioCards": 13,
-    "documents": 78,
+    "documents": 76,
     "currentSearchDocuments": 35,
-    "historicalDocuments": 40,
-    "defaultHiddenDocuments": 43,
-    "withdrawnRepositoryEntries": 3,
+    "historicalDocuments": 39,
+    "defaultHiddenDocuments": 41,
+    "withdrawnRepositoryEntries": 2,
     "uncataloguedPublicRepositories": 5,
     "modules": 10,
     "independentSites": 5,
-    "relations": 42
+    "relations": 41
   },
   "documents": [
     {
@@ -311,42 +312,6 @@
       "freshness": {
         "state": "OLDER_REVIEWED_REVISION",
         "observedHead": "e927394b0d465fd8034ce6b7ecc1ab13875e1fba",
-        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
-      }
-    },
-    {
-      "id": "catalog:repo:juri-halveth/halveth-realms:2026-11-02",
-      "repositoryId": "repo:juri-halveth/halveth-realms",
-      "kind": "catalog-entry",
-      "title": {
-        "de": "Spielwelten und Regeln erkunden",
-        "en": "Explore game worlds and rules",
-        "ru": "Исследовать игровые миры и правила"
-      },
-      "summary": {
-        "de": "Ein Spielprototyp mit dokumentierten Weltregeln und lokalem Startweg.",
-        "en": "A game prototype with documented world rules and a local start guide.",
-        "ru": "Игровой прототип с описанными правилами мира и локальным запуском."
-      },
-      "url": "https://github.com/Juri-Halveth/halveth-realms/releases/tag/v0.2.0",
-      "source": {
-        "url": "https://github.com/Juri-Halveth/halveth-realms/blob/main/README.md",
-        "revision": null,
-        "observedAt": "2026-11-02",
-        "reviewedAt": "2026-11-02",
-        "scope": "DATED_EDITORIAL_CATALOG_DESCRIPTION"
-      },
-      "aliases": [
-        "halveth-realms",
-        "HALVETH REALMS",
-        "project:halveth-realms"
-      ],
-      "text": "HALVETH REALMS Eine erzeugte Welt mit speicherbarer Geschichte. Die lokale Electron-/WebGL-Vorschau verbindet Weltseed, Begegnungen und gespeicherte Veränderungen; sie ist ein Spielprototyp. Spielwelten und Regeln erkunden Explore game worlds and rules Исследовать игровые миры и правила Ein Spielprototyp mit dokumentierten Weltregeln und lokalem Startweg. A game prototype with documented world rules and a local start guide. Игровой прототип с описанными правилами мира и локальным запуском. Ein lokaler Electron- und WebGL-Prototyp erzeugt eine Spielwelt aus einem Seed und speichert ausgewählte Veränderungen und Begegnungen. Die veröffentlichte Desktop-Vorschau lässt eine eigene Welt mit wiederkehrenden Zuständen erkunden. Lokale Gastsitzungen und gespeicherte Weltzustände sind kein öffentlich betriebener MMO-Dienst.",
-      "historical": true,
-      "editorialState": "WITHDRAWN_FROM_PORTFOLIO",
-      "freshness": {
-        "state": "UNPINNED_SOURCE",
-        "observedHead": "22f3a706f88b0e186d9f6dc2807540e857ad2136",
         "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
       }
     },
@@ -1597,47 +1562,6 @@
       "freshness": {
         "state": "MATCHES_OBSERVED_HEAD",
         "observedHead": "e927394b0d465fd8034ce6b7ecc1ab13875e1fba",
-        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
-      }
-    },
-    {
-      "id": "readme:repo:juri-halveth/halveth-realms:22f3a706f88b0e186d9f6dc2807540e857ad2136",
-      "repositoryId": "repo:juri-halveth/halveth-realms",
-      "githubRepositoryId": 1376541745,
-      "repositoryType": "project",
-      "kind": "repository",
-      "title": {
-        "de": "Scarlet Garden · Fantasywelten",
-        "en": "Scarlet Garden · Fantasywelten",
-        "ru": "Scarlet Garden · Fantasywelten"
-      },
-      "summary": {
-        "de": "Eigenständiger Fantasy-Spielprototyp mit prozeduralen Welten und lokalen Figurendialogen. Öffentliche Quelle; aus der aktuellen Portfolioauswahl zurückgezogen.",
-        "en": "Eigenständiger Fantasy-Spielprototyp mit prozeduralen Welten und lokalen Figurendialogen. Öffentliche Quelle; aus der aktuellen Portfolioauswahl zurückgezogen.",
-        "ru": "Eigenständiger Fantasy-Spielprototyp mit prozeduralen Welten und lokalen Figurendialogen. Öffentliche Quelle; aus der aktuellen Portfolioauswahl zurückgezogen."
-      },
-      "url": "https://github.com/Juri-Halveth/halveth-realms",
-      "source": {
-        "url": "https://github.com/Juri-Halveth/halveth-realms/blob/22f3a706f88b0e186d9f6dc2807540e857ad2136/README.md",
-        "revision": "22f3a706f88b0e186d9f6dc2807540e857ad2136",
-        "observedAt": "2026-11-17T22:18:28.842405+00:00",
-        "scope": "PUBLIC_README_DESCRIPTION_ONLY"
-      },
-      "aliases": [
-        "Scarlet Garden",
-        "Fantasywelten",
-        "Prozedurale Welten",
-        "Figurendialoge",
-        "Optional Blockchain",
-        "halveth-realms"
-      ],
-      "text": "Scarlet Garden · Fantasywelten. Eigenständiger Fantasy-Spielprototyp mit prozeduralen Welten und lokalen Figurendialogen. Öffentliche Quelle; aus der aktuellen Portfolioauswahl zurückgezogen. Stichworte: Scarlet Garden, Fantasywelten, Prozedurale Welten, Figurendialoge, Optional Blockchain.",
-      "historical": false,
-      "editorialState": "WITHDRAWN_FROM_PORTFOLIO",
-      "primaryNames": [],
-      "freshness": {
-        "state": "MATCHES_OBSERVED_HEAD",
-        "observedHead": "22f3a706f88b0e186d9f6dc2807540e857ad2136",
         "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
       }
     },

@@ -10,12 +10,12 @@ const root=path.resolve(__dirname,'..');
 const catalog=require('../data/site-catalog.json');
 const read=route=>new JSDOM(fs.readFileSync(path.join(root,route,'index.html'),'utf8')).window.document;
 
-test('one public source binds 18 repository entries, 16 projects and the 13 active portfolio cards',()=>{
+test('one public source binds 17 repository entries, 15 projects and the 13 active portfolio cards',()=>{
  assert.equal(validateSiteCatalog(catalog),catalog);
  const projects=catalog.projects.filter(p=>p.site.entry_type==='PROJECT');
- assert.equal(projects.length,16);
+ assert.equal(projects.length,15);
  assert.equal(catalog.projects.filter(p=>p.site.entry_type==='META').length,2);
- assert.deepEqual(projects.filter(p=>p.site.editorial_state==='WITHDRAWN_FROM_PORTFOLIO').map(p=>p.id).sort(),['halveth-morrowind-genesis','halveth-realms','halveth-unreal']);
+ assert.deepEqual(projects.filter(p=>p.site.editorial_state==='WITHDRAWN_FROM_PORTFOLIO').map(p=>p.id).sort(),['halveth-morrowind-genesis','halveth-unreal']);
  const lab=fs.readFileSync(path.join(root,'universum/data/catalog.js'),'utf8');
  assert.equal(lab,'window.HALVETH_CATALOG =\n'+JSON.stringify(catalog,null,2)+';\n');
  for(const lang of ['','en/','ru/']){
@@ -143,7 +143,7 @@ test('catalog rejects duplicate identity, wrong source revision, URL origin and 
  bad(x=>x.projects[0].site.revision_observed_at='2026-02-30');
  bad(x=>x.projects.find(p=>p.id==='halveth-tresor').site.release_tag='v2.0.0');
  bad(x=>x.projects.find(p=>p.id==='halveth-tron-security-lab').site.pr_number=2);
- bad(x=>x.projects.find(p=>p.id==='halveth-realms').site.editorial_state='CURRENT');
+ bad(x=>x.projects.find(p=>p.id==='halveth-unreal').site.editorial_state='CURRENT');
  bad(x=>x.projects[0].site.subspaces[0].url='https://example.com/halveth-scarlet/entities/');
  bad(x=>x.projects[0].site.subspaces[0].source_revision='a'.repeat(40));
  bad(x=>x.projects[0].site.subspaces[0].label.en='');

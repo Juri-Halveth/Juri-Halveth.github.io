@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {validateInventory, repositoryId} = require('./refresh-network-inventory.cjs');
-const withdrawn = new Set(['halveth-unreal', 'halveth-realms', 'halveth-morrowind-genesis']);
+const withdrawn = new Set(['halveth-unreal', 'halveth-morrowind-genesis']);
 const meta = new Set(['Juri-Halveth', 'Juri-Halveth.github.io']);
 const hash = value => createHash('sha256').update(value).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
@@ -56,8 +56,11 @@ function makeNetworkIndex(root) {
   assert(descriptions.schema === 'halveth.reviewed-public-descriptions.v1' && Array.isArray(descriptions.documents), 'reviewed README descriptions missing');
   assert(entries.schema === 'halveth.public-network-entries.v1' && Array.isArray(entries.documents) && Array.isArray(entries.sharedSources), 'reviewed public entries missing');
   assert(externalSites.schema === 'halveth.public-network-sites.v1' && Array.isArray(externalSites.documents), 'public site entries invalid');
-  const repositories = new Map(inventory.repositories.map(repo => [repo.repositoryId, repo]));
-  const byFullName = new Map(inventory.repositories.map(repo => [repo.fullName.toLowerCase(), repo]));
+  // A retired product stays out of publication even if a future inventory still lists its repository.
+  const published = inventory.repositories.filter(repo =>
+    repo.githubRepositoryId !== 1376541745 && repo.name.toLowerCase() !== 'halveth-realms');
+  const repositories = new Map(published.map(repo => [repo.repositoryId, repo]));
+  const byFullName = new Map(published.map(repo => [repo.fullName.toLowerCase(), repo]));
   const documents = [], seen = new Set();
   function add(candidate) {
     if (candidate.repositoryId && !repositories.has(candidate.repositoryId)) return; // Removed/private repositories leave the active index.
@@ -74,7 +77,7 @@ function makeNetworkIndex(root) {
       observedHead: repo?.head.revision || null, inventoryObservedAt: inventory.observedAt};
     documents.push(document);
   }
-  for (const repo of inventory.repositories) {
+  for (const repo of published) {
     const candidates = descriptions.documents.filter(doc => doc.repositoryId === repo.repositoryId);
     const reviewed = candidates.find(doc => doc.source?.revision === repo.head.revision);
     if (reviewed) add(reviewed);
@@ -130,8 +133,8 @@ function makeNetworkIndex(root) {
   }
   documents.sort((a, b) => a.id.localeCompare(b.id, 'en'));
   const relations = [];
-  for (const repo of inventory.repositories) {
-    for (const name of repo.readme.mentionedRepositories.filter(name => name.toLowerCase() !== repo.name.toLowerCase())) relations.push({id: `readme-link:${repo.repositoryId}:${repositoryId(name)}`,
+  for (const repo of published) {
+    for (const name of repo.readme.mentionedRepositories.filter(name => name.toLowerCase() !== repo.name.toLowerCase() && repositories.has(repositoryId(name)))) relations.push({id: `readme-link:${repo.repositoryId}:${repositoryId(name)}`,
       type: 'PUBLIC_README_LINK', from: repo.repositoryId, to: repositoryId(name), source: {url: repo.readme.url, revision: repo.readme.revision, sha256: repo.readme.sha256, observedAt: repo.readme.observedAt}, claimCeiling: 'EXPLICIT_LINK_NOT_DEPENDENCY_OR_CAUSATION'});
   }
   for (const document of documents.filter(doc => doc.kind === 'module')) relations.push({id: `entry:${document.id}`, type: 'PUBLIC_ENTRY_OF_REPOSITORY', from: document.repositoryId, to: document.id, source: document.source, claimCeiling: 'REVIEWED_PUBLIC_NAVIGATION_ENTRY'});
@@ -145,16 +148,18 @@ function makeNetworkIndex(root) {
     relations.push({id: binding.id, type: 'SHARED_SOURCE_BYTES_AT_REVISIONS', from: binding.repositoryIds[0], to: binding.repositoryIds[1], sha256: binding.sha256, sources: binding.sources, observedAt: binding.observedAt, claimCeiling: binding.claimCeiling});
   }
   relations.sort((a, b) => a.id.localeCompare(b.id, 'en'));
-  const counts = {repositories: inventory.repositories.length, forks: inventory.counts.forks, nonForkRepositories: inventory.repositories.length - inventory.counts.forks,
-    metaRepositories: inventory.repositories.filter(repo => meta.has(repo.name)).length, pagesConfigured: inventory.counts.pagesConfigured,
+  const forks = published.filter(repo => repo.fork).length;
+  const counts = {repositories: published.length, forks, nonForkRepositories: published.length - forks,
+    metaRepositories: published.filter(repo => meta.has(repo.name)).length, pagesConfigured: published.filter(repo => repo.hasPages).length,
     catalogEntries: catalog.projects.length, catalogProjectEntries: catalog.projects.filter(project => project.site.entry_type === 'PROJECT').length,
     portfolioCards: catalog.projects.filter(project => project.site.entry_type === 'PROJECT' && project.site.editorial_state === 'CURRENT').length,
     documents: documents.length, currentSearchDocuments: documents.filter(doc => !doc.historical && doc.editorialState === 'CURRENT').length,
     historicalDocuments: documents.filter(doc => doc.historical).length, defaultHiddenDocuments: documents.filter(doc => doc.historical || doc.editorialState !== 'CURRENT').length,
-    withdrawnRepositoryEntries: inventory.repositories.filter(repo => withdrawn.has(repo.name)).length,
-    uncataloguedPublicRepositories: inventory.repositories.filter(repo => !catalog.projects.some(project => project.id === repo.name)).length,
+    withdrawnRepositoryEntries: published.filter(repo => withdrawn.has(repo.name)).length,
+    uncataloguedPublicRepositories: published.filter(repo => !catalog.projects.some(project => project.id === repo.name)).length,
     modules: documents.filter(doc => doc.kind === 'module').length, independentSites: documents.filter(doc => doc.kind === 'site').length, relations: relations.length};
-  const coverage = {mode: 'PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS', repositoryScope: 'Complete public owner inventory at observedAt, including forks and metadata repositories; README bytes are anonymously accessible.',
+  const coverage = {mode: 'PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS', inventoryRepositoryCount: inventory.repositories.length,
+    repositoryScope: 'Published selection from the public owner inventory at observedAt, including forks and metadata repositories. Retired products are excluded from all search and network views.',
     searchable: ['Public repository descriptions', 'Reviewed README descriptions or bounded automatic excerpts at an observed HEAD', 'Reviewed public entry points and independent sites', 'Dated catalog, research and technical sample descriptions when archive is enabled'],
     notIndexed: ['Full repository file contents', 'All Git branches or commit history', 'Private repositories, local journals and conversations', 'Unlisted external websites or their full text'],
     archiveDefault: false, inventoryObservedAt: inventory.observedAt, selectedProjectSnapshot: {date: selected.sourceDate, records: selected.projects.length},
@@ -165,7 +170,7 @@ function makeNetworkIndex(root) {
   const search = {schema: 'halveth.network-search.v1', revision, observedAt: inventory.observedAt, coverage, counts, documents};
   const network = {schema: 'halveth.public-network.v1', revision, observedAt: inventory.observedAt, coverage, counts, sources,
     search: {json: 'search.json', module: 'search.mjs', sha256: hash(json(search)), queryModule: '../../network-search.mjs'},
-    repositories: inventory.repositories.map(repo => ({id: repo.repositoryId, githubRepositoryId: repo.githubRepositoryId, name: repo.name, fullName: repo.fullName, url: repo.url,
+    repositories: published.map(repo => ({id: repo.repositoryId, githubRepositoryId: repo.githubRepositoryId, name: repo.name, fullName: repo.fullName, url: repo.url,
       role: meta.has(repo.name) ? 'META' : repo.fork ? 'FORK' : 'PROJECT_SOURCE', fork: repo.fork, archived: repo.archived, editorialState: withdrawn.has(repo.name) ? 'WITHDRAWN_FROM_PORTFOLIO' : 'CURRENT',
       head: repo.head, readme: {url: repo.readme.url, revision: repo.readme.revision, sha256: repo.readme.sha256, observedAt: repo.readme.observedAt},
       catalogSource: (() => {const old = catalog.projects.find(project => project.id === repo.name); return old ? {url: old.source_url, revision: old.site.revision, reviewedAt: catalog.source_date, freshness: old.site.revision === null ? 'UNPINNED_SOURCE' : old.site.revision === repo.head.revision ? 'MATCHES_OBSERVED_HEAD' : 'OLDER_REVIEWED_REVISION'} : null;})()})),

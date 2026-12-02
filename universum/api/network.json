@@ -1,10 +1,11 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "b26458cc40228ccde84c6af397e73fa2050c7ccca0cd20f44f31d4590b1fb9d1",
+  "revision": "22e9f6485788342f9fd44d349752fff3d6004a0541b1f589e8c0c918b71dd727",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
-    "repositoryScope": "Complete public owner inventory at observedAt, including forks and metadata repositories; README bytes are anonymously accessible.",
+    "inventoryRepositoryCount": 23,
+    "repositoryScope": "Published selection from the public owner inventory at observedAt, including forks and metadata repositories. Retired products are excluded from all search and network views.",
     "searchable": [
       "Public repository descriptions",
       "Reviewed README descriptions or bounded automatic excerpts at an observed HEAD",
@@ -29,7 +30,7 @@
     },
     "catalogSnapshot": {
       "date": "2026-11-02",
-      "records": 18
+      "records": 17
     },
     "researchSnapshot": {
       "date": "2026-10-21T22:37:24Z",
@@ -43,23 +44,23 @@
     "sourceChangedDoesNotInvalidateHistoricalEvidence": true
   },
   "counts": {
-    "repositories": 23,
+    "repositories": 22,
     "forks": 2,
-    "nonForkRepositories": 21,
+    "nonForkRepositories": 20,
     "metaRepositories": 2,
     "pagesConfigured": 12,
-    "catalogEntries": 18,
-    "catalogProjectEntries": 16,
+    "catalogEntries": 17,
+    "catalogProjectEntries": 15,
     "portfolioCards": 13,
-    "documents": 78,
+    "documents": 76,
     "currentSearchDocuments": 35,
-    "historicalDocuments": 40,
-    "defaultHiddenDocuments": 43,
-    "withdrawnRepositoryEntries": 3,
+    "historicalDocuments": 39,
+    "defaultHiddenDocuments": 41,
+    "withdrawnRepositoryEntries": 2,
     "uncataloguedPublicRepositories": 5,
     "modules": 10,
     "independentSites": 5,
-    "relations": 42
+    "relations": 41
   },
   "sources": [
     {
@@ -69,12 +70,12 @@
     },
     {
       "path": "data/site-catalog.json",
-      "sha256": "5c435ec727675003cb45d4bd84424480e7681c39a42c4166eff5667566bdd14a",
+      "sha256": "05fc44bfaee9151f648eb287303cfba4b6b8477eae42bfea14499b1d6972916b",
       "role": "DATED_EDITORIAL_SELECTION"
     },
     {
       "path": "data/project-briefs.json",
-      "sha256": "d8f7206c88e072c5c1fecabdbf86db60d6c3e426f430f37b47c4c23c87269059",
+      "sha256": "f2504e9f3a7a50118f8dd9db166cde0f5c8c9e5787a24685056b43f4778d1bf2",
       "role": "DATED_REVIEWED_SOURCE_DESCRIPTIONS"
     },
     {
@@ -116,7 +117,7 @@
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "384c4283a0e49e861998dad7c81390e782e9c0b601d3c05af3efc7991146fdfc",
+    "sha256": "7aec1dd7ebfe0a7f86fbf6401196b1fc72b1d2d82378eb4afe7f513ffd4362cf",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [
@@ -393,35 +394,6 @@
         "revision": "f4349d013efb7105e2875784a0c7c16d2026e3da",
         "reviewedAt": "2026-11-02",
         "freshness": "OLDER_REVIEWED_REVISION"
-      }
-    },
-    {
-      "id": "repo:juri-halveth/halveth-realms",
-      "githubRepositoryId": 1376541745,
-      "name": "halveth-realms",
-      "fullName": "Juri-Halveth/halveth-realms",
-      "url": "https://github.com/Juri-Halveth/halveth-realms",
-      "role": "PROJECT_SOURCE",
-      "fork": false,
-      "archived": false,
-      "editorialState": "WITHDRAWN_FROM_PORTFOLIO",
-      "head": {
-        "revision": "22f3a706f88b0e186d9f6dc2807540e857ad2136",
-        "url": "https://github.com/Juri-Halveth/halveth-realms/commit/22f3a706f88b0e186d9f6dc2807540e857ad2136",
-        "observedAt": "2026-11-27T15:13:49.000Z",
-        "committedAt": "2026-11-02T11:19:44Z"
-      },
-      "readme": {
-        "url": "https://github.com/Juri-Halveth/halveth-realms/blob/22f3a706f88b0e186d9f6dc2807540e857ad2136/README.md",
-        "revision": "22f3a706f88b0e186d9f6dc2807540e857ad2136",
-        "sha256": "1e55f93e4fbd5c116b4fcee6905d9950303d2ac5d4a8ab01b717d8a9834edd4c",
-        "observedAt": "2026-11-27T15:29:49.329Z"
-      },
-      "catalogSource": {
-        "url": "https://github.com/Juri-Halveth/halveth-realms/blob/main/README.md",
-        "revision": null,
-        "reviewedAt": "2026-11-02",
-        "freshness": "UNPINNED_SOURCE"
       }
     },
     {
@@ -1283,19 +1255,6 @@
         "revision": "e927394b0d465fd8034ce6b7ecc1ab13875e1fba",
         "sha256": "052c4ab1793065fe45830ae331f3476634cbb08cbeefb39ab7608a1be121c1bd",
         "observedAt": "2026-11-27T15:29:52.953Z"
-      },
-      "claimCeiling": "EXPLICIT_LINK_NOT_DEPENDENCY_OR_CAUSATION"
-    },
-    {
-      "id": "readme-link:repo:juri-halveth/halveth-realms:repo:juri-halveth/juri-halveth.github.io",
-      "type": "PUBLIC_README_LINK",
-      "from": "repo:juri-halveth/halveth-realms",
-      "to": "repo:juri-halveth/juri-halveth.github.io",
-      "source": {
-        "url": "https://github.com/Juri-Halveth/halveth-realms/blob/22f3a706f88b0e186d9f6dc2807540e857ad2136/README.md",
-        "revision": "22f3a706f88b0e186d9f6dc2807540e857ad2136",
-        "sha256": "1e55f93e4fbd5c116b4fcee6905d9950303d2ac5d4a8ab01b717d8a9834edd4c",
-        "observedAt": "2026-11-27T15:29:49.329Z"
       },
       "claimCeiling": "EXPLICIT_LINK_NOT_DEPENDENCY_OR_CAUSATION"
     },

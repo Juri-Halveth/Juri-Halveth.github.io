@@ -35,9 +35,9 @@ Die Netzsuche zeigt den zuletzt beobachteten Stand. Der Pages-Workflow
 erneuert das öffentliche Inventar beim Build und veröffentlicht die daraus
 erzeugten, geprüften Ansichten; die Quellenzeiten bleiben getrennt erhalten.
 
-Der kuratierte Quellenkatalog vom **2. November 2026** bindet **18
-Repository-Einträge**: **16 Projektrepositories**, die Website und das
-GitHub-Profil. Die Projektübersicht zeigt daraus **13 ausgewählte Projektkarten**. Drei früher
+Der kuratierte Quellenkatalog vom **2. November 2026** führt heute **17
+Repository-Einträge**, darunter **15 Projektrepositories**, die Website und das
+GitHub-Profil. Die Projektübersicht zeigt daraus **13 ausgewählte Projektkarten**. Zwei früher
 zurückgezogene Spielpräsentationen sind weiterhin nur im Quellenbestand und
 im optionalen Lab erfasst; die redaktionelle Sperre aus
 `tools/validate-portfolio-selection.cjs` bleibt bestehen.
@@ -47,8 +47,8 @@ im optionalen Lab erfasst; die redaktionelle Sperre aus
 
 Ein lesender Account-Bestandsabruf vom 3. November 2026 zählte 29 eigene Repositories:
 18 öffentliche und 11 private; für 11 öffentliche Repositories ist Pages
-konfiguriert. Der öffentliche Katalog zeigt weiterhin nur die 18 öffentlichen
-Einträge dieses historischen Auswahlstands. Sein redaktionelles `source_date`
+konfiguriert. Der heutige Katalog zeigt 17 der damals 18 öffentlichen
+Einträge. Sein redaktionelles `source_date`
 vom 2. November ist ein anderer Zeitstand als dieser Inventarabruf. Der
 öffentliche Bestand vom 27. November steht oben und im Netzinventar; private
 Repository-Namen werden nicht exportiert.
@@ -63,7 +63,7 @@ Die Portfolio-Oberfläche ist auf Deutsch, Englisch und Russisch verfügbar; das
 und Auswahl: Juri / HALVETH; Entwicklung mit KI-Unterstützung.
 
 Das [Starship Lab](universum/) ist ein eigenständiger interaktiver Browserraum
-für die 18 kuratierten Repository-Einträge. Er verbindet räumliche Navigation,
+für die 17 kuratierten Repository-Einträge. Er verbindet räumliche Navigation,
 synthetische Modelle und drei ausgewählte Quellspuren. Die Kategorien bleiben
 im Lab getrennt: Software, Sicherheit, Modelle und Visualisierung, Welten,
 Lernen sowie gesellschaftliche Quellen. Seine Berechnungen laufen im Browser;
@@ -167,8 +167,8 @@ Snapshots; ältere gebundene Katalog-Links bleiben als historische Stände stehe
   Lizenzquellen haben ihre eigene Prüfungsrevision. Das Verzeichnis ist kein
   Vollaudit der verlinkten Produkte.
 - `data/site-catalog.json` ist die öffentliche Identitäts- und
-  Navigationsquelle für Website und Starship Lab: 18 Repository-Einträge,
-  16 Projekte, 2 Meta-Einstiege. Ein eigener redaktioneller Status begrenzt die
+  Navigationsquelle für Website und Starship Lab: 17 Repository-Einträge,
+  15 Projekte, 2 Meta-Einstiege. Ein eigener redaktioneller Status begrenzt die
   13 aktuell präsentierten Karten. Die alten datierten Teilmengen bleiben
   als Belege erhalten.
 
@@ -254,7 +254,7 @@ verwendet Metadaten, öffentliche README-Auszüge und geprüfte Beschreibungen;
 sie ist kein Volltextindex sämtlicher Dateien oder privater Archive.
 
 Der bisherige Katalog bleibt eine datierte redaktionelle Auswahl. Seine
-18 Repository-Einträge, 16 Projektzuordnungen und 13 aktiven Projektkarten
+17 Repository-Einträge, 15 Projektzuordnungen und 13 aktiven Projektkarten
 sind keine Gesamtzählung des heutigen Kontos. Zurückgezogene Karten
 werden durch die Netzsuche nicht wieder als aktuelle Portfoliokarten
 veröffentlicht. Historische Beschreibungen sind bewusst zuschaltbar.

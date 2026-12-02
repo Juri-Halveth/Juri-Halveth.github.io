@@ -29,9 +29,11 @@ test('network generation preserves dated catalogs and computes typed counts from
   const first = makeNetworkIndex(root), second = makeNetworkIndex(root);
   assert.deepEqual(first, second);
   assert.deepEqual(files.map(file => sha(fs.readFileSync(path.join(root, 'data', file + '.json')))), before);
-  assert.deepEqual(first.network.repositories.map(repo => repo.id), inventory.repositories.map(repo => repo.repositoryId));
-  assert.equal(first.network.counts.repositories, inventory.repositories.length);
-  assert.equal(first.network.counts.forks, inventory.repositories.filter(repo => repo.fork).length);
+  const published = inventory.repositories.filter(repo => repo.githubRepositoryId !== 1376541745 && repo.name.toLowerCase() !== 'halveth-realms');
+  assert.deepEqual(first.network.repositories.map(repo => repo.id), published.map(repo => repo.repositoryId));
+  assert.equal(first.network.coverage.inventoryRepositoryCount, inventory.repositories.length);
+  assert.equal(first.network.counts.repositories, published.length);
+  assert.equal(first.network.counts.forks, published.filter(repo => repo.fork).length);
   assert.equal(first.network.counts.modules, first.search.documents.filter(doc => doc.kind === 'module').length);
   assert.equal(first.network.counts.independentSites, first.search.documents.filter(doc => doc.kind === 'site').length);
   assert.equal(first.network.counts.portfolioCards, require('../data/site-catalog.json').projects.filter(row => row.site.entry_type === 'PROJECT' && row.site.editorial_state === 'CURRENT').length);
@@ -51,7 +53,8 @@ test('shared query finds recent entry points and keeps withdrawn presentations o
   }
   assert.ok(searchNetwork(search, 'Leviathan').some(doc => doc.repositoryId === 'repo:juri-halveth/leviathan-wallet-portal'));
   assert.deepEqual(searchNetwork(search, 'missing-public-description-7d2731'), []);
-  for (const name of ['halveth-unreal', 'halveth-realms', 'halveth-morrowind-genesis']) {
+  assert.deepEqual(searchNetwork(search, 'halveth-realms', {includeArchive: true}), []);
+  for (const name of ['halveth-unreal', 'halveth-morrowind-genesis']) {
     assert.deepEqual(searchNetwork(search, name), []);
     assert.ok(searchNetwork(search, name, {includeArchive: true}).every(doc => doc.editorialState === 'WITHDRAWN_FROM_PORTFOLIO'));
   }
@@ -156,7 +159,7 @@ test('public network views are discoverable by their own names and keep their so
   }
   assert.ok(searchNetwork(search, 'Netz').some(doc => doc.id === views[0].id));
   assert.equal(network.coverage.runtimeVerified, false);
-  assert.equal(network.counts.repositories, inventory.repositories.length);
+  assert.equal(network.counts.repositories, network.repositories.length);
 });
 test('repositories removed from the public census cannot persist as active documents or graph endpoints', t => {
   const temporary = fixture(t), value = structuredClone(inventory);

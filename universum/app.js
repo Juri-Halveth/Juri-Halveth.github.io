@@ -56,7 +56,6 @@
     reduced: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     lastFrame: 0, lastReadout: -Infinity, stars: flight.stars(1150, 3491), portals: [], topics: []
   };
-  let realmsRoom = null;
   let foldRoom = null;
   const ctx = e.canvas.getContext("2d", { alpha: false });
   e.catalogCount.textContent = projects.length + " EINSTIEGE · " + catalog.categories.length + " THEMEN";
@@ -105,7 +104,7 @@
   e.catalogClose.addEventListener("click", () => setCatalogOpen(false));
   setCatalogOpen(false);
   function flightBlocked() {
-    return e.shell.classList.contains("catalog-open") || !e.inspect.hidden || !e.netz.hidden || !byId("sourcePanel").hidden || !byId("labPanel").hidden || !byId("scarletRoom").hidden || !byId("endeckRoom").hidden || Boolean(realmsRoom?.isOpen()) || Boolean(foldRoom?.isOpen()) || Boolean(window.HALVETH_SOURCE_NETZ_UI?.isOpen()) || !e.help.hidden;
+    return e.shell.classList.contains("catalog-open") || !e.inspect.hidden || !e.netz.hidden || !byId("sourcePanel").hidden || !byId("labPanel").hidden || !byId("scarletRoom").hidden || !byId("endeckRoom").hidden || Boolean(foldRoom?.isOpen()) || Boolean(window.HALVETH_SOURCE_NETZ_UI?.isOpen()) || !e.help.hidden;
   }
 
   // Stable synthetic coordinates are visual navigation only, not project history or physical space.
@@ -242,8 +241,7 @@
   const heroModelButtons = {
     "halveth-scarlet": ["scarletRoomButton", "SCARLET-Zellraum betreten"],
     "halveth-forschungslabor": ["endeckRoomButton", "ENDECK-Modell betreten"],
-    "halveth-field-difference-lab": ["fieldRoomButton", "Grenzregeln ausprobieren"],
-    "halveth-realms": ["realmsRoomButton", "REALMS-Weltmodell betreten"]
+    "halveth-field-difference-lab": ["fieldRoomButton", "Grenzregeln ausprobieren"]
   };
   e.inspectHeroModel.addEventListener("click", () => {
     const target = heroModelButtons[scene.activeId]?.[0];
@@ -325,7 +323,6 @@
     byId("scarletRoomButton").hidden = project.id !== "halveth-scarlet";
     byId("endeckRoomButton").hidden = project.id !== "halveth-forschungslabor";
     byId("foldRoomButton").hidden = project.id !== "halveth-forschungslabor";
-    byId("realmsRoomButton").hidden = project.id !== "halveth-realms";
     byId("fieldRoomButton").hidden = project.id !== "halveth-field-difference-lab";
     e.inspectSource.href = safeHref(project.source_url);
     e.inspect.hidden = false;
@@ -389,16 +386,6 @@
     cancelWarp();
     const opened = await window.HALVETH_ENDECK_ROOM?.open();
     if (!opened) setStatus("ENDECK-Projektionsraum konnte nicht geöffnet werden. Lokalen HTTP-Server prüfen.");
-  });
-  byId("realmsRoomButton").addEventListener("click", async (event) => {
-    if (scene.activeId !== "halveth-realms") return;
-    const trigger = event.currentTarget;
-    cancelWarp();
-    try {
-      realmsRoom ||= await import("./cockpit-realms.mjs");
-      if (scene.activeId !== "halveth-realms" || e.inspect.hidden) return;
-      if (!realmsRoom.open(trigger)) setStatus("Realms-Weltmodell konnte nicht geöffnet werden.");
-    } catch { setStatus("Realms-Weltmodell konnte nicht geladen werden. Lokalen HTTP-Server prüfen."); }
   });
   byId("fieldRoomButton").addEventListener("click", (event) => {
     if (scene.activeId !== "halveth-field-difference-lab") return;
@@ -608,7 +595,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       event.preventDefault();
-      if (window.HALVETH_SOURCE_NETZ_UI?.isOpen()) window.HALVETH_SOURCE_NETZ_UI.close(); else if (foldRoom?.isOpen()) foldRoom.close(); else if (realmsRoom?.isOpen()) realmsRoom.close(); else if (!byId("scarletRoom").hidden) window.HALVETH_SCARLET_ROOM?.close(); else if (!byId("endeckRoom").hidden) window.HALVETH_ENDECK_ROOM?.close(); else if (!byId("sourcePanel").hidden) window.HALVETH_SOURCE_UI?.close(); else if (!e.netz.hidden) closeNetz(); else if (!byId("labPanel").hidden) byId("closeLab").click(); else if (!e.inspect.hidden) byId("closeInspect").click(); else if (!e.help.hidden) byId("closeHelp").click(); else if (e.shell.classList.contains("catalog-open")) setCatalogOpen(false);
+      if (window.HALVETH_SOURCE_NETZ_UI?.isOpen()) window.HALVETH_SOURCE_NETZ_UI.close(); else if (foldRoom?.isOpen()) foldRoom.close(); else if (!byId("scarletRoom").hidden) window.HALVETH_SCARLET_ROOM?.close(); else if (!byId("endeckRoom").hidden) window.HALVETH_ENDECK_ROOM?.close(); else if (!byId("sourcePanel").hidden) window.HALVETH_SOURCE_UI?.close(); else if (!e.netz.hidden) closeNetz(); else if (!byId("labPanel").hidden) byId("closeLab").click(); else if (!e.inspect.hidden) byId("closeInspect").click(); else if (!e.help.hidden) byId("closeHelp").click(); else if (e.shell.classList.contains("catalog-open")) setCatalogOpen(false);
       return;
     }
     if (flightBlocked() || isInput(event.target) || event.target?.closest?.("button,a,[role=tab]")) return;
@@ -850,7 +837,7 @@
       - (scene.keys.has("s") || scene.keys.has("arrowdown") ? 1 : 0);
     if (forward) moveTravel(dt * 20 * forward);
     const rect = e.stage.getBoundingClientRect();
-    if ((scene.dirty || scene.z !== scene.previousZ) && byId("scarletRoom").hidden && byId("endeckRoom").hidden && !realmsRoom?.isOpen() && !foldRoom?.isOpen() && !window.HALVETH_SOURCE_NETZ_UI?.isOpen()) {
+    if ((scene.dirty || scene.z !== scene.previousZ) && byId("scarletRoom").hidden && byId("endeckRoom").hidden && !foldRoom?.isOpen() && !window.HALVETH_SOURCE_NETZ_UI?.isOpen()) {
       drawSpace(rect.width, rect.height);
       updatePortals(rect.width, rect.height);
       scene.previousZ = scene.z;

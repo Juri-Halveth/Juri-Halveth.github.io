@@ -28,9 +28,9 @@ the latest observed snapshot. The Pages workflow refreshes the public inventory
 at build time and publishes the generated, checked views while retaining the
 individual source timestamps.
 
-The curated catalog dated **2 November 2026** contains **18 repository entries**:
-16 project repositories, this website and the GitHub profile. The directory
-presents **13 selected project cards** from that selection. Three withdrawn
+The curated catalog dated **2 November 2026** now lists **17 repository entries**:
+15 project repositories, this website and the GitHub profile. The directory
+presents **13 selected project cards** from that selection. Two withdrawn
 game presentations remain in the source catalog and optional Lab; they are
 excluded from the current portfolio.
 
@@ -50,7 +50,7 @@ has German, English and Russian interfaces; Starship Lab currently uses German.
 **[Open Starship Lab →](https://juri-halveth.github.io/universum/)** · Software · Security · Models and visualization · Worlds · Learning · Public research
 
 This separate browser space is linked directly from the homepage, directory
-and footer. It covers the 18 curated repository entries; its local models and source links have
+and footer. It covers the 17 curated repository entries; its local models and source links have
 their own stated scope. [Sources and licences](universum/CREDITS.md).
 
 ## Build locally

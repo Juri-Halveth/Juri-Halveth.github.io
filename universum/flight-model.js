@@ -23,7 +23,6 @@
     ["mein-lernportal", "▤", 46],               // lessons
     ["halveth-field-difference-lab", "⋈", 190], // diverging paths
     ["c-drohne-red-room", "△", 10],             // three-point drone scene
-    ["halveth-realms", "⟁", 276],               // world contour
     ["halveth-cannabis-reform-forschung", "§", 91], // sources / reform
     ["lernstudio", "⊞", 48],                    // learning steps
     ["fortuna", "✦", 56],                       // decision space
