@@ -94,19 +94,6 @@
       }
     },
     {
-      "id": "halveth-realms",
-      "core": "Ein lokaler Electron- und WebGL-Prototyp erzeugt eine Spielwelt aus einem Seed und speichert ausgewählte Veränderungen und Begegnungen.",
-      "value": "Die veröffentlichte Desktop-Vorschau lässt eine eigene Welt mit wiederkehrenden Zuständen erkunden.",
-      "boundary": "Lokale Gastsitzungen und gespeicherte Weltzustände sind kein öffentlich betriebener MMO-Dienst.",
-      "state": "Desktop-Release",
-      "reviewedSource": {
-        "url": "https://github.com/Juri-Halveth/halveth-realms/blob/main/README.md",
-        "revision": null,
-        "pinState": "UNPINNED",
-        "reviewedAt": "2026-11-02"
-      }
-    },
-    {
       "id": "halveth-cannabis-reform-forschung",
       "core": "Das Projekt trennt öffentliche Studienquellen, einen technischen Messplan und politische Reformvorschläge.",
       "value": "Lesende können Befunde, geplante Prüfungen und normative Forderungen getrennt beurteilen.",

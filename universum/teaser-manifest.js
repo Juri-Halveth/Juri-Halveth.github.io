@@ -78,13 +78,6 @@
       ['Quellspur prüfen', 'Ursprung, Kopie, Zeit und spätere Korrektur getrennt auswerten; Nightlight zeigt die 3D-Idee.'],
       ['Entwurf einordnen', 'Film und Browserfälle sind synthetisch; keine Drohne ist angeschlossen oder im Feld geprüft.']
     ]),
-    'halveth-realms': item('halveth-realms', 'HALVETH REALMS', diagram('realms',
-      'Schematische Fantasy-Welt aus zwei Geländeabschnitten mit markierten Zustandsänderungen.',
-      'https://github.com/Juri-Halveth/halveth-realms/blob/main/README.md'), [
-      ['Vorschau spielen', 'Windows-v0.2.0-Vorschau starten oder den Quellstand lokal mit Node/WebGL öffnen.'],
-      ['Welt verändern', 'Ein Seed erzeugt die Welt; Aktionen, NPC-Erinnerungen und Checkpoints bleiben lokal erhalten.'],
-      ['Reife einordnen', 'Bis zu zehn lokale Gäste teilen einen Prototyp, keinen öffentlich betriebenen MMO-Dienst.']
-    ]),
     'halveth-cannabis-reform-forschung': item('halveth-cannabis-reform-forschung', 'QUELLEN & REFORM', {
       src: 'assets/teasers/cannabis-concept.webp',
       alt: 'Generierte Konzeptillustration mit Cannabispflanze und zwei abstrakten Strömen; keine Messdarstellung.',

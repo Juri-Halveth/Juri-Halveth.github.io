@@ -1,11 +1,11 @@
 {
   "schema": "halveth.agent-space.v1",
   "baseURL": "https://juri-halveth.github.io/universum/",
-  "revision": "08d90ca2f57604dd5b4465a3ddb2cea0c2771fbbd3e41ebb6f171182ab0ae2d3",
+  "revision": "cb2cb82354ef1f877cd704b1ce4d86c087b5c8e22fa9b8add39482560d5bba07",
   "sourceDate": "2026-11-02",
-  "catalogSha256": "5c435ec727675003cb45d4bd84424480e7681c39a42c4166eff5667566bdd14a",
-  "briefSha256": "d8f7206c88e072c5c1fecabdbf86db60d6c3e426f430f37b47c4c23c87269059",
-  "count": 18,
+  "catalogSha256": "05fc44bfaee9151f648eb287303cfba4b6b8477eae42bfea14499b1d6972916b",
+  "briefSha256": "f2504e9f3a7a50118f8dd9db166cde0f5c8c9e5787a24685056b43f4778d1bf2",
+  "count": 17,
   "access": {
     "mode": "READ_PUBLIC",
     "transport": "HTTPS_GET",
@@ -16,7 +16,7 @@
   "coverage": {
     "mode": "DATED_EDITORIAL_SELECTION",
     "countKind": "REPOSITORY_ENTRIES",
-    "projectEntries": 16,
+    "projectEntries": 15,
     "metaEntries": 2
   },
   "broaderPublicNetwork": {
@@ -122,19 +122,6 @@
       "path": "api/projects/c-drohne-red-room.json",
       "bytes": 1182,
       "sha256": "d336757a8cedcb90c38f3b614f7d1e9703c593213c388926325a6c6cfa903e9e"
-    },
-    {
-      "id": "halveth-realms",
-      "title": "HALVETH REALMS",
-      "state": "Desktop-Release",
-      "entryType": "PROJECT",
-      "editorialState": "WITHDRAWN_FROM_PORTFOLIO",
-      "categories": [
-        "worlds"
-      ],
-      "path": "api/projects/halveth-realms.json",
-      "bytes": 1181,
-      "sha256": "95462695524eeda424bcd2f8223ad57233eafba3e14185ff2ed293e349abe543"
     },
     {
       "id": "halveth-cannabis-reform-forschung",

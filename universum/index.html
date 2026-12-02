@@ -17,7 +17,6 @@
   <link rel="stylesheet" href="field-ui.css">
   <link rel="stylesheet" href="editable-ledger.css">
   <link rel="stylesheet" href="portal-time-ui.css">
-  <link rel="stylesheet" href="cockpit-realms.css">
   <link rel="stylesheet" href="cockpit-fold.css">
   <link rel="stylesheet" href="source-netz-ui.css">
   <link rel="stylesheet" href="scarlet-delta-ui.css">
@@ -34,7 +33,7 @@
         <img src="assets/mark.svg" alt="" width="34" height="34">
         <div><strong>HALVETH <span>NETZ</span></strong><small>STARSHIP LAB · BROWSERPROTOTYP</small></div>
       </div>
-      <div class="topbar-center"><span class="live-dot"></span><span id="sceneMode">FLUGMODUS</span><span class="topbar-sep">/</span><span id="catalogCount">18 EINSTIEGE · 6 THEMEN</span></div>
+      <div class="topbar-center"><span class="live-dot"></span><span id="sceneMode">FLUGMODUS</span><span class="topbar-sep">/</span><span id="catalogCount">17 EINSTIEGE · 6 THEMEN</span></div>
       <div class="topbar-actions">
         <a class="text-button" href="faden/" aria-label="Öffentliches HALVETH-Fadennetz öffnen">Fadennetz <span aria-hidden="true">↗</span></a>
         <a class="text-button lucineta-link" href="lucineta/" aria-label="LUCINET und LUCINETA Gegenprüflabor öffnen">LUCINETA <span aria-hidden="true">↗</span></a>
@@ -67,17 +66,17 @@
 
       <aside class="side-rail" id="sideRail" aria-label="Navigation und Projektübersicht" aria-hidden="true" inert>
         <section class="rail-intro">
-          <div class="rail-dismiss"><span class="eyebrow">PROJEKTATLAS / 18 EINSTIEGE</span><button id="catalogClose" type="button" aria-label="Projektatlas schließen">×</button></div>
+          <div class="rail-dismiss"><span class="eyebrow">PROJEKTATLAS / 17 EINSTIEGE</span><button id="catalogClose" type="button" aria-label="Projektatlas schließen">×</button></div>
           <div class="eyebrow">EINGANG / 01</div>
           <h1>Flieg durch<br><em>das Werden.</em></h1>
           <p>Ein Projekt ist der sichtbare Knoten. Sein Weg dorthin bleibt als eigene Spur lesbar.</p>
           <p><a href="lucineta/">LUCINET × LUCINETA: Zwei GHOST-Welten mit echter Gegenprobe ↗</a></p>
           <div class="rail-line"></div>
-          <div class="micro-grid"><span>RAUM</span><strong>18 kuratierte Katalogeinträge</strong><span>NETZ</span><strong>Modell- &amp; Quellspur mit Zeit</strong><span>AKTION</span><strong>Öffnen erst nach Auswahl</strong><span>KI</span><strong><a href="api/space.json">Quellgebundener Datenindex ↗</a></strong></div>
+          <div class="micro-grid"><span>RAUM</span><strong>17 kuratierte Katalogeinträge</strong><span>NETZ</span><strong>Modell- &amp; Quellspur mit Zeit</strong><span>AKTION</span><strong>Öffnen erst nach Auswahl</strong><span>KI</span><strong><a href="api/space.json">Quellgebundener Datenindex ↗</a></strong></div>
         </section>
 
         <section class="rail-projects">
-          <div class="section-head"><div><div class="eyebrow">NAVIGATION / 02</div><h2>Projektportale</h2></div><span id="visibleCount">18 / 18</span></div>
+          <div class="section-head"><div><div class="eyebrow">NAVIGATION / 02</div><h2>Projektportale</h2></div><span id="visibleCount">17 / 17</span></div>
           <label class="field-label" for="projectSearch">Katalogeinträge filtern</label>
           <input id="projectSearch" type="search" placeholder="Name, Thema, Repository …" autocomplete="off">
           <label class="field-label" for="categoryFilter">Themenraum</label>
@@ -126,7 +125,6 @@
               <button type="button" class="trace-cta scarlet-room-cta" id="scarletRoomButton" hidden><span>✦</span><span><strong>SCARLET-Zellraum betreten</strong><small>Eigenständiger lokaler Modelllauf · Seed 3491</small></span><b>→</b></button>
               <button type="button" class="trace-cta endeck-room-cta" id="endeckRoomButton" hidden><span>◇</span><span><strong>ENDECK-Projektionsraum betreten</strong><small>Vier stabile Quell-IDs · Operator, Zeit und Blickwinkel</small></span><b>→</b></button>
               <button type="button" class="trace-cta fold-room-cta" id="foldRoomButton" hidden><span>≋</span><span><strong>Faltgrenze vergleichen</strong><small>Idealer Stapel / hypothetische Kompression · getrennte Operatoren</small></span><b>→</b></button>
-              <button type="button" class="trace-cta realms-room-cta" id="realmsRoomButton" hidden><span>✧</span><span><strong>REALMS-Weltregelraum betreten</strong><small>Drei Seeds · Epochen 0–10 · fiktionale lokale Welt</small></span><b>→</b></button>
               <button type="button" class="trace-cta field-room-cta" id="fieldRoomButton" hidden><span>⌁</span><span><strong>FIELD-Grenzregelraum betreten</strong><small>Drei Modellbahnen · gemeinsame Zeit · linke/rechte Regel</small></span><b>→</b></button>
             </div>
           </div><div id="inspectTimelineSlot" class="inspect-timeline-slot"></div></details>
@@ -262,14 +260,14 @@
         <p><kbd>W</kbd> / <kbd>S</kbd>, <kbd>↑</kbd> / <kbd>↓</kbd> oder Mausrad: vor und zurück. Auf Touchscreens vertikal wischen oder mit zwei Fingern zoomen. <kbd>Esc</kbd>: zurück.</p>
         <p>Projektentitäten fliegen aus der Ferne auf dich zu und ziehen beim Vorwärtsflug vorbei. Der Projektatlas bietet dieselbe Auswahl ohne Flugbewegung. Der Zeitregler in den Modellräumen bleibt mit Tastatur, Maus oder Touch bedienbar.</p>
         <p>Die dunkle Mitte, Sterne und Materiespuren sind eine künstlerische Raumzeit-Projektion, keine Simulation eines realen schwarzen Lochs.</p>
-        <p class="help-boundary">Die Portale stammen aus einem redaktionellen öffentlichen Katalog. Die allgemeine Entfaltung und die eigene 0→1-Werkstatt sind ausdrücklich synthetische Modelle. SCARLET, ENDECK und Field Difference haben zusätzlich je eine begrenzte öffentliche Quellspur und einen getrennten lesenden NETZ-Quellraum; die gewählten Commits sind keine Modell-Ticks. SCARLET-Zellraum, ENDECK-Projektionsraum, Faltgrenzen-Vergleich, Realms-Weltregelraum und Field-Grenzregelraum führen getrennte lokale Softwaremodelle aus. Keine Live-Steuerung, kein Versand und keine Repository-Änderung.</p>
+        <p class="help-boundary">Die Portale stammen aus einem redaktionellen öffentlichen Katalog. Die allgemeine Entfaltung und die eigene 0→1-Werkstatt sind ausdrücklich synthetische Modelle. SCARLET, ENDECK und Field Difference haben zusätzlich je eine begrenzte öffentliche Quellspur und einen getrennten lesenden NETZ-Quellraum; die gewählten Commits sind keine Modell-Ticks. SCARLET-Zellraum, ENDECK-Projektionsraum, Faltgrenzen-Vergleich und Field-Grenzregelraum führen getrennte lokale Softwaremodelle aus. Keine Live-Steuerung, kein Versand und keine Repository-Änderung.</p>
         <p><a href="https://github.com/Juri-Halveth/Juri-Halveth.github.io/blob/main/universum/CREDITS.md" target="_blank" rel="noopener noreferrer">Quellen, Lizenzen und Bildnachweise ↗</a></p>
       </section>
     </main>
 
     <footer class="statusbar"><span>HALVETH / NETZ · BEOBACHTUNGSFENSTER OFFEN</span><span id="statusMessage" aria-live="polite">Bereit zum Fliegen</span><span>BROWSERFASSUNG · FLUGRAUM 2026-11-02</span></footer>
   </div>
-  <script src="data/catalog.js?v=19dfc2849c1e"></script>
+  <script src="data/catalog.js?v=5ac2e52111c8"></script>
   <script src="vendor/scarlet/core.js"></script>
   <script src="vendor/scarlet/live-core.js"></script>
   <script src="engine.js"></script>
@@ -283,10 +281,10 @@
   <script src="workshop.js"></script>
   <script src="atlas-model.js"></script>
   <script src="atlas-ui.js"></script>
-  <script src="flight-model.js"></script>
-  <script src="teaser-manifest.js"></script>
-  <script src="data/briefs.js"></script>
-  <script src="app.js?v=9b6972d1e18b"></script>
+  <script src="flight-model.js?v=3d012c87ada6"></script>
+  <script src="teaser-manifest.js?v=8bace4b4d036"></script>
+  <script src="data/briefs.js?v=eb4896ef4ee3"></script>
+  <script src="app.js?v=9905ce2654f2"></script>
   <script src="scarlet-projection-delta.js"></script>
   <script src="scarlet-delta-ui.js"></script>
   <script src="scarlet-reshape.js"></script>

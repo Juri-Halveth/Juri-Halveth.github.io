@@ -37,9 +37,9 @@ wie „Attraktoren“ ersetzt den Produktnamen „Singularity Cannon“ nicht. E
 Regressionstest muss den bekannten Namen bis zum richtigen Moduleinstieg
 verfolgen; der automatische README-Kurzauszug allein erfasst Unterseiten nicht.
 
-Die drei redaktionell zurückgezogenen Spielpräsentationen bleiben aus der
+Die zwei im Archiv geführten Spielpräsentationen bleiben aus der
 Standardauswahl und den aktuellen Portfolio-Karten ausgeschlossen. Ihre
-öffentlichen Repository-Metadaten erscheinen nur bei aktivierter Archivauswahl.
+öffentlichen Repository-Metadaten erscheinen nur bei aktivierter Archivauswahl. Vollständig entfernte Produkte werden auch bei einem erneuten Inventarabruf aus Netzindex und Archivsuche ausgeschlossen. Der Zähler der publizierten Quellen und die Größe des datierten Rohinventars werden getrennt geführt.
 
 ## Quellen und Ausgaben
 

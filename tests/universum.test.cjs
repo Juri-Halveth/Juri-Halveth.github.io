@@ -31,7 +31,8 @@ test('Starship site uses a restrictive CSP independent of the local Node server'
 test('Starship site includes only public runtime and license material', () => {
   const files = listFiles(route);
   assert.ok(files.includes('vendor/scarlet/core.js'));
-  assert.ok(files.includes('vendor/realms/shared/world.mjs'));
+  assert.ok(!files.some(file => /(?:^|\/)realms(?:[./-]|$)|cockpit-realms/i.test(file)));
+  assert.equal(document.getElementById('realmsRoomButton'), null);
   assert.ok(files.includes('vendor/field-difference/NOTICE'));
   assert.ok(files.includes('CREDITS.md'));
   for (const file of files) {
@@ -76,7 +77,7 @@ test('Starship static document resolves local resources and the explicit shared 
 });
 
 test('Starship catalog and app URLs follow their content to avoid stale browser code', () => {
-  for (const asset of ['data/catalog.js', 'app.js']) {
+  for (const asset of ['data/catalog.js', 'data/briefs.js', 'flight-model.js', 'teaser-manifest.js', 'app.js']) {
     const script = [...document.querySelectorAll('script[src]')].find(node =>
       new URL(node.src, 'https://juri-halveth.github.io/universum/').pathname.endsWith(`/universum/${asset}`));
     assert.ok(script, asset);
@@ -98,7 +99,7 @@ test('filtered projects show the chosen topic first and retain each other topic 
   window.eval(fs.readFileSync(path.join(route, 'teaser-manifest.js'), 'utf8'));
   window.eval(fs.readFileSync(path.join(route, 'data/briefs.js'), 'utf8'));
   window.eval(fs.readFileSync(path.join(route, 'app.js'), 'utf8'));
-  assert.equal(window.document.getElementById('catalogCount').textContent, '18 EINSTIEGE · 6 THEMEN');
+  assert.equal(window.document.getElementById('catalogCount').textContent, '17 EINSTIEGE · 6 THEMEN');
   const filter = window.document.getElementById('categoryFilter');
   filter.value = 'security';
   filter.dispatchEvent(new window.Event('change'));

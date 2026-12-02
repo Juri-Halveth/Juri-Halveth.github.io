@@ -66,7 +66,7 @@ test('display order preserves every source packet exactly once and rejects incom
 test('the curated directory exposes each current project once while the full source catalog remains distinct',()=>{
  const snapshot=JSON.parse(fs.readFileSync(path.join(root,'data/public-repositories.json'),'utf8'));assert.equal(snapshot.repositories.length,14);
  const site=JSON.parse(fs.readFileSync(path.join(root,'data/site-catalog.json'),'utf8'));
- assert.equal(site.projects.length,18);
+ assert.equal(site.projects.length,17);
  for(const lang of ['','en/','ru/']){
   const doc=new JSDOM(fs.readFileSync(path.join(root,lang,'arbeiten/index.html'),'utf8')).window.document;
   const cards=[...doc.querySelectorAll('.directory-project')];assert.equal(cards.length,13);
