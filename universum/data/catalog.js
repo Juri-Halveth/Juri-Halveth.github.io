@@ -387,19 +387,19 @@ window.HALVETH_CATALOG =
         "entry_type": "PROJECT",
         "primary_category": "learning",
         "title": {
-          "de": "Digitale Grundlagen lernen",
-          "en": "Learn digital foundations",
-          "ru": "Изучать цифровые основы"
+          "de": "Früheren Lernstand übertragen",
+          "en": "Transfer earlier progress",
+          "ru": "Перенос прежнего прогресса"
         },
         "summary": {
-          "de": "Ein Lernkatalog mit Übungen zu digitalen Grundlagen, Programmierung und Mathematik. Ohne Pflichtkonto lesbar.",
-          "en": "A lesson catalog with exercises on digital skills, programming and mathematics. Browse without a required account.",
-          "ru": "Каталог уроков и упражнений по цифровым навыкам, программированию и математике. Чтение без обязательного аккаунта."
+          "de": "Exportiere den Lernstand aus dem Browser, in dem du das alte Portal benutzt hast.",
+          "en": "Export your progress from the browser where you used the old portal.",
+          "ru": "Экспортируйте прогресс из браузера, в котором вы пользовались прежним порталом."
         },
         "action": {
-          "de": "Im Browser lernen",
-          "en": "Learn in the browser",
-          "ru": "Учиться в браузере"
+          "de": "Altes Portal zum Export öffnen",
+          "en": "Open the old portal for export",
+          "ru": "Открыть старый портал для экспорта"
         },
         "status": "BROWSER_ENTRY",
         "revision": "8ff9c2fa3e4fbf3a5795b06d1d9c77819b592292",
@@ -407,19 +407,19 @@ window.HALVETH_CATALOG =
         "revision_observed_at": "2026-10-27",
         "visitor_guide": {
           "de": {
-            "audience": "Für Einsteiger in digitale Grundlagen.",
-            "start": "Im Browser den Lernkatalog öffnen und ein Thema auswählen.",
-            "scope": "Du kannst die Inhalte ohne Konto lesen."
+            "audience": "Für Lernende mit Fortschritt im alten Portal.",
+            "start": "Öffne das alte Portal im bisherigen Browser und exportiere deinen Lernstand.",
+            "scope": "Das Archiv bewahrt den bisherigen Lernstand. Neue Übungen laufen im Lerncampus."
           },
           "en": {
-            "audience": "For beginners learning digital skills.",
-            "start": "Open the learning catalog in a browser and choose a topic.",
-            "scope": "You can read the material without an account."
+            "audience": "For learners with progress in the old portal.",
+            "start": "Open the old portal in the same browser and export your progress.",
+            "scope": "The archive gives access to earlier progress. New exercises are on the learning campus."
           },
           "ru": {
-            "audience": "Для начинающих осваивать цифровые навыки.",
-            "start": "Откройте каталог в браузере и выберите тему.",
-            "scope": "Материалы можно читать без учётной записи."
+            "audience": "Для тех, у кого сохранился прогресс в прежнем портале.",
+            "start": "Откройте прежний портал в том же браузере и экспортируйте прогресс.",
+            "scope": "Архив даёт доступ к прежнему прогрессу. Новые упражнения находятся в учебном кампусе."
           }
         }
       }
@@ -1059,7 +1059,7 @@ window.HALVETH_CATALOG =
     }
   ],
   "home_featured_ids": [
-    "mein-lernportal",
+    "lernstudio",
     "lucinet-seedspace",
     "halveth-tresor",
     "halveth-field-difference-lab"

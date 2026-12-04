@@ -1,5 +1,6 @@
 'use strict';
 const {URL}=require('node:url');
+const {campus}=require('./entrance-windows.cjs');
 const {renderProjectControls}=require('./render-project-controls.cjs');
 const {renderProjectEntrance}=require('./render-project-entrance.cjs');
 const {guideLink,renderVisitorCorridor}=require('./render-visitor-corridor.cjs');
@@ -129,6 +130,7 @@ function entryStatus(project,lang){
  return s==='BROWSER_ENTRY'?t.browser:s==='RELEASE_ENTRY'?`${releaseLabels[lang]} ${project.site.release_tag}`:s==='PR_ENTRY'?`${prLabels[lang]} #${project.site.pr_number}`:t.sourceOnly;
 }
 function entryHref(project,lang){
+ if(project.id==='lernstudio')return campus;
  if(project.id!=='halveth-scarlet'||lang==='de')return project.url;
  const url=new URL(project.url);url.searchParams.set('lang',lang);return url.href;
 }
@@ -151,7 +153,7 @@ function renderHome(catalog,lang,networkSearch){
  const prefix=lang==='de'?'/':`/${lang}/`;
  const featured=catalog.home_featured_ids.map(id=>catalog.projects.find(p=>p.id===id));
  const title={de:'Vier Projekte zum Anfangen',en:'Four projects to start with',ru:'Четыре проекта для начала'}[lang];
- return renderProjectEntrance(networkSearch,lang)+`<section class="shell service-featured" id="featured"><h2>${title}</h2><div class="service-featured-grid">${featured.map(p=>featureCard(p,lang)).join('')}</div><div class="service-actions"><a class="text-link" href="${prefix}arbeiten/">${t.all}</a>${guideLink(lang)}</div></section><section class="service-method"><div class="shell"><h2>${t.method}</h2><p>${t.methodText}</p><a class="text-link" href="${prefix}belege/">${t.cases}</a></div></section>`;
+ return renderProjectEntrance(networkSearch,lang)+`<details class="shell service-featured selected-work" id="featured"><summary>${title}</summary><div class="service-featured-grid">${featured.map(p=>featureCard(p,lang)).join('')}</div><div class="service-actions"><a class="text-link" href="${prefix}arbeiten/">${t.all}</a>${guideLink(lang)}</div></details><section class="service-method"><div class="shell"><h2>${t.method}</h2><p>${t.methodText}</p><a class="text-link" href="${prefix}belege/">${t.cases}</a></div></section>`;
 }
 const visitorGuideLabels={
  de:{summary:'Einstieg und Quellcode',audience:'Für wen',start:'Erster Versuch',scope:'Was du hier siehst'},
@@ -185,8 +187,8 @@ function renderProfile(lang){
 function renderLearning(catalog,lang){
  validateSiteCatalog(catalog);const t=copy[lang];if(!t)throw Error('Unknown site language');
  const prefix=lang==='de'?'/':`/${lang}/`;
- const lead={de:'Zwei aktuelle Lernprojekte: Übungen direkt öffnen und den Quellcode prüfen.',en:'Two current learning projects: open the exercises directly and inspect their source code.',ru:'Два актуальных учебных проекта: открыть упражнения и проверить исходный код.'}[lang];
- const rows=catalog.projects.filter(p=>p.site.entry_type==='PROJECT'&&p.site.primary_category==='learning'&&p.site.editorial_state==='CURRENT');
+ const lead={de:'Starte eine Übung im Lerncampus. Einen früheren Lernstand kannst du im alten Portal exportieren.',en:'Start an exercise on the learning campus. Use the old portal to export earlier progress.',ru:'Начните упражнение в учебном кампусе. В прежнем портале можно экспортировать сохранённый прогресс.'}[lang];
+ const rows=catalog.projects.filter(p=>p.site.entry_type==='PROJECT'&&p.site.primary_category==='learning'&&p.site.editorial_state==='CURRENT').sort((a,b)=>Number(b.id==='lernstudio')-Number(a.id==='lernstudio'));
  if(rows.length!==2)throw Error('Learning selection changed');
  return `<section class="shell section directory-intro"><p class="eyebrow">HALVETH</p><h1>${t.group.learning}</h1><p class="lead">${lead}</p></section><section class="shell section directory-group"><div class="directory-grid">${rows.map(p=>directoryCard(p,lang)).join('')}</div><a class="text-link" href="${prefix}arbeiten/">${t.all} ↗</a></section>`;
 }

@@ -32,7 +32,8 @@ test('one public source binds 17 repository entries, 15 projects and the 13 acti
    const values=Array.from(card.querySelectorAll('.visitor-guide dd'),node=>node.textContent);
    const guide=p.site.visitor_guide[lang.slice(0,2)||'de'];
    assert.deepEqual(values,[guide.audience,guide.start,guide.scope]);
-   const expected=p.id==='halveth-scarlet'&&lang?`${p.url}?lang=${lang.slice(0,2)}`:p.url;
+   const expected=p.id==='lernstudio'?'https://gratis-lernen.de/#home':
+    p.id==='halveth-scarlet'&&lang?`${p.url}?lang=${lang.slice(0,2)}`:p.url;
    assert.equal(card.querySelector('.directory-actions .button').getAttribute('href'),expected);
    const source=card.querySelector('.directory-actions [data-pinned-source]');
    assert.equal(source.getAttribute('href'),p.source_url);
