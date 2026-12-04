@@ -1,8 +1,8 @@
-# Juri · Software und überprüfbare Projekte
+# Halveth · Software und überprüfbare Projekte
 
 [Deutsch](README.md) · [English](README.en.md) · [Русский](README.ru.md)
 
-Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle.
+Mit den Werkzeugen kannst du Programmläufe verfolgen und vergleichen, wie eine geänderte Regel das Ergebnis eines Modells beeinflusst.
 
 **Direkt einsteigen:** [Startseite](https://juri-halveth.github.io/) ·
 [Projektuniversum / Starship Lab](https://juri-halveth.github.io/universum/) ·
@@ -15,8 +15,6 @@ Ereignisse und Herkunft als Zeitspur; die Netzsuche führt zu öffentlichen
 Repositories und weiteren Quellen. Die [Projektübersicht](https://juri-halveth.github.io/arbeiten/)
 öffnet Anwendung oder Anleitung und den zugehörigen Code. Vertiefende
 [Arbeitsproben](https://juri-halveth.github.io/belege/) bleiben daneben erreichbar.
-**Person: Juri. Projekt: HALVETH.**
-[Namenszuordnung](IDENTITY.md).
 
 **Mit einem Beispiel starten:** Der [geführte Variantenlauf](https://juri-halveth.github.io/arbeiten/#beispiel-scarlet)
 führt vom eigenen Text über eine neue Variante zu einer heruntergeladenen JSON-Datei.
@@ -59,8 +57,8 @@ Repository-Namen werden nicht exportiert.
 [Szenen und Modelle ansehen](https://juri-halveth.github.io/modelle/) ·
 [Technische Karte](https://juri-halveth.github.io/koennen/)
 
-Die Portfolio-Oberfläche ist auf Deutsch, Englisch und Russisch verfügbar; das Starship Lab ist derzeit deutschsprachig. Projektleitung
-und Auswahl: Juri / HALVETH; Entwicklung mit KI-Unterstützung.
+Die Website ist auf Deutsch, Englisch und Russisch verfügbar. Das Starship Lab ist deutschsprachig.
+Angaben zu Projektleitung und KI-Unterstützung stehen in der [Projektzuordnung](IDENTITY.md).
 
 Das [Starship Lab](universum/) ist ein eigenständiger interaktiver Browserraum
 für die 17 kuratierten Repository-Einträge. Er verbindet räumliche Navigation,

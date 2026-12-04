@@ -2,6 +2,7 @@
 // Public navigation, using the existing published spaces and the public inventory.
 // Path/version terms: LICENSES.md.
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {labels, renderWindows} = require('./entrance-windows.cjs');
 const copy = {
  de: {
   eyebrow:'JURI / HALVETH', title:'Ideen entwickeln.<br>Zusammenhänge sichtbar machen.',
@@ -54,16 +55,16 @@ function renderProjectEntrance(search, lang) {
  if(!Number.isSafeInteger(search?.counts?.repositories)||!Number.isFinite(Date.parse(search.observedAt))) throw Error('Observed public inventory required for entrance');
  const prefix=lang==='de'?'/':`/${lang}/`;
  const day=search.observedAt.slice(0,10);
- const [use,review,contact]={
-  de:['Ein Projekt benutzen','Forschung prüfen','Zusammenarbeiten'],
-  en:['Use a project','Review the research','Work together'],
-  ru:['Открыть проект','Изучить исследования','Начать сотрудничество']
- }[lang];
- return `<section class="service-hero shell project-entrance" aria-labelledby="service-title"><div class="service-hero-copy"><p class="eyebrow">${t.eyebrow}</p><h1 id="service-title">${t.title}</h1><p class="service-lead">${t.lead}</p><div class="service-actions"><a class="button" data-primary-entrance href="/universum/">${t.open}</a><a class="text-link" href="${prefix}suche/">${t.list}</a></div><nav class="service-actions" aria-label="${t.paths}"><a href="#featured">${use}</a><a href="${prefix}forschung/">${review}</a><a href="#contact">${contact}</a></nav><a class="entrance-profile" href="${prefix}profil/">${t.profile}</a></div><a class="entrance-room" href="/universum/" aria-label="${t.room}"><div class="entrance-orbits" aria-hidden="true"><span></span><span></span><span></span><b>H</b><i></i><i></i><i></i></div><div class="entrance-room-copy"><p class="eyebrow">${t.space}</p><h2>${t.spaceTitle}</h2><p>${t.spaceText}</p><strong>${t.room}</strong></div></a></section><section class="shell entrance-current" aria-label="${esc(t.observed)}"><p><strong>${search.counts.repositories}</strong> ${t.count} <span>· ${t.observed} <time datetime="${esc(search.observedAt)}">${esc(day)}</time></span></p><p>${t.state}</p></section><section class="shell entrance-paths" aria-labelledby="entrance-paths-title"><h2 id="entrance-paths-title">${t.paths}</h2><div class="entrance-path-grid">${[
-  ['01',t.corridor,t.corridorText,'https://juri-halveth.github.io/console-only/'],
-  ['02',t.graph,t.graphText,'/universum/faden/'],
-  ['03',t.search,t.searchText,`${prefix}suche/`]
- ].map(([n,title,description,url])=>`<a class="entrance-path" href="${url}"><span>${n}</span><h3>${title}</h3><p>${description}</p></a>`).join('')}</div><details class="entrance-contract"><summary>${t.details}</summary><p>${t.detailsText}</p><a href="https://github.com/search?q=user%3AJuri-Halveth+is%3Apr+is%3Aopen&type=pullrequests">${t.development}</a></details></section>`;
+ const [heading, lead, areas, sources, featured] = labels[lang];
+ return `<section class="service-hero shell halveth-intro" aria-labelledby="service-title">
+   <h1 id="service-title">${heading}</h1><p class="lead">${lead}</p>
+   <nav class="halveth-windows" aria-label="${areas}">${renderWindows(lang,prefix)}</nav>
+   <nav class="entrance-secondary" aria-label="${sources}">
+     <a href="${prefix}suche/">${t.list}</a><a href="${prefix}belege/">${t.history}</a>
+     <a href="/universum/">${t.open}</a><a href="#featured">${featured}</a>
+   </nav>
+ </section><section class="shell entrance-current" aria-label="${esc(t.observed)}"><p><strong>${search.counts.repositories}</strong> ${t.count}
+ <span>· ${t.observed} <time datetime="${esc(search.observedAt)}">${esc(day)}</time></span></p></section>`;
 }
 function renderEvidenceEntrance(lang){
  const t=copy[lang];if(!t)throw Error('Unknown entrance language');

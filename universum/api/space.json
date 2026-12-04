@@ -1,9 +1,9 @@
 {
   "schema": "halveth.agent-space.v1",
   "baseURL": "https://juri-halveth.github.io/universum/",
-  "revision": "cb2cb82354ef1f877cd704b1ce4d86c087b5c8e22fa9b8add39482560d5bba07",
+  "revision": "21cde4e329653005a11e10392d5467b95c0f0cee6c6122dfe8a9fc2d60a51f35",
   "sourceDate": "2026-11-02",
-  "catalogSha256": "05fc44bfaee9151f648eb287303cfba4b6b8477eae42bfea14499b1d6972916b",
+  "catalogSha256": "d61aca6ad912c9fa619957644f7cabd3c106ea241d2a28aeaf5a3b9689a3a18e",
   "briefSha256": "f2504e9f3a7a50118f8dd9db166cde0f5c8c9e5787a24685056b43f4778d1bf2",
   "count": 17,
   "access": {

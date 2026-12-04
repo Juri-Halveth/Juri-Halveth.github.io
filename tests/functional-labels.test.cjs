@@ -3,7 +3,8 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.resolve(__dirname,'..');
 const aliases=/\b(?:SCARLET|ENDECK|ASTRALIS|ASHBOUND|FORTUNA|TRIAD)\b/i;
 function checkLabels(doc){
- assert.doesNotMatch(doc.title,/\b(?:HALVETH|SCARLET|ENDECK|ASTRALIS|ASHBOUND|FORTUNA|TRIAD)\b/i);
+ assert.match(doc.title,/^Halveth · /);
+ assert.doesNotMatch(doc.title.slice('Halveth · '.length),/\b(?:HALVETH|SCARLET|ENDECK|ASTRALIS|ASHBOUND|FORTUNA|TRIAD)\b/i);
  const main=doc.querySelector('main').cloneNode(true);
  // Exact source identities remain visible in explicitly technical evidence.
  main.querySelectorAll('pre,code,.map-evidence,.evidence-ci,.source-caption,.evidence-case>.eyebrow').forEach(e=>e.remove());
@@ -41,7 +42,8 @@ test('the current directory keeps direct URLs and functional titles while withdr
   const project=catalog.projects.find(p=>p.id===card.dataset.project);assert.ok(project);
   assert.equal(project.site.editorial_state,'CURRENT');
   assert.equal(card.querySelector('h3').textContent,project.site.title.de);
-  assert.equal(card.querySelector('.directory-actions a.button').getAttribute('href'),project.url);
+  const destination=project.id==='lernstudio'?'https://gratis-lernen.de/#home':project.url;
+  assert.equal(card.querySelector('.directory-actions a.button').getAttribute('href'),destination);
  }
  assert.equal(doc.querySelectorAll('.directory-meta li').length,2);
  assert.equal(new Set(cards.map(card=>card.dataset.project)).size,13);

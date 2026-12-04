@@ -1,8 +1,8 @@
-# Juri · Software and verifiable projects
+# Halveth · Software and verifiable projects
 
 [Deutsch](README.md) · [English](README.en.md) · [Русский](README.ru.md)
 
-I build local tools, web applications and interactive models.
+Use these tools to trace a program run or compare how changing one rule affects a model’s output.
 
 **Start here:** [Home](https://juri-halveth.github.io/en/) ·
 [Project universe / Starship Lab](https://juri-halveth.github.io/universum/) ·
@@ -16,7 +16,6 @@ and additional sources. The [project directory](https://juri-halveth.github.io/e
 opens each application or guide with its source code. Detailed
 [work samples](https://juri-halveth.github.io/en/belege/) remain available alongside them.
 
-Person: **Juri**. Project: **HALVETH**. [Identity](IDENTITY.md).
 
 ## Public collection and curated selection
 
@@ -40,8 +39,8 @@ captures and explicit model rules. The
 [technical map](https://juri-halveth.github.io/en/koennen/) links to functions,
 tests and build definitions.
 
-Project lead and curation: Juri / HALVETH. AI-assisted development. The portfolio
-has German, English and Russian interfaces; Starship Lab currently uses German.
+The website is available in German, English and Russian. Starship Lab uses German.
+The [project credits](IDENTITY.md) identify the project lead and explain the use of AI.
 
 ## Project universe · Starship Lab
 

@@ -11,13 +11,17 @@ test('public entrance uses the inventory observation rather than relabelling the
   const doc=new JSDOM(renderProjectEntrance(search,lang),{url:'https://juri-halveth.github.io/'}).window.document;
   assert.equal(doc.querySelector('.entrance-current strong').textContent,String(search.counts.repositories));
   assert.equal(doc.querySelector('.entrance-current time').dateTime,search.observedAt);
-  assert.equal(new URL(doc.querySelector('[data-primary-entrance]').href).pathname,'/universum/');
   const prefix=lang==='de'?'/':`/${lang}/`;
+  const targets = [...doc.querySelectorAll('.halveth-windows a')];
+  assert.deepEqual(targets.map(a=>a.id), ['lernen','forschung','werkzeuge','betrieb']);
+  assert.deepEqual(targets.map(a=>a.getAttribute('href')), ['https://gratis-lernen.de/#home',
+    'https://juri-halveth.github.io/halveth-forschungslabor/wissen/',prefix+'arbeiten/#group-software','https://lucineta.de/quantus/']);
+  assert.ok(doc.querySelector('a[href="/universum/"]'));
   assert.ok(doc.querySelector(`a[href="${prefix}suche/"]`));
-  assert.ok(doc.querySelector(`a[href="${prefix}profil/"]`));
-  assert.ok(doc.querySelector('a[href="https://juri-halveth.github.io/console-only/"]'));
-  assert.ok(doc.querySelector('a[href="/universum/faden/"]'));
   const page=new JSDOM(fs.readFileSync(path.join(root,prefix.slice(1),'index.html'),'utf8')).window.document;
+  assert.equal(page.querySelector('.brand span:last-child').textContent,'Halveth');
+  assert.ok(page.querySelector('header a[href$="profil/"]'));
+  assert.equal(page.querySelector('details#featured [data-featured-project="lernstudio"] a.button').href,'https://gratis-lernen.de/#home');
   for(const id of ['contact','featured']) assert.ok(page.querySelector('a[href="#'+id+'"]') && page.getElementById(id), id);
   for(const code of ['de','en','ru','x-default']) assert.equal(page.querySelector(`link[hreflang="${code}"]`).href,'https://juri-halveth.github.io/'+(['de','x-default'].includes(code)?'':code+'/'));
   for(const file of ['impressum','datenschutz']) assert.ok(page.querySelector('footer a[href="https://halveth.de/'+file+'.html"]'));
@@ -53,4 +57,7 @@ test('visitor names find an existing corridor and the LUCINETA cellular laborato
  assert.equal(lab.url,'https://juri-halveth.github.io/universum/lucineta/');
  assert.match(lab.summary.de,/Zellautomaten/);
  assert.ok(fs.existsSync(path.join(root,'universum/lucineta/index.html')));
+ const station=searchNetwork(search,'Quantus').find(row=>row.id==='site:lucineta-quantus');
+ assert.equal(station.url,'https://lucineta.de/quantus/');
+ assert.equal(station.source.revision,null);
 });

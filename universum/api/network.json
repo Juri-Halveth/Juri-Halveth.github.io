@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "22e9f6485788342f9fd44d349752fff3d6004a0541b1f589e8c0c918b71dd727",
+  "revision": "e8779133bfbd00a75ff1b7f5aa2a1c036633fa687af1e13641af925d99b765c1",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -52,14 +52,14 @@
     "catalogEntries": 17,
     "catalogProjectEntries": 15,
     "portfolioCards": 13,
-    "documents": 76,
-    "currentSearchDocuments": 35,
+    "documents": 77,
+    "currentSearchDocuments": 36,
     "historicalDocuments": 39,
     "defaultHiddenDocuments": 41,
     "withdrawnRepositoryEntries": 2,
     "uncataloguedPublicRepositories": 5,
     "modules": 10,
-    "independentSites": 5,
+    "independentSites": 6,
     "relations": 41
   },
   "sources": [
@@ -70,7 +70,7 @@
     },
     {
       "path": "data/site-catalog.json",
-      "sha256": "05fc44bfaee9151f648eb287303cfba4b6b8477eae42bfea14499b1d6972916b",
+      "sha256": "d61aca6ad912c9fa619957644f7cabd3c106ea241d2a28aeaf5a3b9689a3a18e",
       "role": "DATED_EDITORIAL_SELECTION"
     },
     {
@@ -110,14 +110,14 @@
     },
     {
       "path": "data/network-sites.json",
-      "sha256": "b114ec2521538ff2d9da52b616a719c1049a091361f4327dd9281d30420110c3",
+      "sha256": "891c9a0979d8d725643a5c9a92bfcaa68727bb7407a0b82aa4858a1a92ab0e80",
       "role": "REVIEWED_INDEPENDENT_PUBLIC_SITES"
     }
   ],
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "7aec1dd7ebfe0a7f86fbf6401196b1fc72b1d2d82378eb4afe7f513ffd4362cf",
+    "sha256": "77e25093e2d79cff92ea02517984e470bd1f7a624ce90c20cf82e8486a2b0ed1",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [
@@ -971,6 +971,23 @@
         "url": "https://lernstudio-wissen-fuer-alle.juri-janovski.chatgpt.site",
         "revision": null,
         "observedAt": "2026-11-17T22:24:19.921360+00:00",
+        "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
+      }
+    },
+    {
+      "id": "site:lucineta-quantus",
+      "kind": "site",
+      "repositoryId": null,
+      "title": {
+        "de": "Lucineta · Quantus-Station",
+        "en": "Lucineta · Quantus station",
+        "ru": "Lucineta · Станция Quantus"
+      },
+      "url": "https://lucineta.de/quantus/",
+      "source": {
+        "url": "https://lucineta.de/quantus/",
+        "revision": null,
+        "observedAt": "2026-12-04T20:35:36Z",
         "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
       }
     },

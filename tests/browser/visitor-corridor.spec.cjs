@@ -6,6 +6,9 @@ test('example corridor works by keyboard in all languages, including a narrow vi
   await page.setViewportSize({width:lang==='ru'?390:1280,height:800});
   const prefix=lang==='de'?'/':'/'+lang+'/';
   await page.goto(prefix);
+  const examples=page.locator('#featured > summary');
+  await examples.focus();await page.keyboard.press('Enter');
+  await expect(page.locator('#featured')).toHaveAttribute('open','');
   await page.locator('a[href$="arbeiten/#beispiel-scarlet"]').click();
   await expect(page).toHaveURL(prefix+'arbeiten/#beispiel-scarlet');
   const guide=page.locator('#beispiel-scarlet'),summary=guide.locator('summary');
