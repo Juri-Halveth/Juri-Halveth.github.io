@@ -2,6 +2,33 @@
   "schema": "halveth.public-network-sites.v1",
   "documents": [
     {
+      "id": "site:verachel",
+      "repositoryId": null,
+      "kind": "site",
+      "visibility": "public",
+      "title": {
+        "de": "VERACHEL · Nachts mit Rachel",
+        "en": "VERACHEL · Nights with Rachel",
+        "ru": "VERACHEL · Вечера с Рэйчел"
+      },
+      "summary": {
+        "de": "Im virtuellen Studio wechselt der Blick durchs Fenster zwischen Ufer und Portal. Von hier aus kommen Besucher zu Rachels Twitch-Streams, zu Instagram und in ihre Discord-Community.",
+        "en": "Visitors can switch the studio window between a waterfront and a portal, then head to Rachel’s Twitch streams, Instagram or Discord community.",
+        "ru": "В виртуальной студии можно менять вид из окна: набережная или портал. Отсюда зрители переходят к трансляциям Рэйчел на Twitch, в Instagram или в её сообщество в Discord."
+      },
+      "url": "https://verachel.de/",
+      "source": {
+        "url": "https://verachel.de/",
+        "revision": null,
+        "observedAt": "2026-12-05T10:27:44.475Z",
+        "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
+      },
+      "aliases": ["VERACHEL", "verachel.de", "Web & Social Media", "Twitch", "Instagram", "Discord"],
+      "text": "VERACHEL Nachts mit Rachel. Webentwicklung und Social Media für eine Streaming-Community. Website for livestreams and community channels. Сайт для трансляций и сообщества. Twitch Instagram Discord.",
+      "historical": false,
+      "editorialState": "CURRENT"
+    },
+    {
       "id": "site:halveth-domain",
       "repositoryId": null,
       "kind": "site",

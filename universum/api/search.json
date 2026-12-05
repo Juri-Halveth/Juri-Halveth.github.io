@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "e8779133bfbd00a75ff1b7f5aa2a1c036633fa687af1e13641af925d99b765c1",
+  "revision": "c0d6962b9f9a8bca56bbcd5b456d07845b5653fd502b729f1ae7ab38aad8013e",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -52,14 +52,14 @@
     "catalogEntries": 17,
     "catalogProjectEntries": 15,
     "portfolioCards": 13,
-    "documents": 77,
-    "currentSearchDocuments": 36,
+    "documents": 78,
+    "currentSearchDocuments": 37,
     "historicalDocuments": 39,
     "defaultHiddenDocuments": 41,
     "withdrawnRepositoryEntries": 2,
     "uncataloguedPublicRepositories": 5,
     "modules": 10,
-    "independentSites": 6,
+    "independentSites": 7,
     "relations": 41
   },
   "documents": [
@@ -3010,6 +3010,45 @@
         "Welt"
       ],
       "text": "SCARLET Question Simulation Welt Öffentliches HALVETH-Gedankenspiel mit einer interaktiven Welt. Dieser veröffentlichte Stand ist separat vom Repository-Katalog erfasst. A public HALVETH interactive thought experiment, recorded separately from repository snapshots. Открытый интерактивный мысленный эксперимент HALVETH, учтённый отдельно от снимков репозитория.",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "freshness": {
+        "state": "NO_COMMIT_BINDING",
+        "observedHead": null,
+        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
+      }
+    },
+    {
+      "id": "site:verachel",
+      "repositoryId": null,
+      "kind": "site",
+      "visibility": "public",
+      "title": {
+        "de": "VERACHEL · Nachts mit Rachel",
+        "en": "VERACHEL · Nights with Rachel",
+        "ru": "VERACHEL · Вечера с Рэйчел"
+      },
+      "summary": {
+        "de": "Im virtuellen Studio wechselt der Blick durchs Fenster zwischen Ufer und Portal. Von hier aus kommen Besucher zu Rachels Twitch-Streams, zu Instagram und in ihre Discord-Community.",
+        "en": "Visitors can switch the studio window between a waterfront and a portal, then head to Rachel’s Twitch streams, Instagram or Discord community.",
+        "ru": "В виртуальной студии можно менять вид из окна: набережная или портал. Отсюда зрители переходят к трансляциям Рэйчел на Twitch, в Instagram или в её сообщество в Discord."
+      },
+      "url": "https://verachel.de/",
+      "source": {
+        "url": "https://verachel.de/",
+        "revision": null,
+        "observedAt": "2026-12-05T10:27:44.475Z",
+        "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
+      },
+      "aliases": [
+        "VERACHEL",
+        "verachel.de",
+        "Web & Social Media",
+        "Twitch",
+        "Instagram",
+        "Discord"
+      ],
+      "text": "VERACHEL Nachts mit Rachel. Webentwicklung und Social Media für eine Streaming-Community. Website for livestreams and community channels. Сайт для трансляций и сообщества. Twitch Instagram Discord.",
       "historical": false,
       "editorialState": "CURRENT",
       "freshness": {

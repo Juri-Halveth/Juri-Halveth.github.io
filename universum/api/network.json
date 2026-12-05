@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "e8779133bfbd00a75ff1b7f5aa2a1c036633fa687af1e13641af925d99b765c1",
+  "revision": "c0d6962b9f9a8bca56bbcd5b456d07845b5653fd502b729f1ae7ab38aad8013e",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -52,14 +52,14 @@
     "catalogEntries": 17,
     "catalogProjectEntries": 15,
     "portfolioCards": 13,
-    "documents": 77,
-    "currentSearchDocuments": 36,
+    "documents": 78,
+    "currentSearchDocuments": 37,
     "historicalDocuments": 39,
     "defaultHiddenDocuments": 41,
     "withdrawnRepositoryEntries": 2,
     "uncataloguedPublicRepositories": 5,
     "modules": 10,
-    "independentSites": 6,
+    "independentSites": 7,
     "relations": 41
   },
   "sources": [
@@ -110,14 +110,14 @@
     },
     {
       "path": "data/network-sites.json",
-      "sha256": "891c9a0979d8d725643a5c9a92bfcaa68727bb7407a0b82aa4858a1a92ab0e80",
+      "sha256": "0bd86a74e9aa9ab33e4688555f3124b33c8da67bd94027a138e975ee89b82af0",
       "role": "REVIEWED_INDEPENDENT_PUBLIC_SITES"
     }
   ],
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "77e25093e2d79cff92ea02517984e470bd1f7a624ce90c20cf82e8486a2b0ed1",
+    "sha256": "396e579c7dfcc8958a7bc5daf52baaaa67aa12ec5ecd9f9c694dd7a258c3e4e4",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [
@@ -1005,6 +1005,23 @@
         "url": "https://halveth-scarlet-question.juri-janovski.chatgpt.site",
         "revision": null,
         "observedAt": "2026-11-17T22:24:18.539017+00:00",
+        "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
+      }
+    },
+    {
+      "id": "site:verachel",
+      "kind": "site",
+      "repositoryId": null,
+      "title": {
+        "de": "VERACHEL · Nachts mit Rachel",
+        "en": "VERACHEL · Nights with Rachel",
+        "ru": "VERACHEL · Вечера с Рэйчел"
+      },
+      "url": "https://verachel.de/",
+      "source": {
+        "url": "https://verachel.de/",
+        "revision": null,
+        "observedAt": "2026-12-05T10:27:44.475Z",
         "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
       }
     }
