@@ -6,9 +6,9 @@ const {renderProjectEntrance}=require('./render-project-entrance.cjs');
 const {guideLink,renderVisitorCorridor}=require('./render-visitor-corridor.cjs');
 const verachel=require('../data/network-sites.json').documents.find(site=>site.id==='site:verachel');
 const webWork={
- de:{category:'Web & Social Media',open:'verachel.de öffnen',credit:'Für VERACHEL habe ich Rachels Website für Desktop und Smartphone umgesetzt und ihre Livestreams und Community-Kanäle miteinander verbunden.',sample:'Projekt ansehen'},
- en:{category:'Web & social media',open:'Visit verachel.de',credit:'For VERACHEL, I built Rachel’s website for desktop and mobile and connected her livestreams and community channels.',sample:'View project'},
- ru:{category:'Веб-разработка и социальные сети',open:'Перейти на verachel.de',credit:'Для VERACHEL я разработал сайт Рэйчел для компьютеров и смартфонов и связал на нём её трансляции и каналы сообщества.',sample:'Открыть проект'}
+ de:{category:'Web & Social Media',open:'verachel.de öffnen',credit:'Für die Gamerin und Streamerin Rachel habe ich die Website VERACHEL gestaltet und umgesetzt. Besucher gelangen dort auf dem Smartphone oder Desktop zu ihren Twitch-Streams, Instagram und Discord.',sample:'Projekt ansehen'},
+ en:{category:'Web & social media',open:'Visit verachel.de',credit:'I designed and built VERACHEL for Rachel, a gamer and streamer. Visitors on mobile and desktop can find her Twitch streams, Instagram and Discord in one place.',sample:'View project'},
+ ru:{category:'Веб-разработка и социальные сети',open:'Перейти на verachel.de',credit:'Я оформил и разработал сайт VERACHEL для Рэйчел, которая играет в видеоигры и ведёт стримы. С телефона или компьютера посетители могут перейти к её трансляциям на Twitch, в Instagram и Discord.',sample:'Открыть проект'}
 };
 const languages=['de','en','ru'];
 const groups=['software','worlds','research','learning'];

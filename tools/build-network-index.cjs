@@ -26,7 +26,12 @@ function validateDocument(document, repositories) {
   assert(https(document.url) && https(document.source?.url) && validDate(document.source.observedAt) && typeof document.source.scope === 'string' && document.source.scope.length > 0, 'safe source and observation required');
   if (document.kind === 'site') {
     assert(document.repositoryId === null && document.visibility === 'public' && document.source.revision === null, 'independent public site must not invent repository evidence');
-    assert(new URL(document.url).origin === new URL(document.source.url).origin && document.source.scope === 'PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING', 'site source binding mismatch');
+    const siteScopes = ['PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING', 'PUBLIC_WEBSITE_AND_CHANNEL_LINKS_ONLY'];
+    assert(new URL(document.url).origin === new URL(document.source.url).origin && siteScopes.includes(document.source.scope), 'site source binding mismatch');
+    if (document.source.scope === 'PUBLIC_WEBSITE_AND_CHANNEL_LINKS_ONLY') {
+      const {editorialBasis, observedLinks} = document.source;
+      assert(typeof editorialBasis === 'string' && editorialBasis.trim() && Array.isArray(observedLinks) && observedLinks.length > 0 && observedLinks.every(https), 'observed channel links and separate editorial basis required');
+    }
   } else {
     const repo = repositories.get(document.repositoryId);
     assert(repo, 'document repository outside current public allowlist');

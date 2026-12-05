@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "c0d6962b9f9a8bca56bbcd5b456d07845b5653fd502b729f1ae7ab38aad8013e",
+  "revision": "31addffe81d6f43bb887a3a5c9c213a400cab4338c480cdf22969b567284dbc7",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -3024,31 +3024,38 @@
       "kind": "site",
       "visibility": "public",
       "title": {
-        "de": "VERACHEL · Nachts mit Rachel",
-        "en": "VERACHEL · Nights with Rachel",
-        "ru": "VERACHEL · Вечера с Рэйчел"
+        "de": "VERACHEL · Gaming mit Rachel",
+        "en": "VERACHEL · Gaming with Rachel",
+        "ru": "VERACHEL · Играем с Рэйчел"
       },
       "summary": {
-        "de": "Im virtuellen Studio wechselt der Blick durchs Fenster zwischen Ufer und Portal. Von hier aus kommen Besucher zu Rachels Twitch-Streams, zu Instagram und in ihre Discord-Community.",
-        "en": "Visitors can switch the studio window between a waterfront and a portal, then head to Rachel’s Twitch streams, Instagram or Discord community.",
-        "ru": "В виртуальной студии можно менять вид из окна: набережная или портал. Отсюда зрители переходят к трансляциям Рэйчел на Twitch, в Instagram или в её сообщество в Discord."
+        "de": "Rachel ist Gamerin und streamt auf Twitch. Über die Website gelangt man zu ihrem Stream, ihrem Instagram-Profil und ihrer Discord-Community, in der Zuschauer ihre Lieblingsmomente teilen können.",
+        "en": "Rachel is a gamer who streams on Twitch. Her website links to her stream, her Instagram profile and her Discord community, where viewers can share their favourite moments.",
+        "ru": "Рэйчел играет в видеоигры и ведёт стримы на Twitch. На сайте собраны ссылки на её трансляции, Instagram и Discord, где зрители могут делиться любимыми моментами из стримов."
       },
       "url": "https://verachel.de/",
       "source": {
         "url": "https://verachel.de/",
         "revision": null,
-        "observedAt": "2026-12-05T10:27:44.475Z",
-        "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
+        "observedAt": "2026-12-05T17:11:17.656Z",
+        "scope": "PUBLIC_WEBSITE_AND_CHANNEL_LINKS_ONLY",
+        "observedLinks": [
+          "https://www.twitch.tv/verachel",
+          "https://www.instagram.com/verachei/",
+          "https://discord.gg/yVKUAKREfW"
+        ],
+        "editorialBasis": "Project brief and prepared gaming website. Public observation covers the domain and channel links."
       },
       "aliases": [
         "VERACHEL",
         "verachel.de",
         "Web & Social Media",
+        "Gaming",
         "Twitch",
         "Instagram",
         "Discord"
       ],
-      "text": "VERACHEL Nachts mit Rachel. Webentwicklung und Social Media für eine Streaming-Community. Website for livestreams and community channels. Сайт для трансляций и сообщества. Twitch Instagram Discord.",
+      "text": "VERACHEL. Gaming mit Rachel. Website für eine Gamerin und Streamerin und ihre Community. Website for a gamer and Twitch streamer. Сайт стримерши и её игрового сообщества. Twitch Instagram Discord.",
       "historical": false,
       "editorialState": "CURRENT",
       "freshness": {

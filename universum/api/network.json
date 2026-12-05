@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "c0d6962b9f9a8bca56bbcd5b456d07845b5653fd502b729f1ae7ab38aad8013e",
+  "revision": "31addffe81d6f43bb887a3a5c9c213a400cab4338c480cdf22969b567284dbc7",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -110,14 +110,14 @@
     },
     {
       "path": "data/network-sites.json",
-      "sha256": "0bd86a74e9aa9ab33e4688555f3124b33c8da67bd94027a138e975ee89b82af0",
+      "sha256": "6f70eceb2b8da3019d6d79bff51cceceb8a70ac521493ad4cceb2198326d42c9",
       "role": "REVIEWED_INDEPENDENT_PUBLIC_SITES"
     }
   ],
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "396e579c7dfcc8958a7bc5daf52baaaa67aa12ec5ecd9f9c694dd7a258c3e4e4",
+    "sha256": "cb3dbf127bb1dd67249dfec4c41dd3ec46aa2824e8150ba1fd27222fd80d7753",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [
@@ -1013,16 +1013,22 @@
       "kind": "site",
       "repositoryId": null,
       "title": {
-        "de": "VERACHEL · Nachts mit Rachel",
-        "en": "VERACHEL · Nights with Rachel",
-        "ru": "VERACHEL · Вечера с Рэйчел"
+        "de": "VERACHEL · Gaming mit Rachel",
+        "en": "VERACHEL · Gaming with Rachel",
+        "ru": "VERACHEL · Играем с Рэйчел"
       },
       "url": "https://verachel.de/",
       "source": {
         "url": "https://verachel.de/",
         "revision": null,
-        "observedAt": "2026-12-05T10:27:44.475Z",
-        "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
+        "observedAt": "2026-12-05T17:11:17.656Z",
+        "scope": "PUBLIC_WEBSITE_AND_CHANNEL_LINKS_ONLY",
+        "observedLinks": [
+          "https://www.twitch.tv/verachel",
+          "https://www.instagram.com/verachei/",
+          "https://discord.gg/yVKUAKREfW"
+        ],
+        "editorialBasis": "Project brief and prepared gaming website. Public observation covers the domain and channel links."
       }
     }
   ],

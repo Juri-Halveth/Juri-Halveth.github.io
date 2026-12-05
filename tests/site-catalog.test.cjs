@@ -13,9 +13,12 @@ const read=route=>new JSDOM(fs.readFileSync(path.join(root,route,'index.html'),'
 test('VERACHEL is reachable from each localized profile and the public CV',()=>{
  const site=require('../data/network-sites.json').documents.find(item=>item.id==='site:verachel');
  assert.equal(site.repositoryId,null);
+ assert.equal(site.source.scope,'PUBLIC_WEBSITE_AND_CHANNEL_LINKS_ONLY');
+ assert.deepEqual(site.source.observedLinks.map(link=>new URL(link).hostname),['www.twitch.tv','www.instagram.com','discord.gg']);
  for(const [lang,prefix] of [['de',''],['en','en/'],['ru','ru/']]){
   const project=read(prefix+'arbeiten/').querySelector('#verachel');
   assert.equal(project.querySelector('h2').textContent,site.title[lang]);
+  assert.equal(project.querySelector('h2 + p').textContent,site.summary[lang]);
   assert.equal(project.querySelector('a').href,site.url);
   const href=read(prefix+'profil/').querySelector('#verachel a').getAttribute('href');
   assert.equal(new URL(href,'https://juri-halveth.github.io/'+prefix+'profil/').href,'https://juri-halveth.github.io/'+prefix+'arbeiten/#verachel');
