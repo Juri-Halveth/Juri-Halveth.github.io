@@ -5,7 +5,7 @@ const {validateProjects,validateRepositorySnapshot}=require('./validate-projects
 const root=path.resolve(__dirname,'..'),data=validateProjects(JSON.parse(fs.readFileSync(path.join(root,'data/projects.json'),'utf8')));
 const {validateMap,renderTechnicalMap,renderMapTeaser,mapCopy}=require('./render-technical-map.cjs');
 const {renderSceneShowcase,validateSceneCatalog,words:sceneWords}=require('./render-showcase.cjs');
-const {validateSiteCatalog,validateCatalogMembership,renderHome,renderDirectory,renderProfile,renderLearning,copy:siteWords}=require('./site-catalog.cjs');
+const {validateSiteCatalog,validateCatalogMembership,renderHome,renderDirectory,renderProfile,renderLearning,webWork,copy:siteWords}=require('./site-catalog.cjs');
 const {renderLegacyDestination,legacyTitle}=require('./render-legacy-destinations.cjs');
 const {renderNetworkSearch,renderNetworkBridge,renderNetworkTeaser,networkWords}=require('./render-network-search.cjs');
 const sceneCatalog=validateSceneCatalog(JSON.parse(fs.readFileSync(path.join(root,'data/scene-stage.json'),'utf8')),root);
@@ -147,5 +147,5 @@ put('llms.txt',[
  ''
 ].join('\n'));
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(copy).flatMap(l=>routes.filter(r=>!['pulsar/','zertifikate/','werkzertifikate/'].includes(r)).map(r=>'<url><loc>https://juri-halveth.github.io/'+(l==='de'?'':l+'/')+r+'</loc></url>')).join('')+'<url><loc>https://juri-halveth.github.io/universum/</loc></url><url><loc>https://juri-halveth.github.io/universum/lucineta/</loc></url></urlset>\n');
-put('profil/CV-Juri-Halveth.md','# Juri\n\nSoftwareentwicklung · interaktive Grafik · Lernangebote\n\nEntwicklung mit KI-Unterstützung.\n\n[Projekte und Arbeitsproben](https://juri-halveth.github.io/profil/)\n\nKontakt: juri@halveth.de\n');
+put('profil/CV-Juri-Halveth.md','# Juri\n\nSoftwareentwicklung · interaktive Grafik · Lernangebote\n\nEntwicklung mit KI-Unterstützung.\n\n## Web & Social Media\n\n'+webWork.de.credit+' [Arbeitsprobe VERACHEL](https://juri-halveth.github.io/arbeiten/#verachel) · [Website](https://verachel.de/)\n\n[Projekte und Arbeitsproben](https://juri-halveth.github.io/profil/)\n\nKontakt: juri@halveth.de\n');
 console.log(`Built ${routes.length*3+1} public pages with 13 curated projects from ${siteCatalog.projects.length} public source entries.`);

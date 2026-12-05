@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "e8779133bfbd00a75ff1b7f5aa2a1c036633fa687af1e13641af925d99b765c1",
+  "revision": "31addffe81d6f43bb887a3a5c9c213a400cab4338c480cdf22969b567284dbc7",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -52,14 +52,14 @@
     "catalogEntries": 17,
     "catalogProjectEntries": 15,
     "portfolioCards": 13,
-    "documents": 77,
-    "currentSearchDocuments": 36,
+    "documents": 78,
+    "currentSearchDocuments": 37,
     "historicalDocuments": 39,
     "defaultHiddenDocuments": 41,
     "withdrawnRepositoryEntries": 2,
     "uncataloguedPublicRepositories": 5,
     "modules": 10,
-    "independentSites": 6,
+    "independentSites": 7,
     "relations": 41
   },
   "documents": [
@@ -3010,6 +3010,52 @@
         "Welt"
       ],
       "text": "SCARLET Question Simulation Welt Öffentliches HALVETH-Gedankenspiel mit einer interaktiven Welt. Dieser veröffentlichte Stand ist separat vom Repository-Katalog erfasst. A public HALVETH interactive thought experiment, recorded separately from repository snapshots. Открытый интерактивный мысленный эксперимент HALVETH, учтённый отдельно от снимков репозитория.",
+      "historical": false,
+      "editorialState": "CURRENT",
+      "freshness": {
+        "state": "NO_COMMIT_BINDING",
+        "observedHead": null,
+        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
+      }
+    },
+    {
+      "id": "site:verachel",
+      "repositoryId": null,
+      "kind": "site",
+      "visibility": "public",
+      "title": {
+        "de": "VERACHEL · Gaming mit Rachel",
+        "en": "VERACHEL · Gaming with Rachel",
+        "ru": "VERACHEL · Играем с Рэйчел"
+      },
+      "summary": {
+        "de": "Rachel ist Gamerin und streamt auf Twitch. Über die Website gelangt man zu ihrem Stream, ihrem Instagram-Profil und ihrer Discord-Community, in der Zuschauer ihre Lieblingsmomente teilen können.",
+        "en": "Rachel is a gamer who streams on Twitch. Her website links to her stream, her Instagram profile and her Discord community, where viewers can share their favourite moments.",
+        "ru": "Рэйчел играет в видеоигры и ведёт стримы на Twitch. На сайте собраны ссылки на её трансляции, Instagram и Discord, где зрители могут делиться любимыми моментами из стримов."
+      },
+      "url": "https://verachel.de/",
+      "source": {
+        "url": "https://verachel.de/",
+        "revision": null,
+        "observedAt": "2026-12-05T17:11:17.656Z",
+        "scope": "PUBLIC_WEBSITE_AND_CHANNEL_LINKS_ONLY",
+        "observedLinks": [
+          "https://www.twitch.tv/verachel",
+          "https://www.instagram.com/verachei/",
+          "https://discord.gg/yVKUAKREfW"
+        ],
+        "editorialBasis": "Project brief and prepared gaming website. Public observation covers the domain and channel links."
+      },
+      "aliases": [
+        "VERACHEL",
+        "verachel.de",
+        "Web & Social Media",
+        "Gaming",
+        "Twitch",
+        "Instagram",
+        "Discord"
+      ],
+      "text": "VERACHEL. Gaming mit Rachel. Website für eine Gamerin und Streamerin und ihre Community. Website for a gamer and Twitch streamer. Сайт стримерши и её игрового сообщества. Twitch Instagram Discord.",
       "historical": false,
       "editorialState": "CURRENT",
       "freshness": {
