@@ -1,0 +1,20 @@
+{
+  "name": "Q-0000-SLH",
+  "scope": "local-pilot",
+  "status": "FINALIZED_PILOT_COMMITMENT",
+  "anchorAuthorized": false,
+  "independenceVerified": false,
+  "address": "qznv4JS43M52q18qdppy56mwNUTPTb9xDQpordWKxXNVXRUkY",
+  "genesis": "0xfb5487c0be6ae4ade2d41d16e50465129861636c2b8d61fa94d7a19631626fba",
+  "bundleSha512": "7254a1d6ca6f43cd04e7fae48f175c0afd21d8cea57b278a3abb4e3e43af4b5e29d00e9c0bb50d1238d53329a0f4f307fb782032d04e93a4e09c4bc872b49749",
+  "policySha512": "c6a96ddd141a1c2679786d64366052bd79a1080bb618d1133fd6b07ee8addf0ac80449b9eb4ac210fa9a4b6f3da25d7af208d385fb3870e46cf12e0e72690e6a",
+  "previousTx": "0xbe4edac1a607693a600cc1f13697fcc7b13eeb0a648acacc39ae6e501f9e097f",
+  "eventHash": "0x9056ab67ac24bca226826f89b78f5b88b696c8ff8142d5234d5475ed6250a440",
+  "transactionHash": "0xcf75ee92db726139c5c5f3541761488b6e12d555b33bb700fd77ebea2e0c0909",
+  "blockNumber": 549805,
+  "blockHash": "0x76017d80555ae06123a99827046f1ab619beee4bc4a827183aaf370790de7fa8",
+  "extrinsicIndex": 2,
+  "extrinsicSuccess": true,
+  "remarkedMatch": true,
+  "finalizedHeight": 549821
+}

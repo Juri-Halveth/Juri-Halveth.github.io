@@ -1,0 +1,50 @@
+{
+  "external_explorer_verified": false,
+  "fees_qtc_from_operator_event_logs": {
+    "Q-0000": "0.000885516928",
+    "Q-0000-SLH": "0.000916751029",
+    "total": "0.001802267957"
+  },
+  "pi_receipts": "successful dispatch, Remarked match and finality recorded by existing Pi observer",
+  "scope": "operator-controlled local pilot",
+  "v_result": {
+    "anchor_authorized": false,
+    "anchor_reference": {
+      "block": "0x495b55d12d04d59d866b8a3f3959e320ec76218ad6ef79f529f0cb7cc57de494",
+      "genesis": "0xfb5487c0be6ae4ade2d41d16e50465129861636c2b8d61fa94d7a19631626fba",
+      "height": 545728,
+      "transaction": "0xbe4edac1a607693a600cc1f13697fcc7b13eeb0a648acacc39ae6e501f9e097f"
+    },
+    "archive_sha3_512": "e1dfe1e3b42dc2ecba4aa76055adfc5d379183dbd3edbb052d25e42810244c6a7255c88a12b81f3b122b986d12230ab06748aae3cc2aac3425b516e5c3a6626c",
+    "certificate_sha512": "7254a1d6ca6f43cd04e7fae48f175c0afd21d8cea57b278a3abb4e3e43af4b5e29d00e9c0bb50d1238d53329a0f4f307fb782032d04e93a4e09c4bc872b49749",
+    "chain_verified": false,
+    "independence_verified": false,
+    "offline_signatures_verified": true,
+    "scope": "q0000-both-replays-local-slh",
+    "signature_suite": [
+      "SLH-DSA-SHA2-256s"
+    ],
+    "status": "LOCAL_REPRODUCED_NOT_AUTHORIZED"
+  },
+  "windows_rpc": {
+    "checkpoints": [
+      {
+        "block": 545728,
+        "blockHash": "0x495b55d12d04d59d866b8a3f3959e320ec76218ad6ef79f529f0cb7cc57de494",
+        "extrinsicIndex": 1,
+        "payloadMatches": true,
+        "transactionHash": "0xbe4edac1a607693a600cc1f13697fcc7b13eeb0a648acacc39ae6e501f9e097f"
+      },
+      {
+        "block": 549805,
+        "blockHash": "0x76017d80555ae06123a99827046f1ab619beee4bc4a827183aaf370790de7fa8",
+        "extrinsicIndex": 2,
+        "payloadMatches": true,
+        "transactionHash": "0xcf75ee92db726139c5c5f3541761488b6e12d555b33bb700fd77ebea2e0c0909"
+      }
+    ],
+    "event_decoding_repeated": false,
+    "finalizedHeight": 550003,
+    "genesis": "0xfb5487c0be6ae4ade2d41d16e50465129861636c2b8d61fa94d7a19631626fba"
+  }
+}

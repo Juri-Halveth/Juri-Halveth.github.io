@@ -1,0 +1,37 @@
+Q-STAMPS | selected operator transcript, 08.12.2026
+Editorial excerpt, not raw authenticated node logs. Local console clock; timezone not embedded.
+Local host names, account names and credential prompts omitted. Public wallet address is in receipts.
+
+14:09:04 EXIT 255 (SSH observer interrupted with Ctrl+C)
+14:11:10 START Windows read-only scan
+BEST: 549843
+FINALIZED: 549743
+DIFFERENCE: 100
+TRANSACTION FOUND
+BLOCK: 549805
+BLOCK HASH: 0x76017d80555ae06123a99827046f1ab619beee4bc4a827183aaf370790de7fa8
+EXTRINSIC INDEX: 2
+14:11:11 OK
+
+14:28:22 START --verify (Pi observer via SSH)
+ARCHIVE, BUNDLE AND PAYLOAD: PASS
+VERIFY ONLY: 0xcf75ee92db726139c5c5f3541761488b6e12d555b33bb700fd77ebea2e0c0909
+FINALIZED: 549821 | SCAN FROM: 549705
+BLOCK: 549805 TX: 0xcf75ee92db726139c5c5f3541761488b6e12d555b33bb700fd77ebea2e0c0909
+14:28:42 REGISTRY: Unknown signed extensions ReversibleTransactionExtension, WormholeProofRecorderExtension found, treating them as no-effect
+[3/5] U512 codec: PASS
+balances.Withdraw [public signer,934251029]
+system.Remarked [public signer,0x9056ab67ac24bca226826f89b78f5b88b696c8ff8142d5234d5475ed6250a440]
+balances.Deposit [public signer,17500000]
+miningRewards.FeesCollected [916751029,8627993852]
+balances.BurnedDebt [916751029]
+transactionPayment.TransactionFeePaid [public signer,916751029,0]
+system.ExtrinsicSuccess [{"weight":{"refTime":1458510292,"proofSize":12184},"class":"Normal","paysFee":"Yes"}]
+[4/5] Events and roundtrip: PASS
+EXTRINSIC SUCCESS: true
+REMARKED MATCH: true
+Q-0000-SLH PILOT ANCHOR: FINALIZED_VERIFIED
+14:28:43 OK
+
+Later Windows RPC result (exact timestamp not supplied): finalizedHeight=550003; both checkpoint hashes, extrinsic hashes and payloadMatches=true; event_decoding_repeated=false.
+Source: supplied operator transcript and verification.json. The two unknown signed extensions were treated as no-effect by the historical registry; successful decoding is not a full verification of extension semantics or runtime validation.
