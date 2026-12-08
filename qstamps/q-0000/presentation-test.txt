@@ -1,0 +1,5 @@
+37 static local links and anchors checked; no duplicate IDs. Corrected status panel and separate scope section checked.
+1440x1000: 8 timeline selections, arrows, 8 inputs x 5 model steps, local stage links, no JS errors, no external requests, no horizontal overflow.
+390x844: 8 timeline selections, arrows, 8 inputs x 5 model steps, local stage links, no JS errors, no external requests, no horizontal overflow.
+Rendered exact HTML with Chromium Playwright set_content; not a native mobile device or live host test.
+Historical 4D diagnostic checks and original artifact hashes retained. No chain query or publication performed.
