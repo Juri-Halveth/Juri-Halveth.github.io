@@ -93,13 +93,13 @@ test('pull request entries remain explicitly proposals rather than deployed prog
   assert.match(draft.context.capability.boundary, /Änderungsvorschlag/);
 });
 
-async function fixture(t) {
+async function fixture(t, fail = false) {
   const dom = new JSDOM(fs.readFileSync(path.join(root, 'faden/index.html'), 'utf8'), {
     url: 'https://juri-halveth.github.io/universum/faden/', runScripts: 'outside-only'
   });
   t.after(() => dom.window.close());
   const {window} = dom;
-  const state = {index: structuredClone(network), fail: false, requests: []};
+  const state = {index: structuredClone(network), fail, requests: []};
   window.HTMLCanvasElement.prototype.getContext = () => null;
   window.document.querySelector('.stage').getBoundingClientRect = () => ({width: 1000, height: 650});
   window.document.querySelector('.stage').scrollIntoView = () => {};
@@ -117,6 +117,17 @@ async function fixture(t) {
   assert.ok(state.refresh);
   return {window, document: window.document, state};
 }
+
+test('Faden keeps initial failure, retry and recovery consistent', async t => {
+  const {document, state} = await fixture(t, true);
+  assert.match(document.getElementById('status').textContent, /nicht verfügbar/);
+  assert.match(document.getElementById('sourceNote').textContent, /Kein Quellstand/);
+  assert.equal(document.getElementById('retry').hidden, false);
+  state.fail = false;
+  await state.refresh();
+  assert.match(document.getElementById('sourceNote').textContent, /^Index /);
+  assert.equal(document.getElementById('retry').hidden, true);
+});
 
 test('Faden recovers from a failed refresh when the next successful index has the same revision', async t => {
   const {document, state} = await fixture(t);
