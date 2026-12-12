@@ -9,7 +9,7 @@
   <meta name="description" content="Öffentliche HALVETH-Repositories, Module und belegte Quellenverweise als bewegliches Netz und direkt bedienbare Liste.">
   <link rel="stylesheet" href="style.css?v=20261127-2">
   <script defer src="../relation-model.js?v=20261127-1"></script>
-  <script defer src="app.js?v=20261128-2"></script>
+  <script defer src="app.js?v=20261212-1"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Zur Projektliste</a>
@@ -28,7 +28,7 @@
     </section>
     <section class="stage" aria-label="Bewegliche Darstellung der öffentlichen Projektzuordnungen">
       <canvas id="network" aria-hidden="true"></canvas>
-      <div class="stage-label" id="status" role="status" aria-live="polite">Öffentlichen Index laden …</div>
+      <div class="stage-label" id="status" role="status" aria-live="polite">Bleibt das Netz leer, öffne die Netzsuche oder lade die Seite neu.<noscript> Für die Grafik ist JavaScript erforderlich.</noscript></div>
       <article class="detail" id="detail" hidden aria-live="polite">
         <button id="close" type="button" aria-label="Projektkarte schließen">×</button>
         <p class="eyebrow" id="detailState"></p>
@@ -44,7 +44,7 @@
       <div><p class="eyebrow">DIESELBEN KNOTEN, DIREKT BEDIENBAR</p><h2 id="directoryTitle" tabindex="-1">Projekte und Module</h2><p>Die Liste ist die Tastatur- und Textansicht des Netzes. Auswahl öffnet die Karte direkt am Projektpunkt. Weitere unabhängige Websites findest du in der Netzsuche.</p></div>
       <div class="project-list" id="projectList"></div>
     </section>
-    <footer><span id="sourceNote">Quellstand wird geladen.</span><span>Öffentliche GitHub-Inventur und verzeichnete Module. <a href="../api/relations.json">Ältere Projekt-Themen-Auswahl</a> bleibt separat erhalten.</span></footer>
+    <footer><span id="sourceNote">Noch kein Index geladen.</span> <a id="retry" href="">Seite neu laden</a><span>Öffentliche GitHub-Inventur und verzeichnete Module. <a href="../api/relations.json">Ältere Projekt-Themen-Auswahl</a> bleibt separat erhalten.</span></footer>
   </main>
 </body>
 </html>

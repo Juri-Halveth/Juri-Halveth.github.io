@@ -64,9 +64,9 @@ test('Fadennetz direct assets follow the actual versioned HTML URLs and reject u
   assert.deepEqual(fadenAssets(html), [
     ['universum/faden/style.css', 'universum/faden/style.css?v=20261127-2'],
     ['universum/relation-model.js', 'universum/relation-model.js?v=20261127-1'],
-    ['universum/faden/app.js', 'universum/faden/app.js?v=20261128-2']
+    ['universum/faden/app.js', 'universum/faden/app.js?v=20261212-1']
   ]);
-  assert.match(fadenAssets(html.replace('app.js?v=20261128-2', 'app.js?v=NEXT'))[2][1], /v=NEXT$/);
+  assert.match(fadenAssets(html.replace('app.js?v=20261212-1', 'app.js?v=NEXT'))[2][1], /v=NEXT$/);
   assert.throws(() => fadenAssets(html.replace('</head>', '<script src="extra.js?v=1"></script></head>')),
     /Unreviewed or duplicate Fadennetz dependency/);
   assert.throws(() => fadenAssets(html.replace('</head>', "<link rel='stylesheet' href='extra.css?v=1'></head>")),

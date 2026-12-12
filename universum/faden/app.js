@@ -5,6 +5,7 @@
   const context = canvas.getContext('2d', { alpha: false });
   const status = document.getElementById('status');
   const sourceNote = document.getElementById('sourceNote');
+  const retry = document.getElementById('retry');
   const list = document.getElementById('projectList');
   const detail = document.getElementById('detail');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,6 +24,7 @@
 
   function renderStatus() {
     if (!graph) return;
+    retry.hidden = true;
     const coverage = graph.coverage;
     status.textContent = Number.isInteger(coverage.moduleCount)
       ? `${coverage.repositoryCount} Repository-Einträge · ${coverage.moduleCount} Module · ${coverage.relationCount} Quellbeziehungen${context ? '' : ' · Grafik nicht verfügbar, Projektliste bedienbar'}`
@@ -402,6 +404,7 @@
     requestAnimationFrame(draw);
   }
   async function refresh() {
+    if (!graph) status.textContent = 'Öffentlichen Index laden …';
     try {
       const useNetwork = typeof window.HALVETH_RELATION_MODEL.fromNetwork === 'function';
       const response = await fetch(useNetwork ? '../api/network.json' : '../api/space.json', { cache: 'no-store' });
@@ -413,6 +416,8 @@
         adopt(next);
       } else renderStatus(); // A recovered fetch clears an earlier error even at the same revision.
     } catch (error) {
+      retry.hidden = false;
+      if (!graph) sourceNote.textContent = 'Kein Quellstand verfügbar. Der Abruf wird automatisch wiederholt.';
       status.textContent = graph ? `Indexabruf gestört · letzter beobachteter Stand bleibt sichtbar` : `Öffentlicher Index nicht verfügbar: ${error.message}`;
     } finally {
       setTimeout(refresh, 30000);
