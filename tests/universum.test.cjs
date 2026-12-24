@@ -334,9 +334,9 @@ test('portfolio entrances retain an optional working Starship Lab route and site
 test('three language homepages lead with one service hero and direct project actions', () => {
   const root = path.join(__dirname, '..');
   const expectedTitles = {
-    'index.html': 'Code. Modelle. Wissen.',
-    'en/index.html': 'Code. Models. Knowledge.',
-    'ru/index.html': 'Код. Модели. Знания.'
+    'index.html': 'Software zum Ausprobieren',
+    'en/index.html': 'Software you can try',
+    'ru/index.html': 'Попробуйте мои проекты'
   };
   for (const [page, title] of Object.entries(expectedTitles)) {
     const doc = new JSDOM(fs.readFileSync(path.join(root, page), 'utf8'), {

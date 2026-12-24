@@ -10,4 +10,4 @@ Für die Gamerin und Streamerin Rachel habe ich die Website VERACHEL gestaltet u
 
 [Projekte und Arbeitsproben](https://juri-halveth.github.io/profil/)
 
-Kontakt: juri@halveth.de
+[info@halveth.de](mailto:info@halveth.de)

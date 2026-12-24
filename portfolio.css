@@ -156,11 +156,21 @@
 @media print{.entrance-room{background:white;color:black;min-height:0;border:1px solid}.entrance-room-copy p:not(.eyebrow){color:black}.entrance-orbits{display:none}.entrance-path-grid{display:block}.entrance-current{display:block}}
 
 .halveth-intro{padding-block:3rem 1.5rem}.halveth-intro h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.08;max-width:22ch;margin:0 0 .8rem}.halveth-intro p{margin:.5rem 0}.halveth-intro .lead{max-width:55ch}
-.halveth-windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;perspective:1200px;padding-block:0 1.5rem}.halveth-window{display:block;position:relative;min-width:0;padding:1.4rem 1.6rem 1.6rem;border:1px solid #6d8078;border-radius:12px;background:#102e27;color:#f5f4e9;text-decoration:none;box-shadow:0 6px 12px #16392e12;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;scroll-margin-top:2rem}.halveth-window:nth-child(2){background:#173942}.halveth-window:nth-child(3){background:#302d49}.halveth-window:nth-child(4){background:#3d3027}.window-bar{display:flex;align-items:center;gap:5px;border-bottom:1px solid #ffffff33;padding-bottom:.8rem;margin-bottom:1rem}.window-bar i{width:7px;height:7px;border-radius:50%;background:#c9d7c9}.window-bar span{margin-left:auto;font-size:.75rem;color:#d9e2dd}.window-symbol{width:52px;height:52px;fill:none;stroke:#e2edaa;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.halveth-window h2{font-size:1.6rem;margin:.5rem 0}.halveth-window p{margin:.5rem 0 1.2rem;color:#e3e7e1;max-width:38ch}.window-action{font-weight:600;text-decoration:underline;text-underline-offset:5px}.halveth-window:focus-visible{outline:3px solid #698000;outline-offset:5px;transform:translateY(-4px)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.halveth-window:hover{transform:translateY(-5px) rotateX(2deg);box-shadow:0 13px 22px #14352925;border-color:#acc58e}}
+.halveth-windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;padding-block:0 1.5rem}
+.halveth-window{display:flex;flex-direction:column;position:relative;min-width:0;padding:1.45rem 1.6rem;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);text-decoration:none;scroll-margin-top:2rem}
+.window-bar{padding-left:3.25rem;min-height:2.4rem;display:flex;align-items:center;font-size:.86rem;font-weight:600;color:var(--muted)}
+.window-symbol{position:absolute;top:1.45rem;left:1.6rem;width:2.4rem;height:2.4rem;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.halveth-window h2{font-size:clamp(1.45rem,3vw,1.9rem);margin:1rem 0 0;overflow-wrap:anywhere}
+.halveth-window p{margin:.65rem 0 1.3rem;color:var(--muted);max-width:44ch}
+.window-action{margin-top:auto;font-size:1rem;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.halveth-window:hover,.halveth-window:focus-visible{background:#f6f9e6;border-color:var(--green);color:var(--ink)}
+.halveth-window:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.project-contact{display:flex;flex-wrap:wrap;align-items:baseline;gap:.8rem 1.7rem;padding-block:2rem;border-top:1px solid var(--line)}
+.project-contact h2{font-size:1.35rem;letter-spacing:-.02em}
+.project-contact a:first-of-type{font-weight:600}
+.project-contact a:last-of-type{font-size:.92rem;margin-inline-start:auto}
 .entrance-secondary{display:flex;flex-wrap:wrap;gap:1rem 2rem;padding-block:.5rem 1.5rem}.selected-work{margin-block:1.5rem}.selected-work>summary{cursor:pointer;font-size:1.1rem;font-weight:600}.selected-work[open]>summary{margin-bottom:1.5rem}.research-entry-links{display:flex;flex-wrap:wrap;gap:1rem;padding-block:1rem}.research-gateway{padding-top:2rem}.research-gateway h2{font-size:1.7rem}
-@media (max-width:620px){.halveth-windows{grid-template-columns:1fr}.halveth-intro{padding-top:1.8rem}.halveth-window{padding:1.2rem}.window-bar span{font-size:.7rem}.primary-nav{flex-wrap:wrap}}
-@media (prefers-reduced-motion:reduce){.halveth-window{transition:none!important;transform:none!important}}
+@media (max-width:620px){.halveth-windows{grid-template-columns:1fr}.halveth-intro{padding-top:1.8rem}.halveth-window{padding:1.2rem}.window-symbol{top:1.2rem;left:1.2rem}.project-contact{flex-direction:column}.project-contact a:last-of-type{margin-inline-start:0}.primary-nav{flex-wrap:wrap}}
 
 /* Brand spelling is Halveth, including at the header and footer. */
 .brand,.brand span,.site-footer strong{text-transform:none}

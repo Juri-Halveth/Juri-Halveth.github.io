@@ -114,4 +114,4 @@ as a concrete engagement with goals and acceptance criteria. The website is
 source-available under its [path/version licence map](LICENSES.md), preserving
 MIT exceptions and earlier grants. Linked projects retain their own terms.
 
-Collaboration: **juri@halveth.de** · [Security](SECURITY.md): **security@halveth.de**
+[info@halveth.de](mailto:info@halveth.de) · [Security reports](SECURITY.md)

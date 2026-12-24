@@ -7,10 +7,14 @@ test('technical catalog is unique, source-pinned and records limited check state
  for(const x of data.projects){assert.match(x.revision,/^[0-9a-f]{40}$/);assert.ok(x.source.includes(x.revision));assert.ok(['LOCAL_MODEL_TESTS','SOURCE_REVIEW_ONLY','HEAD_METADATA_ONLY'].includes(x.verification));}
 });
 test('all generated language entrances link only to available local files and anchors',()=>{
- for(const lang of ['','en/','ru/'])for(const page of ['','profil/','arbeiten/','koennen/','belege/','modelle/','audits/','lernen/','motion/','handbuch/','pulsar/','zertifikate/','werkzertifikate/','forschung/']){
+ for(const lang of ['','en/','ru/'])for(const page of ['','suche/','profil/','arbeiten/','koennen/','belege/','modelle/','audits/','lernen/','motion/','handbuch/','pulsar/','zertifikate/','werkzertifikate/','forschung/']){
   const raw=read(lang+page+'index.html'),doc=new JSDOM(raw).window.document;
   assert.equal(doc.querySelectorAll('h1').length,1,`${lang}${page}: exactly one main heading`);
   assert.ok(doc.querySelector('meta[http-equiv="Content-Security-Policy"]'));
+  const mail=[...doc.querySelectorAll('a[href^="mailto:"]')];
+  assert.deepEqual(mail.map(a=>[a.getAttribute('href'),a.textContent]),[['mailto:info@halveth.de','info@halveth.de']]);
+  assert.ok(doc.querySelector('#contact a[href$="/SECURITY.md"]'));
+  assert.deepEqual([...new Set(raw.match(/[a-z0-9._+-]+@halveth\.de/gi))],['info@halveth.de']);
   const ids=[...doc.querySelectorAll('[id]')].map(x=>x.id);assert.equal(ids.length,new Set(ids).size);
   for(const a of doc.querySelectorAll('[href],[src]')){
    const url=a.getAttribute('href')||a.getAttribute('src');if(!url)continue;
@@ -26,7 +30,7 @@ test('all generated language entrances link only to available local files and an
 test('current public pages contain work samples without historical certificate or private project promotions',()=>{
  for(const lang of ['','en/','ru/'])for(const page of ['','profil/','koennen/','zertifikate/','werkzertifikate/']){
   const raw=read(lang+page+'index.html');assert.doesNotMatch(raw,/CLAIMED|CISSP|OSCE|ISTQB|xai-40m|these-zur-geburt|admon395|cannabis-reform|open-research-branches/i);
-  assert.match(raw,/security@halveth\.de/);assert.doesNotMatch(raw,/<table/i);
+  assert.doesNotMatch(raw,/<table/i);
  }
 });
 test('archive collectors cannot republish removed material',()=>{

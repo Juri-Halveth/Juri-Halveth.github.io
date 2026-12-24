@@ -207,7 +207,7 @@ Die Website ist source-available unter der pfad- und versionsgebundenen
 haben eigene Bedingungen; frühere wirksame Grants bleiben bestehen. Eine
 kommerzielle Anfrage nennt das konkrete Werk, die Revision und den Einsatz.
 
-Zusammenarbeit: **juri@halveth.de** · [Sicherheitsmeldungen](SECURITY.md): **security@halveth.de**
+[info@halveth.de](mailto:info@halveth.de) · [Sicherheitsmeldungen](SECURITY.md)
 
 ## Additive Material- und Kommunikationsvorschau · 17.11.2026
 
