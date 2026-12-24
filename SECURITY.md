@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report suspected vulnerabilities privately to **security@halveth.de**. Include the affected repository or service, a concise description, the smallest reproducible steps, observed impact, and relevant version or commit. Remove secrets and personal data from the report. Do not attach credentials, session tokens, private keys, or unrelated user data.
+To arrange a private channel, email [info@halveth.de](mailto:info@halveth.de) with the project name and the subject “Security report”. Keep sensitive details out of the initial email. In the private report, include the affected repository or service, a concise description, the smallest reproducible steps, observed impact, and relevant version or commit. Remove secrets and personal data from the report. Do not attach credentials, session tokens, private keys, or unrelated user data.
 
 This address is a reporting route. It does not promise a response time, acceptance, safe harbor, payment, or a bug-bounty reward. This repository does not currently operate a public bug-bounty program.
 

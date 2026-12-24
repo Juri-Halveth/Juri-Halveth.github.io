@@ -4,15 +4,17 @@ const {JSDOM}=require('jsdom');
 const {renderFlagships,flagshipProjects}=require('../tools/render-flagships.cjs');
 const {refresh}=require('../tools/refresh-public-heads.cjs');
 const data=require('../data/projects.json'),snapshot=require('../data/public-repositories.json');
-test('all language entrances lead with one service hero, four directly usable projects and separate contact channels',()=>{
+test('all language entrances lead with one service hero, four directly usable projects and a single contact with private reporting guidance',()=>{
  for(const prefix of ['','en/','ru/']){
   const doc=new JSDOM(fs.readFileSync(path.join(__dirname,'..',prefix,'index.html'),'utf8')).window.document;
   assert.equal(doc.querySelectorAll('.service-hero').length,1);
   assert.deepEqual([...doc.querySelectorAll('[data-featured-project]')].map(n=>n.dataset.featuredProject),['lernstudio','lucinet-seedspace','halveth-tresor','halveth-field-difference-lab']);
   assert.ok(doc.querySelector('.service-hero a[href$="suche/"]'));
   assert.equal(doc.querySelector('.scene-wall'),null);
-  assert.ok(doc.querySelector('#contact a[href="mailto:juri@halveth.de"]'));
-  assert.ok(doc.querySelector('a[href="mailto:security@halveth.de"]'));
+  assert.match(doc.querySelector('.halveth-intro .lead').textContent,/(Juri|Юри).*HALVETH/);
+  assert.equal(doc.querySelector('#betrieb h2').textContent,'LUCINETA');
+  assert.ok(doc.querySelector('#contact a[href="mailto:info@halveth.de"]'));
+  assert.ok(doc.querySelector('#contact a[href$="/SECURITY.md"]'));
   assert.equal(doc.querySelector('a[href*="leviathan-wallet-portal"]'),null);
  }
 });

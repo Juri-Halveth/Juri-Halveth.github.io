@@ -1,7 +1,7 @@
 # Rechte und Herkunft / Rights and provenance
 
 **Herausgeber / Publisher:** Juri Janovski, project HALVETH.
-**Kontakt / Contact:** security@halveth.de
+**Kontakt / Contact:** info@halveth.de
 
 ## Deutsch
 

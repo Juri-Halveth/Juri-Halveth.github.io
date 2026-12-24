@@ -190,8 +190,12 @@ function renderDirectory(catalog,lang){
 }
 function renderProfile(lang){
  const t=copy[lang];if(!t)throw Error('Unknown site language');const prefix=lang==='de'?'/':`/${lang}/`;
- const title={de:'Juri · Ideen, Systeme und Prototypen',en:'Juri · ideas, systems and prototypes',ru:'Юри · идеи, системы и прототипы'}[lang];
- const text={de:'Ich entwickle lokale Software, Webanwendungen und interaktive Modelle. Unter HALVETH führe ich Ideen, Gestaltung und technische Gegenproben zusammen. Ich entwickle mit KI-Unterstützung und zeige, was sich tatsächlich öffnen, ausprobieren oder nachrechnen lässt.',en:'I build local software, web applications and interactive models. Under HALVETH I connect ideas, design and technical counterchecks. I develop with AI assistance and show what can be opened, tried or reproduced.',ru:'Я создаю локальные программы, веб-приложения и интерактивные модели. В HALVETH я объединяю идеи, дизайн и технические проверки. Разработка ведётся с помощью ИИ; результаты можно открыть, попробовать или воспроизвести.'}[lang];
+ const title={de:'Über mich',en:'About me',ru:'Обо мне'}[lang];
+ const text={
+  de:'Ich bin Juri. HALVETH ist der Name für meine Softwareprojekte. Ich entwickle sie mit KI-Unterstützung. NOVA durchsucht lokale Notizen und Quelltexte. Auf LUCINETA macht die Quantus-Station Blockdaten im Browser sichtbar.',
+  en:'I’m Juri. HALVETH is the name I use for my software projects. I build them with AI assistance. NOVA searches local notes and source files. On LUCINETA, the Quantus station displays block data in your browser.',
+  ru:'Я Юри. HALVETH — общее название моих программных проектов. Я разрабатываю их с помощью ИИ. NOVA ищет заметки и исходный код на компьютере. На сайте LUCINETA станция Quantus показывает данные блоков в браузере.'
+ }[lang];
  return `<section class="shell section profile-summary"><p class="eyebrow">HALVETH</p><h1>${title}</h1><p class="lead">${text}</p><div class="service-actions"><a class="button" href="${prefix}arbeiten/">${t.projects} ↗</a><a class="text-link" href="/universum/">Starship Lab</a><a class="text-link" href="https://github.com/Juri-Halveth">GitHub</a></div></section><section class="shell section" id="verachel"><h2>${escape(webWork[lang].category)}</h2><p>${escape(webWork[lang].credit)}</p><a class="text-link" href="${prefix}arbeiten/#verachel">VERACHEL · ${escape(webWork[lang].sample)} ↗</a></section>`;
 }
 function renderLearning(catalog,lang){

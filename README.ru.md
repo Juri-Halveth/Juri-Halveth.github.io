@@ -113,4 +113,4 @@ npm run preview
 Применяется [карта лицензий по путям и версиям](LICENSES.md); исключения MIT,
 ранее выданные разрешения и условия исходных проектов сохраняются.
 
-Сотрудничество: **juri@halveth.de** · [Безопасность](SECURITY.md): **security@halveth.de**
+[info@halveth.de](mailto:info@halveth.de) · [Сообщить о проблеме безопасности](SECURITY.md)
