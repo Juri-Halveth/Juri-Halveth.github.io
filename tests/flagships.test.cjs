@@ -12,6 +12,8 @@ test('all language entrances lead with one service hero, four directly usable pr
   assert.ok(doc.querySelector('.service-hero a[href$="suche/"]'));
   assert.equal(doc.querySelector('.scene-wall'),null);
   assert.match(doc.querySelector('.halveth-intro .lead').textContent,/(Juri|Юри).*HALVETH/);
+  assert.equal(doc.querySelectorAll('.window-action svg.link-arrow[aria-hidden="true"]').length,4);
+  assert.doesNotMatch(doc.querySelector('main').textContent,/↗/);
   assert.equal(doc.querySelector('#betrieb h2').textContent,'LUCINETA');
   assert.ok(doc.querySelector('#contact a[href="mailto:info@halveth.de"]'));
   assert.ok(doc.querySelector('#contact a[href$="/SECURITY.md"]'));

@@ -36,6 +36,9 @@ const copy={
  ru:{researchNav:'Проекты и источники',nav:'Проекты',proof:'Примеры работы',contact:'Контакты',security:'Сообщить о проблеме безопасности',intro:'Я создаю локальные программы, проверяемые исследовательские инструменты и интерактивные учебные приложения.',lead:'Избранные приложения, прототипы и технические модели — с понятным входом, исходниками и состоянием разработки.',hero:'Понимать системы.<br><em>Создавать миры.</em>',eyebrow:'HALVETH · ПРОГРАММЫ / ИНТЕРАКТИВНОСТЬ / ИССЛЕДОВАНИЯ',go:'Попробовать работы',code:'Исходный код',source:'Исходники этой версии',demo:'Открыть приложение',groups:{learning:'Доступное обучение.',software:'Инструменты с понятной задачей.',games:'Графика и пространственные приложения.',research:'Модели для проверки и развития.'},label:'ИЗБРАННЫЕ ТЕХНИЧЕСКИЕ РАБОТЫ',work:'Пример работы должен что-то показывать.',workText:'Начните с интерфейса, конкретной функции или воспроизводимого теста. Каждый проект описывает свой охват. Разработка с помощью ИИ является частью процесса.',labTitle:'10 модулей. Локальная проверка.',labText:'Лаборатория объединяет модули JavaScript и Python с тестами: сравнение изображений, пакеты источников, преломление света и модели состояний.',method:'Проверки относятся к реализованным моделям и примерам. Локальный тест не заменяет внешнюю проверку продукта.',offer:'Создадим что-то полезное.',offerText:'Для разработки программ, прототипов, понятных интерфейсов или учебных инструментов: опишите задачу, аудиторию и желаемый объём.',footer:'Разработка с поддержкой ИИ',scope:'Каждый пример работы ведёт к исходникам и описывает состояние разработки.',profile:'Профиль',motion:'Исследование движения',back:'Обзор',rights:'Лицензии и происхождение'}
 };
 const korridotPublicOverlay=JSON.parse(fs.readFileSync(path.join(root,'data/korridot-public-overlay.json'),'utf8'));
+// Some system fonts render the north-east arrow as a missing glyph.
+// Limit the substitution to decorative link suffixes in rendered HTML.
+const linkArrow='<svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3h10v10"/></svg>';
 function put(name,text){
  const overlay=korridotPublicOverlay[name];
  if(overlay){
@@ -43,6 +46,7 @@ function put(name,text){
    throw Error('KORRIDOT public overlay anchor missing or ambiguous: '+name);
   text=text.replace(overlay.anchor,overlay.fragment+overlay.anchor);
  }
+ if(name.endsWith('.html'))text=text.replaceAll('<span aria-hidden="true">↗</span></span></a>',linkArrow+'</span></a>').replaceAll(' ↗</a>',' '+linkArrow+'</a>');
  const p=path.join(root,name);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,text);
 }
 // Bind the additive preview's shared runtime bytes without importing private build files.
