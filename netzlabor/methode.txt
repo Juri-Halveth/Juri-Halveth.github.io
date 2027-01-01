@@ -1,51 +1,51 @@
 LUCINETA  /  Netzlabor 01
 Stand 02.01.2027
 
-Was kann ich prüfen?
+Drei Regler, ein Zeitbudget
 
-Das Experiment isoliert die Zeiteinteilung im gemeinsamen Modus. Erster
-Start bei Sekunde 0, ein durchgehend konstantes Budget, keine Verzögerung
-beim Programmwechsel. Es handelt sich um geplante Sekunden. Es werden
-weder Arbeitsnachweise erzeugt noch Konten oder Netzwerke kontaktiert.
+G ist das Gesamtmaximum. Q und R sind die Einzelmaxima von QBQ und GNR.
+Alle Regler beziehen sich auf dieselbe GPU mit zusammen 100 Prozent.
+Jeder Regler ist frei von 0 bis 100 einstellbar. In der Dualansicht
+bleibt das Verhältnis immer gleich. Der maximale Anteil je Seite ist
 
-Linux x86-64, lokal bauen und testen
+  x = min(G/2, Q, R).
+
+Beide bekommen x. Der freie Anteil beträgt 100 − 2x.
+Aus x <= G/2 folgt 2x <= G <= 100. Ungerade Gesamtlimits werden ohne
+Rundung geteilt. Bei einem Einzellimit von null bleiben im gemeinsamen
+Modus beide bei null. In der Einzelansicht erhält nur das ausgewählte
+Netzwerk min(G, eigenes Maximum). Das andere erhält null.
+
+Alle 200 Striche stehen für je einen halben Prozentpunkt. Die fünf
+Ringe sind eine räumliche Anordnung der Anteile ohne zeitliche Reihenfolge.
+Die vier Projektionen verwenden dieselben IDs. Das Modell verteilt nur
+Zeitbudgets. Anlaufzeiten, reale Parallelität, Temperatur, Treiberschutz,
+Strom, Leistung und angerechnete Arbeit sind keine Ergebnisse des Plans.
+Dieses Programm verbindet sich mit keiner Wallet und startet keine Miner.
+
+Linux x86-64, lokal bauen und prüfen
   cd download
   rustc --edition 2021 --test lucineta.rs -o tests
   ./tests
   rustc --edition 2021 -O lucineta.rs -o lucineta
   ./lucineta system
-  ./lucineta plan both 7 20
-  ./lucineta plan both 7 40
-  ./lucineta plan both 7 200
+  ./lucineta plan both 100 60 100 100
   ./lucineta csv > selbst.csv
   diff -u zeit.csv selbst.csv
 
-Das beigefügte statische Programm wurde mit rustc 1.97.0 für Linux gebaut.
+Nach plan folgen Modus (both, qbq oder gnr), Gesamtmaximum und Dauer
+(1 bis 86400 Sekunden). Beide Einzelmaxima können am Ende zusammen
+angegeben werden, zuerst QBQ und dann GNR. Ohne sie gilt je 100.
+Die Ausgabe zeigt den geplanten Anteil in Prozent und in Sekunden.
+Die Dauer ändert nur die Umrechnung, nie die Gleichverteilung.
+
+Das statische Programm wurde mit rustc 1.97.0 für Linux gebaut.
 Die Zielbibliothek x86_64-unknown-linux-musl muss dafür vorhanden sein.
   rustc --edition 2021 -O -C strip=symbols --target x86_64-unknown-linux-musl -C linker=rust-lld lucineta.rs -o lucineta-linux-x64
 
-Die CLI akzeptiert qbq, gnr oder both, 0 bis 100 und 1 bis 86400 Sekunden.
-Sie begrenzt das effektive Budget auf 90 Prozent. Die Oberfläche endet
-direkt bei 90. Im Einzelmodus von QBQ sind die Sekunden innerhalb der
-Fenster verteilt. Im Einzelmodus von GNR liegen sie am Fensteranfang.
-Im gemeinsamen Modus wechseln sich die Programme alle 20 Sekunden ab.
-
-Bei p Prozent enthält jede Hälfte eines Rings mindestens floor(p/5)
-aktive Sekunden. Von fünf Ringen erhalten p mod 5 Ringe je Hälfte
-eine weitere Sekunde. Die fünf Restpositionen lauten 0, 2, 4, 1, 3.
-Daher entfallen in 200 Sekunden genau p Sekunden auf jedes Netzwerk.
-Die Reihenfolge entscheidet über das Ergebnis in kürzeren Fenstern.
-
-Gegenprobe
-  Zeitfenster     QBQ     GNR     frei     Anteil aktiv
-        20 s       2 s     0 s     18 s      10 %
-        40 s       2 s     2 s     36 s      10 %
-       200 s       7 s     7 s    186 s       7 %
-
-Ein reales Gerät kann bei gleicher Freigabezeit ganz verschiedene
-Arbeitsmengen liefern. Für einen Vergleich wären dieselbe Karte, die
-tatsächlichen Start- und Stoppzeiten, Strommessung und pro Netzwerk
-getrennte bestätigte Arbeit nötig. Ein Zeitplan ersetzt diese Messung nicht.
+Die CSV prüft alle Werte je Regler bei zwei voll geöffneten anderen
+Reglern. Das ergibt 301 verschiedene Kombinationen. Der Rust-Test
+prüft alle 101 × 101 × 101 Kombinationen in drei Betriebsarten.
 
 Versionsvergleich in der Reihenfolge Projekt, Manifest, Installation, Prozess
   ./lucineta compare v1 v1 v1 '?'
@@ -61,6 +61,4 @@ system liest die Linux-Distribution, Kernelversion und sichtbare Geräte
 unter /sys/class/drm, zählt OpenCL-Dateien und sucht gängige Paketwerkzeuge.
 Fehlende Gerätesicht in einer virtuellen Maschine sagt wenig über den Host.
 
-Die Quellenzuordnung steht in befunde.js und im Blatt Quellen. Die vier
-Ansichten sind Projektionen desselben Zeitplans. Die Prüfung der Punkt-IDs
-betrifft die Rechnung vor der Anzeige. Sie prüft keine Netzwerke.
+Die Quellenzuordnung steht in befunde.js und im Blatt Quellen.

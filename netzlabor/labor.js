@@ -3,23 +3,27 @@
 const $=s=>document.getElementById(s), cv=$('model'), ctx=cv.getContext('2d')
 const colors=['#76efce','#ffad75','#647f91'],names=['QBQ','GNR','Frei']
 const views=['eye','vortex','corridor','thrust']
-let mode=0,n=200,yaw=-.48,tilt=.48,select=0,coords=[],down=null
-function owner(t,p){
-  const k=Math.min(90,p), ring=Math.floor(t/40)
-  const on=Math.floor(k/5)+Number((2*ring)%5<k%5)
-  return t%20<on?Math.floor(t/20)%2:2
+let mode=0,net=2,yaw=-.48,tilt=.48,select=0,coords=[],down=null
+// Each model point is exactly half a percentage point. No ordering in time.
+function budget(total,q,g,m=2){
+  if(![0,1,2].includes(m)||![total,q,g].every(x=>Number.isInteger(x)&&x>=0&&x<=100))throw RangeError('Ungültiges Limit')
+  const share=Math.min(total/2,q,g)
+  const a=m===0?Math.min(total,q):m===2?share:0
+  const b=m===1?Math.min(total,g):m===2?share:0
+  return [a,b,100-a-b]
 }
-function count(p,span){
-  const totals=[0,0,0]
-  for(let i=0;i<span;i++) totals[owner(i,p)]++
-  return totals
+function read(){return budget(+$('dial').value,+$('qmax').value,+$('gmax').value,net)}
+function fmt(x){return x.toLocaleString('de-DE')+' %'}
+function owner(i,parts){
+  const rank=(i%40)*5+Math.floor(i/40)
+  return rank<parts[0]*2?0:rank<(parts[0]+parts[1])*2?1:2
 }
-function point(i){
+function point(i,parts){
   const ring=Math.floor(i/40), phi=(i%40)*Math.PI/20+yaw
   const x=.81*Math.cos(phi),y=.245*(2-ring),z=.81*Math.sin(phi)
   const a=Math.cos(tilt)*y-Math.sin(tilt)*z, b=Math.cos(tilt)*z+Math.sin(tilt)*y
   const roll=.35
-  return {id:i,x:x*Math.cos(roll)-a*Math.sin(roll),y:x*Math.sin(roll)+a*Math.cos(roll),z:b,brightness:i>=n?.14:owner(i,+$('dial').value)===2?.52:1}
+  return {id:i,x:x*Math.cos(roll)-a*Math.sin(roll),y:x*Math.sin(roll)+a*Math.cos(roll),z:b,brightness:owner(i,parts)===2?.52:1}
 }
 function project([x,y,z], view, yaw = 0, pitch = 0) {
   switch (view) {
@@ -41,7 +45,7 @@ function observation({id,x,y,z,brightness},v){
   return {id,x:u,y:w,depth,brightness}
 }
 function snapshot(){
-  const source=Array.from({length:200},(_,i)=>point(i))
+  const parts=read(),source=Array.from({length:200},(_,i)=>point(i,parts))
   return {contract:'halveth-perspective-corridor/0.1.0',evidenceKind:'USER_SUPPLIED_SIMULATED',source,observations:Object.fromEntries(views.map((v,i)=>[v,source.map(p=>observation(p,i))]))}
 }
 function draw(){
@@ -50,7 +54,7 @@ function draw(){
     cv.width=Math.round(width*ratio);cv.height=Math.round(height*ratio)
   }
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height)
-  const p=+$('dial').value, obs=snapshot().observations[views[mode]]
+  const p=read(), obs=snapshot().observations[views[mode]]
   const scale=Math.min(width,height)*(mode===2?.88:.51)
   const screen=o=>[width*.5+scale*o.x,height*.5-scale*o.y]
   ctx.lineCap='round'
@@ -78,27 +82,38 @@ function draw(){
   }
   ctx.globalAlpha=1
   const [x,y]=coords[select];ctx.beginPath();ctx.arc(x,y,9,0,2*Math.PI);ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
-  $('sel').textContent='Sek. '+(select+1)+' / '+names[owner(select,p)]+' · Ring '+(1+Math.floor(select/40))
+  $('sel').textContent='Anteil '+(select+1)+' / '+names[owner(select,p)]+' · Ring '+(1+Math.floor(select/40))
 }
 function run(){
-  const p=+$('dial').value,[q,g,f]=count(p,n)
-  $('number').textContent=p+' %'
-  for(const [i,t] of ['q','g','f'].entries())$(t).textContent=[q,g,f][i]+' s'
-  $('result').textContent=(!p?'Das Zeitbudget ist null. Beide Netzwerke pausieren.':q!==g?'Im ersten Fenster hat nur QBQ Zeit. GNR kommt im zweiten Fenster an die Reihe.':'Beide Netzwerke erhalten je '+q+' Sekunden.')+' Der aktive Anteil beträgt '+((q+g)*100/n).toLocaleString('de-DE')+' % in diesen '+n+' Sekunden.'
-  for(const [group,k] of [['views',mode],['span',[20,40,200].indexOf(n)]]){
+  const [q,g,f]=read()
+  $('split').innerHTML='<span class=a>QBQ '+fmt(q)+'</span> + <span class=b>GNR '+fmt(g)+'</span> = '+fmt(q+g)
+  for(const [i,t] of ['q','g','f'].entries())$(t).textContent=fmt([q,g,f][i])
+  $('active').textContent=fmt(q+g)
+  for(const id of ['dial','qmax','gmax']){
+    $(id+'val').textContent=fmt(+$(id).value)
+    $(id).disabled=(id==='qmax'&&net===1)||(id==='gmax'&&net===0)
+    $(id).closest('.lim').classList.toggle('inactive',$(id).disabled)
+  }
+  const total=+$('dial').value
+  let reason
+  if(net===2){
+    reason=q*2===total?'Das Gesamtlimit wird gleich geteilt.':(+$('qmax').value===+$('gmax').value?'Beide Einzellimits begrenzen':(+$('qmax').value<+$('gmax').value?'QBQ begrenzt':'GNR begrenzt'))+' beide Anteile. Vom Gesamtlimit bleiben '+fmt(total-q-g)+' ungenutzt.'
+  }else reason='Im Einzelbetrieb zählt die kleinere Grenze aus Gesamtlimit und '+names[net]+'-Limit.'
+  $('result').textContent=reason+'  '+fmt(q)+' + '+fmt(g)+' = '+fmt(q+g)+'.'
+  for(const [group,k] of [['views',mode],['modes',[2,0,1].indexOf(net)]]){
     Array.from($(group).children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===k)))
   }
   $('viewname').textContent='0'+(mode+1)+' / '+$('views').children[mode].textContent
   draw()
 }
-$('dial').oninput=run;$('seven').onclick=()=>{$('dial').value=7;run()}
-$('reset').onclick=()=>{yaw=-.48;tilt=.48;mode=0;select=0;n=200;$('dial').value=65;run()}
+for(const id of ['dial','qmax','gmax'])$(id).oninput=run
+$('reset').onclick=()=>{yaw=-.48;tilt=.48;mode=0;select=0;net=2;for(const id of ['dial','qmax','gmax'])$(id).value=100;run()}
 Array.from($('views').children).forEach((b,i)=>b.onclick=()=>{mode=i;run()})
-Array.from($('span').children).forEach((b,i)=>b.onclick=()=>{n=[20,40,200][i];select=Math.min(select,n-1);run()})
+Array.from($('modes').children).forEach((b,i)=>b.onclick=()=>{net=[2,0,1][i];run()})
 function pick(e){
   const box=cv.getBoundingClientRect()
   let d=21
-  coords.slice(0,n).forEach(([x,y],i)=>{const a=Math.hypot(e.clientX-box.left-x,e.clientY-box.top-y);if(a<d){select=i;d=a}})
+  coords.forEach(([x,y],i)=>{const a=Math.hypot(e.clientX-box.left-x,e.clientY-box.top-y);if(a<d){select=i;d=a}})
 }
 cv.onpointerdown=e=>{down=[e.clientX,e.clientY,yaw,tilt];cv.setPointerCapture(e.pointerId);pick(e);draw()}
 cv.onpointermove=e=>{
@@ -107,7 +122,7 @@ cv.onpointermove=e=>{
   draw()
 }
 cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>down=null
-cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();select=(select+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)+n)%n;draw()}}
+cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();select=(select+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)+200)%200;draw()}}
 const refs=keys=>keys.split(' ').map(k=>sources.find(s=>s[0]===k)).map(([k,name,url])=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+url+'">'+k+' · '+name.split(' · ')[1]+' ↗</a>').join(' ')
 $('rows').innerHTML=facts.map(([h,a,b,test,qa,gb])=>'<article class="row"><h3>'+h+'</h3><div><b class="a">QUBIQOIN</b><p>'+a+'</p>'+refs(qa)+'</div><div><b class="b">Genoryn</b><p>'+b+'</p>'+refs(gb)+'</div><div class="test"><b>Gegenprobe</b> &nbsp; '+test+'</div></article>').join('')
 window.addEventListener('resize',draw)

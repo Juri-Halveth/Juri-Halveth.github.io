@@ -74,38 +74,34 @@ fn system() {
         }
     }
 }
-fn slot(m: usize, i: usize, t: u64, cap: u32) -> bool {
-    // Both halves of a pair use the same fractional-second allocation.
-    let phase = (t / if m == 2 { 40 } else { 20 } % 5) as u32;
-    let cap = cap.min(90);
-    let seconds = cap / 5 + u32::from((phase * 2) % 5 < cap % 5);
-    if m == 0 {
-        return i == 0 && active(seconds * 5, t);
-    }
-    (m == i || m == 2 && t / 20 % 2 == i as u64) && t % 20 < seconds as u64
+// One unit = 0.5 percentage points of the total available GPU time.
+// This is a budget, not an instruction to a GPU driver.
+#[derive(Clone, Copy, PartialEq, Debug)]
+struct Budget {
+    q: u32,
+    g: u32,
+    free: u32,
 }
-fn active(p: u32, s: u64) -> bool {
-    // Nested slots keep the cap even when the target changes within a cycle.
-    const RANK: [u32; 20] = [
-        0, 12, 6, 16, 8, 2, 13, 4, 17, 10, 1, 14, 7, 18, 9, 3, 15, 5, 19, 11,
-    ];
-    RANK[(s % 20) as usize] < p.min(90) / 5
-}
-fn totals(m: usize, cap: u32, n: u64) -> [u64; 3] {
-    let mut a = [0; 3];
-    for t in 0..n {
-        let x = slot(m, 0, t, cap);
-        let y = slot(m, 1, t, cap);
-        assert!(!(x && y));
-        a[if x {
-            0
-        } else if y {
-            1
-        } else {
-            2
-        }] += 1;
+fn split(mode: usize, total: u32, qmax: u32, gmax: u32) -> Budget {
+    assert!(mode <= 2 && total <= 100 && qmax <= 100 && gmax <= 100);
+    let half = total.min(2 * qmax).min(2 * gmax);
+    let (q, g) = match mode {
+        0 => (2 * total.min(qmax), 0),
+        1 => (0, 2 * total.min(gmax)),
+        _ => (half, half),
+    };
+    Budget {
+        q,
+        g,
+        free: 200 - q - g,
     }
-    a
+}
+fn pct(x: u32) -> String {
+    format!("{}.{}", x / 2, (x % 2) * 5)
+}
+fn seconds(x: u32, n: u64) -> String {
+    let ms = 5 * u64::from(x) * n;
+    format!("{}.{:03}", ms / 1000, ms % 1000)
 }
 fn status(v: &[String]) -> &'static str {
     if v.iter().any(|s| s == "?" || s.is_empty()) {
@@ -116,63 +112,124 @@ fn status(v: &[String]) -> &'static str {
         "DIFFERENT_LABELS"
     }
 }
+fn usage() -> ! {
+    eprintln!("lucineta system | plan qbq|gnr|both TOTAL SECONDS [QBQ_MAX GNR_MAX] | csv | compare upstream manifest installed running (use ? for unknown)\nLimits 0..100, time 1..86400 seconds");
+    std::process::exit(2)
+}
+fn percent(s: &str) -> u32 {
+    s.parse::<u32>()
+        .ok()
+        .filter(|x| *x <= 100)
+        .unwrap_or_else(|| usage())
+}
 fn main() {
     let args: Vec<_> = env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("system") if args.len() == 1 => system(),
         Some("compare") if args.len() == 5 => println!("{}", status(&args[1..])),
-        Some("plan") if args.len() == 4 => {
+        Some("plan") if args.len() == 4 || args.len() == 6 => {
             let m = match args[1].as_str() {
                 "qbq" => 0,
                 "gnr" => 1,
                 "both" => 2,
                 _ => usage(),
             };
-            let cap = args[2]
-                .parse::<u32>()
-                .ok()
-                .filter(|x| *x <= 100)
-                .unwrap_or_else(|| usage());
+            let total = percent(&args[2]);
             let n = args[3]
                 .parse::<u64>()
                 .ok()
                 .filter(|x| (1..=86400).contains(x))
                 .unwrap_or_else(|| usage());
-            let [q, g, p] = totals(m, cap, n);
+            let (qm, gm) = if args.len() == 6 {
+                (percent(&args[4]), percent(&args[5]))
+            } else {
+                (100, 100)
+            };
+            let b = split(m, total, qm, gm);
             println!(
-                "model only | budget={} % | QBQ={q} s | GNR={g} s | idle={p} s",
-                cap.min(90)
+                "budget model | total max {total}% | QBQ max {qm}% | GNR max {gm}% | window {n} s"
             );
+            for (label, x) in [("QBQ", b.q), ("GNR", b.g), ("idle", b.free)] {
+                println!("{label} {}% | {} s", pct(x), seconds(x, n))
+            }
         }
         Some("csv") if args.len() == 1 => {
-            println!("dial,qbq_s,gnr_s,idle_s");
-            for v in 0..=100 {
-                let [q, g, p] = totals(2, v, 200);
-                println!("{v},{q},{g},{p}")
+            println!("total_max_pct,qbq_max_pct,gnr_max_pct,qbq_pct,gnr_pct,idle_pct");
+            for i in 0..=300 {
+                let (total, qm, gm) = match i {
+                    0..=100 => (i, 100, 100),
+                    101..=200 => (100, i - 101, 100),
+                    _ => (100, 100, i - 201),
+                };
+                let b = split(2, total, qm, gm);
+                println!(
+                    "{total},{qm},{gm},{},{},{}",
+                    pct(b.q),
+                    pct(b.g),
+                    pct(b.free)
+                );
             }
         }
         _ => usage(),
     }
 }
-fn usage() -> ! {
-    eprintln!("lucineta system | plan qbq|gnr|both 0..100 1..86400 | csv | compare upstream manifest installed running (use ? for unknown)");
-    std::process::exit(2)
-}
 #[test]
-fn all_budgets() {
-    for v in 0..=100 {
-        let n = v.min(90) as u64;
-        for m in 0..=2 {
-            let x = totals(m, v, 200);
-            assert_eq!([x[0], x[1]], [[2 * n, 0], [0, 2 * n], [n, n]][m]);
-            assert_eq!(x.iter().sum::<u64>(), 200)
+fn all_limits() {
+    for t in 0..=100 {
+        for q in 0..=100 {
+            for g in 0..=100 {
+                for m in 0..=2 {
+                    let b = split(m, t, q, g);
+                    assert_eq!(b.q + b.g + b.free, 200);
+                    assert!(b.q + b.g <= t * 2 && b.q <= q * 2 && b.g <= g * 2);
+                    match m {
+                        0 => assert_eq!((b.q, b.g), (2 * q.min(t), 0)),
+                        1 => assert_eq!((b.q, b.g), (0, 2 * g.min(t))),
+                        _ => {
+                            assert_eq!(b.q, b.g);
+                            assert!(b.q == 2 * q || b.g == 2 * g || b.q + b.g == 2 * t)
+                        }
+                    }
+                }
+            }
         }
     }
 }
 #[test]
-fn prefix_bias() {
-    assert_eq!(totals(2, 7, 20), [2, 0, 18]);
-    assert_eq!(totals(2, 7, 200), [7, 7, 186])
+fn corners() {
+    assert_eq!(
+        split(2, 100, 100, 100),
+        Budget {
+            q: 100,
+            g: 100,
+            free: 0
+        }
+    );
+    assert_eq!(
+        split(2, 99, 100, 100),
+        Budget {
+            q: 99,
+            g: 99,
+            free: 2
+        }
+    );
+    assert_eq!(
+        split(2, 100, 0, 100),
+        Budget {
+            q: 0,
+            g: 0,
+            free: 200
+        }
+    );
+    assert_eq!(
+        split(2, 80, 12, 100),
+        Budget {
+            q: 24,
+            g: 24,
+            free: 152
+        }
+    );
+    assert_eq!(seconds(1, 1), "0.005");
 }
 #[test]
 fn versions() {
