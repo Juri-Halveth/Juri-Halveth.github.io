@@ -183,9 +183,9 @@ function renderProfile(lang){
  const t=copy[lang];if(!t)throw Error('Unknown site language');const prefix=lang==='de'?'/':`/${lang}/`;
  const title={de:'Über mich',en:'About me',ru:'Обо мне'}[lang];
  const text={
-  de:'Ich bin Juri. Unter HALVETH untersuche ich Modelle und entwickle Werkzeuge. LUCINETA macht die Ergebnisse nutzbar. Ich entwickle sie mit KI-Unterstützung. LUCINET durchsucht lokale Notizen und Quelltexte. Auf LUCINETA macht die Quantus-Station Blockdaten im Browser sichtbar.',
-  en:'I’m Juri. I develop models and tools under HALVETH. LUCINETA turns the results into applications. I build them with AI assistance. LUCINET searches local notes and source files. On LUCINETA, the Quantus station displays block data in your browser.',
-  ru:'Я Юри. В рамках HALVETH я исследую модели и создаю инструменты. LUCINETA превращает результаты в приложения. Я разрабатываю их с помощью ИИ. LUCINET ищет заметки и исходный код на компьютере. На сайте LUCINETA станция Quantus показывает данные блоков в браузере.'
+  de:'Ich bin Juri. Unter HALVETH untersuche ich Modelle und entwickle Werkzeuge. LUCINETA macht die Ergebnisse nutzbar. Ich entwickle sie mit KI-Unterstützung. LUCINET durchsucht lokale Notizen und Quelltexte. Das Netzlabor vergleicht QBQ und GNR.',
+  en:'I’m Juri. I develop models and tools under HALVETH. LUCINETA turns the results into applications. I build them with AI assistance. LUCINET searches local notes and source files. The network lab compares QBQ and GNR.',
+  ru:'Я Юри. В рамках HALVETH я исследую модели и создаю инструменты. LUCINETA превращает результаты в приложения. Я разрабатываю их с помощью ИИ. LUCINET ищет заметки и исходный код на компьютере. Лаборатория сравнивает QBQ и GNR.'
  }[lang];
  return `<section class="shell section profile-summary"><p class="eyebrow">HALVETH</p><h1>${title}</h1><p class="lead">${text}</p><div class="service-actions"><a class="button" href="${prefix}arbeiten/">${t.projects} ↗</a><a class="text-link" href="/universum/">Starship Lab</a><a class="text-link" href="https://github.com/Juri-Halveth">GitHub</a></div></section><section class="shell section" id="vergleich"><h2>${escape(webWork[lang].category)}</h2><p>${escape(webWork[lang].credit)}</p><a class="text-link" href="${prefix}arbeiten/#gegenprobe">${escape(webWork[lang].sample)} ↗</a></section>`;
 }

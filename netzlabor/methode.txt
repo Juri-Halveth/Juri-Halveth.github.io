@@ -1,0 +1,66 @@
+LUCINETA  /  Netzlabor 01
+Stand 02.01.2027
+
+Was kann ich prüfen?
+
+Das Experiment isoliert die Zeiteinteilung im gemeinsamen Modus. Erster
+Start bei Sekunde 0, ein durchgehend konstantes Budget, keine Verzögerung
+beim Programmwechsel. Es handelt sich um geplante Sekunden. Es werden
+weder Arbeitsnachweise erzeugt noch Konten oder Netzwerke kontaktiert.
+
+Linux x86-64, lokal bauen und testen
+  cd download
+  rustc --edition 2021 --test lucineta.rs -o tests
+  ./tests
+  rustc --edition 2021 -O lucineta.rs -o lucineta
+  ./lucineta system
+  ./lucineta plan both 7 20
+  ./lucineta plan both 7 40
+  ./lucineta plan both 7 200
+  ./lucineta csv > selbst.csv
+  diff -u zeit.csv selbst.csv
+
+Das beigefügte statische Programm wurde mit rustc 1.97.0 für Linux gebaut.
+Die Zielbibliothek x86_64-unknown-linux-musl muss dafür vorhanden sein.
+  rustc --edition 2021 -O -C strip=symbols --target x86_64-unknown-linux-musl -C linker=rust-lld lucineta.rs -o lucineta-linux-x64
+
+Die CLI akzeptiert qbq, gnr oder both, 0 bis 100 und 1 bis 86400 Sekunden.
+Sie begrenzt das effektive Budget auf 90 Prozent. Die Oberfläche endet
+direkt bei 90. Im Einzelmodus von QBQ sind die Sekunden innerhalb der
+Fenster verteilt. Im Einzelmodus von GNR liegen sie am Fensteranfang.
+Im gemeinsamen Modus wechseln sich die Programme alle 20 Sekunden ab.
+
+Bei p Prozent enthält jede Hälfte eines Rings mindestens floor(p/5)
+aktive Sekunden. Von fünf Ringen erhalten p mod 5 Ringe je Hälfte
+eine weitere Sekunde. Die fünf Restpositionen lauten 0, 2, 4, 1, 3.
+Daher entfallen in 200 Sekunden genau p Sekunden auf jedes Netzwerk.
+Die Reihenfolge entscheidet über das Ergebnis in kürzeren Fenstern.
+
+Gegenprobe
+  Zeitfenster     QBQ     GNR     frei     Anteil aktiv
+        20 s       2 s     0 s     18 s      10 %
+        40 s       2 s     2 s     36 s      10 %
+       200 s       7 s     7 s    186 s       7 %
+
+Ein reales Gerät kann bei gleicher Freigabezeit ganz verschiedene
+Arbeitsmengen liefern. Für einen Vergleich wären dieselbe Karte, die
+tatsächlichen Start- und Stoppzeiten, Strommessung und pro Netzwerk
+getrennte bestätigte Arbeit nötig. Ein Zeitplan ersetzt diese Messung nicht.
+
+Versionsvergleich in der Reihenfolge Projekt, Manifest, Installation, Prozess
+  ./lucineta compare v1 v1 v1 '?'
+  ./lucineta compare v2 v2 v2 v1
+  ./lucineta compare v2 v2 v2 v2
+
+UNKNOWN bedeutet, dass mindestens eine Angabe fehlt. DIFFERENT_LABELS
+bedeutet abweichende Bezeichnungen. LABELS_MATCH_ONLY bedeutet vier
+gleiche Bezeichnungen. Die Eingaben stammen vom Aufrufer. Weder ein
+Signaturtest noch eine Prüfung laufender Prozesse wird damit durchgeführt.
+
+system liest die Linux-Distribution, Kernelversion und sichtbare Geräte
+unter /sys/class/drm, zählt OpenCL-Dateien und sucht gängige Paketwerkzeuge.
+Fehlende Gerätesicht in einer virtuellen Maschine sagt wenig über den Host.
+
+Die Quellenzuordnung steht in befunde.js und im Blatt Quellen. Die vier
+Ansichten sind Projektionen desselben Zeitplans. Die Prüfung der Punkt-IDs
+betrifft die Rechnung vor der Anzeige. Sie prüft keine Netzwerke.

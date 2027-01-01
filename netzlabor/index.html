@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Netzlabor · LUCINETA</title><link rel="stylesheet" href="stil.css"></head>
+<body><header><a class="brand" href="#start"><svg viewBox="0 0 42 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="15" cy="18" rx="12" ry="15"/><ellipse cx="21" cy="18" rx="12" ry="15"/><ellipse cx="27" cy="18" rx="12" ry="15"/></g></svg>LUCINETA</a><nav><a href="#vergleich">Vergleich</a><a href="#werkzeuge">Downloads ↓</a></nav></header>
+<main id="start">
+<section class="hero">
+<div class="intro"><small>HALVETH &nbsp; / &nbsp; NETZLABOR &nbsp; 01</small>
+<h1>Wem gehört <br>die nächste<br><em>Sekunde?</em></h1>
+<p>Eine GPU, zwei Netzwerke. Dreh am Zeitbudget und prüfe, ab wann QUBIQOIN und Genoryn gleich viel Zeit bekommen.</p>
+<div class="fader"><label for="dial">Zeitbudget</label><output id="number" for="dial"></output></div><input id="dial" type="range" min="0" max="90" value="65" step="1">
+<div class="ends"><span>0 %</span><button id="seven">7 % ausprobieren</button><span>90 %</span></div>
+</div>
+<figure><div class="top"><span id="viewname">01 / Front</span><button id="reset">Zurücksetzen ↺</button></div>
+<canvas id="model" tabindex="0" aria-label="Räumlicher Zeitplan. Ziehen zum Drehen, Pfeiltasten zur Auswahl einzelner Sekunden."></canvas>
+<figcaption><span id="sel"></span><span>Ziehen zum Drehen</span></figcaption>
+<div id="views" class="switch" aria-label="Blickwinkel"><button>Front</button><button>Wirbel</button><button>Tiefe</button><button>Seite</button></div>
+</figure>
+</section>
+<section class="readout"><div><small>ZEITFENSTER AB START</small><div class="switch" id="span"><button>20 s</button><button>40 s</button><button>200 s</button></div></div><div class="kpi a">QBQ<strong id="q"></strong></div><div class="kpi b">GNR<strong id="g"></strong></div><div class="kpi c">Frei<strong id="f"></strong></div></section>
+<div class="explain"><div><small>MODELL &nbsp; / &nbsp; KEIN LIVE-BETRIEB</small><p id="result" aria-live="polite"></p></div><details><summary>Wie liest man die fünf Ringe?</summary><p>Ein Ring umfasst 40 Sekunden. Die ersten 20 sind für QBQ reserviert, die zweiten 20 für GNR. Jeder leuchtende Strich zählt eine eingeplante Sekunde, graue Striche bleiben frei. Außerhalb des gewählten Fensters wird die Darstellung abgedunkelt.</p><p>Der Plan rundet pro Hälfte auf ganze Sekunden. Fünf aufeinanderfolgende Ringe gleichen die Rundung aus. Bei gleichbleibendem Budget von 7 % sind es je Netzwerk 2 + 1 + 1 + 2 + 1 Sekunden. Eine reale GPU braucht Zeit für Programmstart und Wechsel. Tatsächliche Last, Stromverbrauch und Ertrag bleiben offen.</p><p>Die vier Projektionen zeigen dieselben 200 IDs. Die räumliche Position kodiert die Reihenfolge. Die Abstände sind keine Messung der Entfernung zwischen Netzwerkknoten.</p></details></div>
+<section id="vergleich"><small>02 &nbsp; / &nbsp; VIER FRAGEN AN BEIDE PROJEKTE</small><h2>Was tragen die Quellen?</h2><p>Stand der Lektüre am 2. Januar 2027. Beide Projekte beschreiben ihre eigene Technik. Ein selbst veröffentlichtes Dokument und dessen Kopie auf GitHub zählen als eine Herkunft.</p><div id="rows"></div>
+<p class="limit"><b>Unsere Grenze</b> &nbsp; Wir haben hier weder die aktiven Netzwerke vermessen noch eine unabhängige Prüfung der Software durchgeführt. Die Angaben erlauben kein Urteil über die Personen hinter den Projekten und keine Sicherheitsgarantie.</p></section>
+<section id="werkzeuge"><small>03 &nbsp; / &nbsp; OFFLINE WEITERARBEITEN</small><h2>Selbst nachrechnen</h2><div class="tools"><div><p>Die Rust-CLI liest lokale Linux-Systemangaben, vergleicht Versionsbezeichnungen und berechnet Zeitpläne. Sie startet keine Miner und benötigt weder Wallet noch Netzwerk.</p>
+<pre><code>sha256sum -c SHA256SUMS.txt --ignore-missing
+chmod +x lucineta-linux-x64
+./lucineta-linux-x64 system
+./lucineta-linux-x64 plan both 7 200
+./lucineta-linux-x64 compare v1 v1 v1 '?'</code></pre>
+<p class="notes">Lade die Prüfsummen und die gewünschte Datei in dasselbe Verzeichnis. Prüfe, dass die Ausgabe genau diese Datei als OK meldet. Der Vergleich erkennt abweichende Bytes gegenüber der Liste. Für die Herkunft brauchst du eine unabhängige Referenz.</p></div>
+<div class="list"><a download href="download/lucineta-linux-x64">Linux · x86-64 <span>CLI ↓</span></a><a download href="download/lucineta.rs">Rust-Quellcode <span>RS ↓</span></a><a download href="download/Netzlabor.xlsx">Forschungsmappe <span>XLSX ↓</span></a><a download href="download/zeit.csv">101 Zeitpläne <span>CSV ↓</span></a><a download href="download/SHA256SUMS.txt">Prüfsummen <span>TXT ↓</span></a><a href="methode.txt">Bauen und testen <span>TXT ↗</span></a></div></div></section>
+<noscript>Für den interaktiven Zeitplan wird JavaScript benötigt. Die Forschungsmappe enthält alle Fragen und Quellen.</noscript>
+</main><footer><a href="https://github.com/Juri-Halveth">HALVETH ↗</a><a href="NOTICE.txt">Herkunft</a><a href="https://halveth.de/impressum.html">Impressum</a><a href="https://halveth.de/datenschutz.html">Datenschutz</a></footer><script src="befunde.js"></script><script src="labor.js"></script></body></html>
