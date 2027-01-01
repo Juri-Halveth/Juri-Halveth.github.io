@@ -15,7 +15,7 @@ test('public entrance uses the inventory observation rather than relabelling the
   const targets = [...doc.querySelectorAll('.halveth-windows a')];
   assert.deepEqual(targets.map(a=>a.id), ['lernen','forschung','werkzeuge','betrieb']);
   assert.deepEqual(targets.map(a=>a.getAttribute('href')), ['https://gratis-lernen.de/#home',
-    'https://juri-halveth.github.io/halveth-forschungslabor/wissen/',prefix+'arbeiten/#group-software','https://lucineta.de/quantus/']);
+    'https://juri-halveth.github.io/halveth-forschungslabor/wissen/',prefix+'arbeiten/#group-software','https://juri-halveth.github.io/netzlabor/']);
   assert.ok(doc.querySelector('a[href="/universum/"]'));
   assert.ok(doc.querySelector(`a[href="${prefix}suche/"]`));
   const page=new JSDOM(fs.readFileSync(path.join(root,prefix.slice(1),'index.html'),'utf8')).window.document;
@@ -57,7 +57,7 @@ test('visitor names find an existing corridor and the LUCINETA cellular laborato
  assert.equal(lab.url,'https://juri-halveth.github.io/universum/lucineta/');
  assert.match(lab.summary.de,/Zellautomaten/);
  assert.ok(fs.existsSync(path.join(root,'universum/lucineta/index.html')));
- const station=searchNetwork(search,'Quantus').find(row=>row.id==='site:lucineta-quantus');
- assert.equal(station.url,'https://lucineta.de/quantus/');
+ const station=searchNetwork(search,'QBQ').find(row=>row.id==='site:lucineta-netzlabor');
+ assert.equal(station.url,'https://juri-halveth.github.io/netzlabor/');
  assert.equal(station.source.revision,null);
 });

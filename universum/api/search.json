@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "24a1b7d9ae53839451491210f2dad5c62124f1e7c811093280c24c9c6f26def1",
+  "revision": "6382fd2606c5823ea264a7e2ff0907815fc5b1f8cd0044c44693ddf605e6f144",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -2944,35 +2944,35 @@
       }
     },
     {
-      "id": "site:lucineta-quantus",
+      "id": "site:lucineta-netzlabor",
       "repositoryId": null,
       "kind": "site",
       "visibility": "public",
       "title": {
-        "de": "Lucineta · Quantus-Station",
-        "en": "Lucineta · Quantus station",
-        "ru": "Lucineta · Станция Quantus"
+        "de": "Lucineta · Netzlabor",
+        "en": "Lucineta · Network lab",
+        "ru": "Lucineta · Лаборатория сетей"
       },
       "summary": {
-        "de": "Den gemeldeten Node-Stand lesen und Quantus-Blöcke im Blockraum erkunden.",
-        "en": "Read the reported node status and explore Quantus blocks.",
-        "ru": "Посмотрите опубликованный статус узла и исследуйте блоки Quantus."
+        "de": "Vergleiche QBQ und GNR im Zeitmodell.",
+        "en": "Compare QBQ and GNR in a scheduling model.",
+        "ru": "Сравните QBQ и GNR в модели времени."
       },
-      "url": "https://lucineta.de/quantus/",
+      "url": "https://juri-halveth.github.io/netzlabor/",
       "source": {
-        "url": "https://lucineta.de/quantus/",
+        "url": "https://juri-halveth.github.io/netzlabor/",
         "revision": null,
-        "observedAt": "2026-12-04T20:35:36Z",
+        "observedAt": "2027-01-01T22:47:32Z",
         "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
       },
       "aliases": [
-        "Quantus",
+        "QBQ",
         "Lucineta",
-        "Blockraum",
+        "GNR",
         "Node",
-        "QTC"
+        "GPU"
       ],
-      "text": "Quantus Lucineta Blockraum Node Status blocks блоки узел",
+      "text": "QBQ GNR Lucineta Netzlabor GPU Linux Rust",
       "historical": false,
       "editorialState": "CURRENT",
       "freshness": {

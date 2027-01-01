@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "24a1b7d9ae53839451491210f2dad5c62124f1e7c811093280c24c9c6f26def1",
+  "revision": "6382fd2606c5823ea264a7e2ff0907815fc5b1f8cd0044c44693ddf605e6f144",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -110,14 +110,14 @@
     },
     {
       "path": "data/network-sites.json",
-      "sha256": "891c9a0979d8d725643a5c9a92bfcaa68727bb7407a0b82aa4858a1a92ab0e80",
+      "sha256": "2ffe5f187ac616561e5e033dcaaf6b720d1a42f5081b4ab1ac991d1340a3f3e6",
       "role": "REVIEWED_INDEPENDENT_PUBLIC_SITES"
     }
   ],
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "1b5635540bc2b4c01f7c113b91c892f4b122cceb4cd65d6fbf501aea8845f93a",
+    "sha256": "5bfe72436dc1630072ecc8048a3abb70acee15375921b8084c15bbaa2651c2bb",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [
@@ -975,19 +975,19 @@
       }
     },
     {
-      "id": "site:lucineta-quantus",
+      "id": "site:lucineta-netzlabor",
       "kind": "site",
       "repositoryId": null,
       "title": {
-        "de": "Lucineta · Quantus-Station",
-        "en": "Lucineta · Quantus station",
-        "ru": "Lucineta · Станция Quantus"
+        "de": "Lucineta · Netzlabor",
+        "en": "Lucineta · Network lab",
+        "ru": "Lucineta · Лаборатория сетей"
       },
-      "url": "https://lucineta.de/quantus/",
+      "url": "https://juri-halveth.github.io/netzlabor/",
       "source": {
-        "url": "https://lucineta.de/quantus/",
+        "url": "https://juri-halveth.github.io/netzlabor/",
         "revision": null,
-        "observedAt": "2026-12-04T20:35:36Z",
+        "observedAt": "2027-01-01T22:47:32Z",
         "scope": "PUBLIC_WEBSITE_DESCRIPTION_NO_COMMIT_BINDING"
       }
     },

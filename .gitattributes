@@ -8,3 +8,5 @@ assets/endeck-model.mjs -text
 assets/endeck-LICENSE.txt -text
 # Material preview includes exact, source-bound runtime bytes.
 modelle/material-20261117/** -text
+# Preserve offline download checksums on Windows.
+netzlabor/download/* -text

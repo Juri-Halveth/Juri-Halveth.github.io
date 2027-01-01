@@ -43,3 +43,7 @@ SCARLET-Demo. `assets/ASSET-SOURCES.json` bindet URL, Aufnahmezeit und Digest.
 Die Aufnahme ist ein visueller Beobachtungsstand; ein identischer Quellbuild
 wird daraus nicht abgeleitet. Die ursprünglichen Rechte und Asset-Hinweise
 der SCARLET-Demo gelten weiter. Die Aufnahme erweitert keine Lizenz.
+
+## LUCINETA Netzlabor
+
+The projection function in netzlabor/labor.js adapts HALVETH Field Difference Lab. See [notice](netzlabor/NOTICE.txt) and [Apache License 2.0](netzlabor/Apache-2.0.txt). This notice does not extend the grant to the remaining downloads or the referenced networks.

@@ -2,7 +2,7 @@
 
 const research = 'https://juri-halveth.github.io/halveth-forschungslabor/wissen/';
 const campus = 'https://gratis-lernen.de/#home';
-const station = 'https://lucineta.de/quantus/';
+const station = 'https://juri-halveth.github.io/netzlabor/';
 
 const areas = [
   {id: 'lernen', url: campus, icon: '<path d="M5 11h18q7 0 7 6v36q0-6-7-6H5zM55 11H37q-7 0-7 6v36q0-6 7-6h18zM13 21h9M13 29h9M38 21h9M38 29h9"/>',
@@ -18,9 +18,9 @@ const areas = [
     en: ['Local tools', 'Find earlier notes and code on your computer with LUCINET.', 'Explore the tools', 'Local setup'],
     ru: ['Локальные программы', 'Найдите свои заметки и код на компьютере с помощью LUCINET.', 'Посмотреть программы', 'Для установки']},
   {id: 'betrieb', url: station, icon: '<path d="m30 4 22 13v26L30 56 8 43V17zM8 17l22 13 22-13M30 30v26M30 4v13l22 13M8 30l22-13"/>',
-    de: ['LUCINETA', 'Sieh dir in der Quantus-Station einzelne Blöcke und den gemeldeten Netzwerkstand an.', 'Station öffnen', 'Datenansicht'],
-    en: ['LUCINETA', 'Explore individual blocks and the network status reported by the Quantus station.', 'Open the station', 'Data viewer'],
-    ru: ['LUCINETA', 'Посмотрите отдельные блоки Quantus и состояние сети по данным станции.', 'Открыть станцию', 'Просмотр данных']}
+    de: ['LUCINETA', 'Vergleiche QBQ und GNR und prüfe die Rechenzeit beider Programme.', 'Station öffnen', 'Datenansicht'],
+    en: ['LUCINETA', 'Compare QBQ and GNR and test how they share computing time.', 'Open the station', 'Data viewer'],
+    ru: ['LUCINETA', 'Сравните QBQ и GNR и проверьте распределение времени.', 'Открыть станцию', 'Просмотр данных']}
 ];
 
 const labels = {
