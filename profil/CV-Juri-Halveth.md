@@ -4,9 +4,9 @@ Softwareentwicklung · interaktive Grafik · Lernangebote
 
 Entwicklung mit KI-Unterstützung.
 
-## Web & Social Media
+## Interaktive Modelle
 
-Für die Gamerin und Streamerin Rachel habe ich die Website VERACHEL gestaltet und umgesetzt. Besucher gelangen dort auf dem Smartphone oder Desktop zu ihren Twitch-Streams, Instagram und Discord. [Arbeitsprobe VERACHEL](https://juri-halveth.github.io/arbeiten/#verachel) · [Website](https://verachel.de/)
+Ich habe ein Modell für drei Meldungen gebaut. Eine einzige Abweichung bleibt auch dann sichtbar, wenn zwei Quellen übereinstimmen. [Gegenprobe ausprobieren](https://juri-halveth.github.io/arbeiten/#gegenprobe)
 
 [Projekte und Arbeitsproben](https://juri-halveth.github.io/profil/)
 

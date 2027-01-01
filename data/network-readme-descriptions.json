@@ -173,10 +173,10 @@
         "Forschungszentrum",
         "Belegkatalog",
         "Forschungsplugins",
-        "NOVA",
+        "LUCINET",
         "halveth-bio-universe"
       ],
-      "text": "HALVETH Bio-Universe. Lokales Forschungszentrum mit einem begrenzten, datierten Belegkatalog und einer Grundlage für Forschungsplugins. Die öffentliche Repository-Beschreibung dokumentiert Umfang, Start und Grenzen. Stichworte: Bio-Universe, Forschungszentrum, Belegkatalog, Forschungsplugins, NOVA.",
+      "text": "HALVETH Bio-Universe. Lokales Forschungszentrum mit einem begrenzten, datierten Belegkatalog und einer Grundlage für Forschungsplugins. Die öffentliche Repository-Beschreibung dokumentiert Umfang, Start und Grenzen. Stichworte: Bio-Universe, Forschungszentrum, Belegkatalog, Forschungsplugins, LUCINET.",
       "historical": false,
       "editorialState": "CURRENT"
     },
@@ -349,12 +349,12 @@
         "TRIAD",
         "Projektsteuerung",
         "PowerShell",
-        "ASTER",
-        "RACHEL",
-        "SHELLA",
+        "Bestandsaufnahme",
+        "Verlauf",
+        "Prüfung",
         "halveth-project0-keeper"
       ],
-      "text": "TRIAD · lokale Projektsteuerung. Experimentelle lokale Projektsteuerung mit PowerShell-Werkzeugen und Zustandsdateien. Quellprototyp; kein gehosteter Dienst. Stichworte: TRIAD, Projektsteuerung, PowerShell, ASTER, RACHEL, SHELLA.",
+      "text": "TRIAD · lokale Projektsteuerung. Experimentelle lokale Projektsteuerung mit PowerShell-Werkzeugen und Zustandsdateien. Quellprototyp; kein gehosteter Dienst. Stichworte: TRIAD, Projektsteuerung, PowerShell, Bestandsaufnahme, Verlauf, Prüfung.",
       "historical": false,
       "editorialState": "CURRENT"
     },
@@ -566,12 +566,12 @@
         "HALVETH",
         "Entwicklerprofil",
         "Starship Lab",
-        "NOVA",
+        "LUCINET",
         "Tresor",
         "Technikkarte",
         "Juri-Halveth"
       ],
-      "text": "Juri · Entwicklerprofil. Öffentliches GitHub-Profil mit vier ausgewählten Arbeiten, datiertem Katalogbezug, interaktiven Beispielen und einer Schnittstellenkarte. Stichworte: Juri, HALVETH, Entwicklerprofil, Starship Lab, NOVA, Tresor, Technikkarte.",
+      "text": "Juri · Entwicklerprofil. Öffentliches GitHub-Profil mit vier ausgewählten Arbeiten, datiertem Katalogbezug, interaktiven Beispielen und einer Schnittstellenkarte. Stichworte: Juri, HALVETH, Entwicklerprofil, Starship Lab, LUCINET, Tresor, Technikkarte.",
       "historical": false,
       "editorialState": "CURRENT"
     },
@@ -624,9 +624,9 @@
         "ru": "Lernstudio"
       },
       "summary": {
-        "de": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte EVE-Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse.",
-        "en": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte EVE-Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse.",
-        "ru": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte EVE-Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse."
+        "de": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse.",
+        "en": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse.",
+        "ru": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse."
       },
       "url": "https://juri-halveth.github.io/lernstudio/",
       "source": {
@@ -641,11 +641,11 @@
         "Missionen",
         "Wallet",
         "EIP-1193",
-        "EVE",
+        "Vertragsprojekt",
         "Vertragsforschung",
         "lernstudio"
       ],
-      "text": "Lernstudio. Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte EVE-Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse. Stichworte: Lernstudio, Lernpfade, Missionen, Wallet, EIP-1193, EVE, Vertragsforschung.",
+      "text": "Lernstudio. Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse. Stichworte: Lernstudio, Lernpfade, Missionen, Wallet, EIP-1193, Vertragsprojekt, Vertragsforschung.",
       "historical": false,
       "editorialState": "CURRENT"
     },
@@ -696,9 +696,9 @@
       "repositoryType": "project",
       "kind": "repository",
       "title": {
-        "de": "NOVA · lokale Quellen wiederfinden",
-        "en": "NOVA · lokale Quellen wiederfinden",
-        "ru": "NOVA · lokale Quellen wiederfinden"
+        "de": "LUCINET · lokale Quellen wiederfinden",
+        "en": "LUCINET · lokale Quellen wiederfinden",
+        "ru": "LUCINET · lokale Quellen wiederfinden"
       },
       "summary": {
         "de": "Lokale Python-Werkzeuge zum Wiederfinden früherer Notizen und Code, zum Bewahren von Korrekturen und zum nachvollziehbaren Fortsetzen von Forschung. Mit Offline-Demo.",
@@ -713,7 +713,7 @@
         "scope": "PUBLIC_README_DESCRIPTION_ONLY"
       },
       "aliases": [
-        "NOVA",
+        "LUCINET",
         "LUCINET",
         "Quellensuche",
         "Offline-Demo",
@@ -721,7 +721,7 @@
         "Forschungsfortsetzung",
         "lucinet-seedspace"
       ],
-      "text": "NOVA · lokale Quellen wiederfinden. Lokale Python-Werkzeuge zum Wiederfinden früherer Notizen und Code, zum Bewahren von Korrekturen und zum nachvollziehbaren Fortsetzen von Forschung. Mit Offline-Demo. Stichworte: NOVA, LUCINET, Quellensuche, Offline-Demo, Korrekturen, Forschungsfortsetzung.",
+      "text": "LUCINET · lokale Quellen wiederfinden. Lokale Python-Werkzeuge zum Wiederfinden früherer Notizen und Code, zum Bewahren von Korrekturen und zum nachvollziehbaren Fortsetzen von Forschung. Mit Offline-Demo. Stichworte: LUCINET, LUCINET, Quellensuche, Offline-Demo, Korrekturen, Forschungsfortsetzung.",
       "historical": false,
       "editorialState": "CURRENT"
     },
@@ -831,14 +831,14 @@
       "githubRepositoryId": 1427050044,
       "kind": "repository",
       "title": {
-        "de": "NOVA · Quellen wiederfinden",
-        "en": "NOVA · find your sources",
-        "ru": "NOVA · поиск источников"
+        "de": "LUCINET · Quellen wiederfinden",
+        "en": "LUCINET · find your sources",
+        "ru": "LUCINET · поиск источников"
       },
       "summary": {
-        "de": "NOVA findet frühere Notizen und Quelltexte auf dem eigenen Rechner. Die Python-Demo zeigt, wie Korrekturen erhalten bleiben und ein früherer Arbeitsstand wieder geöffnet wird.",
-        "en": "NOVA finds earlier notes and source files on your computer. The Python demo shows how it preserves corrections and resumes earlier work.",
-        "ru": "NOVA находит прежние заметки и исходные файлы на вашем компьютере. Демоверсия на Python показывает, как сохранить исправления и продолжить работу."
+        "de": "LUCINET findet frühere Notizen und Quelltexte auf dem eigenen Rechner. Die Python-Demo zeigt, wie Korrekturen erhalten bleiben und ein früherer Arbeitsstand wieder geöffnet wird.",
+        "en": "LUCINET finds earlier notes and source files on your computer. The Python demo shows how it preserves corrections and resumes earlier work.",
+        "ru": "LUCINET находит прежние заметки и исходные файлы на вашем компьютере. Демоверсия на Python показывает, как сохранить исправления и продолжить работу."
       },
       "url": "https://github.com/Juri-Halveth/lucinet-seedspace",
       "source": {
@@ -850,10 +850,10 @@
       },
       "aliases": [
         "lucinet-seedspace",
-        "NOVA",
+        "LUCINET",
         "Seedspace"
       ],
-      "text": "NOVA · Quellen wiederfinden NOVA · find your sources NOVA · поиск источников NOVA findet frühere Notizen und Quelltexte auf dem eigenen Rechner. Die Python-Demo zeigt, wie Korrekturen erhalten bleiben und ein früherer Arbeitsstand wieder geöffnet wird. NOVA finds earlier notes and source files on your computer. The Python demo shows how it preserves corrections and resumes earlier work. NOVA находит прежние заметки и исходные файлы на вашем компьютере. Демоверсия на Python показывает, как сохранить исправления и продолжить работу.",
+      "text": "LUCINET · Quellen wiederfinden LUCINET · find your sources LUCINET · поиск источников LUCINET findet frühere Notizen und Quelltexte auf dem eigenen Rechner. Die Python-Demo zeigt, wie Korrekturen erhalten bleiben und ein früherer Arbeitsstand wieder geöffnet wird. LUCINET finds earlier notes and source files on your computer. The Python demo shows how it preserves corrections and resumes earlier work. LUCINET находит прежние заметки и исходные файлы на вашем компьютере. Демоверсия на Python показывает, как сохранить исправления и продолжить работу.",
       "historical": false,
       "editorialState": "CURRENT"
     },

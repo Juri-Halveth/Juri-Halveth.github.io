@@ -147,7 +147,7 @@
     {
       "id": "lucinet-seedspace",
       "repository": "Juri-Halveth/lucinet-seedspace",
-      "title": "LUCINET / NOVA",
+      "title": "LUCINET / LUCINET",
       "tagline": "Frühere Arbeit quellgebunden fortsetzen.",
       "description": "Die lokale Python-CLI indiziert Quellspans und Revisionen, erhält Korrekturen und schreibt prüfbare Ergebnis- und Fortsetzungsbelege.",
       "categories": [
@@ -166,9 +166,9 @@
         "entry_type": "PROJECT",
         "primary_category": "software",
         "title": {
-          "de": "NOVA · frühere Arbeit wiederfinden",
-          "en": "NOVA · recover earlier work",
-          "ru": "NOVA · находить прежние результаты"
+          "de": "LUCINET · frühere Arbeit wiederfinden",
+          "en": "LUCINET · recover earlier work",
+          "ru": "LUCINET · находить прежние результаты"
         },
         "summary": {
           "de": "Notizen und Code lokal durchsuchen, Korrekturen erhalten und mit belegtem nächsten Schritt weiterarbeiten.",
@@ -194,9 +194,9 @@
               "ru": "Seedspace · световые капсулы (DE)"
             },
             "description": {
-              "de": "Eigenständige Browser-Szene: fünf Lichtkapseln werfen und Räume entfalten; kein NOVA-Dienst.",
-              "en": "Separate German-language browser scene: throw five light capsules to unfold scenes; not a NOVA service.",
-              "ru": "Отдельная немецкоязычная браузерная сцена: бросьте пять световых капсул; это не сервис NOVA."
+              "de": "Eigenständige Browser-Szene: fünf Lichtkapseln werfen und Räume entfalten; kein LUCINET-Dienst.",
+              "en": "Separate German-language browser scene: throw five light capsules to unfold scenes; not a LUCINET service.",
+              "ru": "Отдельная немецкоязычная браузерная сцена: бросьте пять световых капсул; это не сервис LUCINET."
             },
             "source_revision": "66e13a7b6bc7976963ec5d26ad055232fa57ab3a",
             "source_url": "https://github.com/Juri-Halveth/lucinet-seedspace/blob/66e13a7b6bc7976963ec5d26ad055232fa57ab3a/index.html",
@@ -208,17 +208,17 @@
         "visitor_guide": {
           "de": {
             "audience": "Für Menschen mit Notizen und Code auf dem eigenen Rechner.",
-            "start": "Python und eine lokale Kopie von NOVA genügen für die mitgelieferte Offline-Demo.",
+            "start": "Python und eine lokale Kopie von LUCINET genügen für die mitgelieferte Offline-Demo.",
             "scope": "Die Demo nutzt ihren eigenen Arbeitsordner. Eigene Dateien werden über den Import hinzugefügt."
           },
           "en": {
             "audience": "For people with notes and code on their computer.",
-            "start": "With Python and a local copy of NOVA, run the bundled offline demo.",
+            "start": "With Python and a local copy of LUCINET, run the bundled offline demo.",
             "scope": "The demo uses its own workspace. Add your own files through the import command."
           },
           "ru": {
             "audience": "Для тех, кто хранит заметки и код на своём компьютере.",
-            "start": "Для встроенной офлайн-демонстрации нужны Python и локальная копия NOVA.",
+            "start": "Для встроенной офлайн-демонстрации нужны Python и локальная копия LUCINET.",
             "scope": "Демонстрация использует отдельную рабочую папку. Свои файлы можно добавить командой импорта."
           }
         }
@@ -721,7 +721,7 @@
       "repository": "Juri-Halveth/halveth-project0-keeper",
       "title": "PROJECT0 KEEPER",
       "tagline": "Lokale Zustände und Entscheidungen nachvollziehen.",
-      "description": "PowerShell-Werkzeuge und Zustandsdateien halten Beobachtungen, Kontinuität und nächste Prüfungen für ASTER, RACHEL und SHELLA auseinander.",
+      "description": "PowerShell-Werkzeuge und Zustandsdateien halten Beobachtungen, Kontinuität und nächste Prüfungen für Bestandsaufnahme, Verlauf und Prüfung auseinander.",
       "categories": [
         "software"
       ],

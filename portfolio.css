@@ -175,3 +175,24 @@
 /* Brand spelling is Halveth, including at the header and footer. */
 .brand,.brand span,.site-footer strong{text-transform:none}
 .service-hero.halveth-intro{display:block;min-height:0}.halveth-intro .lead{margin-bottom:1.75rem}.research-entry-links a{font-weight:600}
+
+/* Three independent input controls and one comparison. */
+#gegenprobe {
+  scroll-margin-top: 6rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid #6d8d9f;
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 92% 0, #183d48, transparent 65%), #101b2c;
+  color: #eef7ff;
+}
+#gegenprobe .readings {display:flex; flex-wrap:wrap; gap:1rem; margin-block:1.2rem}
+#gegenprobe label {display:grid; gap:.4rem; flex:1 1 9rem; color:#bcdada}
+#gegenprobe select {
+  font: inherit; font-variant-numeric:tabular-nums; color:#f4fcff;
+  background:#10283b; padding:.7rem; border:1px solid #729db5; border-radius:.6rem;
+}
+#gegenprobe select:focus-visible {outline:3px solid #a6f1da; outline-offset:3px}
+#gegenprobe output {display:block; padding:.9rem 1rem; border-left:3px solid; background:#0b1528; color:#c7e1ff}
+#gegenprobe output[data-state="agree"] {color:#97f4d0}
+#gegenprobe output[data-state="conflict"] {color:#ffda8b}
+#gegenprobe p {color:#c4d6e5}

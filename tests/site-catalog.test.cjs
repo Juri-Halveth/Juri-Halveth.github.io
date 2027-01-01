@@ -10,20 +10,32 @@ const root=path.resolve(__dirname,'..');
 const catalog=require('../data/site-catalog.json');
 const read=route=>new JSDOM(fs.readFileSync(path.join(root,route,'index.html'),'utf8')).window.document;
 
-test('VERACHEL is reachable from each localized profile and the public CV',()=>{
- const site=require('../data/network-sites.json').documents.find(item=>item.id==='site:verachel');
- assert.equal(site.repositoryId,null);
- assert.equal(site.source.scope,'PUBLIC_WEBSITE_AND_CHANNEL_LINKS_ONLY');
- assert.deepEqual(site.source.observedLinks.map(link=>new URL(link).hostname),['www.twitch.tv','www.instagram.com','discord.gg']);
- for(const [lang,prefix] of [['de',''],['en','en/'],['ru','ru/']]){
-  const project=read(prefix+'arbeiten/').querySelector('#verachel');
-  assert.equal(project.querySelector('h2').textContent,site.title[lang]);
-  assert.equal(project.querySelector('h2 + p').textContent,site.summary[lang]);
-  assert.equal(project.querySelector('a').href,site.url);
-  const href=read(prefix+'profil/').querySelector('#verachel a').getAttribute('href');
-  assert.equal(new URL(href,'https://juri-halveth.github.io/'+prefix+'profil/').href,'https://juri-halveth.github.io/'+prefix+'arbeiten/#verachel');
+test('localized profiles and CV lead to a three-input comparison',()=>{
+ const script=fs.readFileSync(path.join(root,'gegenprobe.js'),'utf8');
+ for(const prefix of ['','en/','ru/']){
+  const url='https://juri-halveth.github.io/'+prefix;
+  const href=read(prefix+'profil/').querySelector('#vergleich a').getAttribute('href');
+  assert.equal(new URL(href,url+'profil/').href,url+'arbeiten/#gegenprobe');
+  const dom=new JSDOM(read(prefix+'arbeiten/').documentElement.outerHTML,{runScripts:'outside-only'});
+  const w=dom.window, panel=w.document.querySelector('#gegenprobe');
+  const src=w.document.querySelector('script[src$="/gegenprobe.js"]').getAttribute('src');
+  assert.equal(new URL(src,url+'arbeiten/').href,'https://juri-halveth.github.io/gegenprobe.js');
+  const fields=[...panel.querySelectorAll('select')], status=panel.querySelector('output');
+  assert.equal(fields.length,3);
+  assert.equal(status.textContent,status.dataset.conflict);
+  w.eval(script);
+  assert.ok(fields.every(field=>!field.disabled));
+  for(let n=0;n<27;n++){
+   fields.forEach((field,i)=>field.selectedIndex=Math.floor(n/3**i)%3);
+   fields[0].dispatchEvent(new w.Event('change',{bubbles:true}));
+   const ids=fields.map(f=>f.selectedIndex);
+   const expected=ids.includes(0)&&ids.includes(1)?'conflict':ids.includes(2)?'open':'agree';
+   assert.equal(status.dataset.state,expected);
+   assert.equal(status.textContent,status.dataset[expected]);
+  }
+  w.close();
  }
- assert.match(fs.readFileSync(path.join(root,'profil/CV-Juri-Halveth.md'),'utf8'),/https:\/\/verachel\.de\//);
+ assert.ok(fs.readFileSync(path.join(root,'profil/CV-Juri-Halveth.md'),'utf8').includes('/arbeiten/#gegenprobe'));
 });
 
 test('one public source binds 17 repository entries, 15 projects and the 13 active portfolio cards',()=>{
@@ -125,7 +137,7 @@ test('published Forschungslabor 1001 doors opens from its own project without ch
  }
 });
 
-test('Seedspace opens as a separate capsule scene while NOVA retains its local guide action',()=>{
+test('Seedspace opens as a separate capsule scene while LUCINET retains its local guide action',()=>{
  const nova=catalog.projects.find(p=>p.id==='lucinet-seedspace');
  const scene=nova.site.subspaces[0];
  assert.equal(nova.site.status,'SOURCE_AND_GUIDE');

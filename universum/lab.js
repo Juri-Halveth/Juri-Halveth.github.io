@@ -529,8 +529,8 @@
     byId("missionResolve").disabled = !preview || preview.revision !== 2;
     byId("missionExport").disabled = !preview;
     byId("missionResult").textContent = message || (preview ?
-      "Lokale Revision " + preview.revision + " · Relation " + preview.relation + " · nächster Schritt " + (preview.nextAction || "keiner") + ". Kein Rachel-Speicher verändert." :
-      "Flüchtige lokale Sitzung. Kein Rachel-Speicher und kein Unternehmenssystem verbunden.");
+      "Lokale Revision " + preview.revision + " · Relation " + preview.relation + " · nächster Schritt " + (preview.nextAction || "keiner") + ". Kein Auftragsspeicher verändert." :
+      "Flüchtige lokale Sitzung. Kein Auftragsspeicher und kein Unternehmenssystem verbunden.");
     const list = byId("missionJournal");
     while (list.firstChild) list.removeChild(list.firstChild);
     if (missionState) {

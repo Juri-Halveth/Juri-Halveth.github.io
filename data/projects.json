@@ -6,9 +6,9 @@
       "id": "lucinet-seedspace",
       "category": "software",
       "title": {
-        "de": "NOVA · frühere Arbeit wiederfinden",
-        "en": "NOVA · recover earlier work",
-        "ru": "NOVA · находить прежние результаты"
+        "de": "LUCINET · frühere Arbeit wiederfinden",
+        "en": "LUCINET · recover earlier work",
+        "ru": "LUCINET · находить прежние результаты"
       },
       "description": {
         "de": "Notizen und Code lokal durchsuchen, Korrekturen erhalten und mit belegtem nächsten Schritt weiterarbeiten.",
@@ -16,9 +16,9 @@
         "ru": "Ищите в локальных заметках и коде, сохраняйте исправления и продолжайте с записанным следующим шагом."
       },
       "stage": {
-        "de": "Python-Werkzeug · NOVA 2.1.2",
-        "en": "Python tool · NOVA 2.1.2",
-        "ru": "Инструмент Python · NOVA 2.1.2"
+        "de": "Python-Werkzeug · LUCINET 2.1.2",
+        "en": "Python tool · LUCINET 2.1.2",
+        "ru": "Инструмент Python · LUCINET 2.1.2"
       },
       "repository": "https://github.com/Juri-Halveth/lucinet-seedspace",
       "revision": "6d0e91c056caee46e2ca2d4faaf7bcdd1975dddc",

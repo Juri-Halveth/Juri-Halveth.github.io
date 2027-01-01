@@ -11,7 +11,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 const LANGUAGES = ['de','en','ru'];
 const words = {
   "de": {
-    "eyebrow": "JURI / PYTHON · JAVASCRIPT · WINDOWS",
+    "eyebrow": "HALVETH · LUCINETA",
     "title": "Ich baue lokale Software<br><em>und prüfbare Werkzeuge.</em>",
     "intro": "Quellen wiederfinden, Zugangsdaten verwalten, selbstständig lernen oder Modellregeln vergleichen. Hier führen vier Projekte direkt zur Anwendung oder zur nachvollziehbaren Startanleitung.",
     "try": "Vier Projekte ansehen",
@@ -45,7 +45,7 @@ const words = {
     "mechanism": "JavaScript berechnet bei jeder Modellzeit vier Punktpositionen. Links werden ihre x/y-Koordinaten gezeigt, rechts dieselben IDs mit gekippter Tiefenansicht. Die Berechnung läuft lokal in deinem Browser; die Bewegung folgt einem festgelegten geometrischen Modell."
   },
   "en": {
-    "eyebrow": "JURI / PYTHON · JAVASCRIPT · WINDOWS",
+    "eyebrow": "HALVETH · LUCINETA",
     "title": "I build local software<br><em>and verifiable tools.</em>",
     "intro": "Recover sources, manage credentials, learn independently or compare model rules. Four projects lead straight to an application or a reproducible start guide.",
     "try": "Explore four projects",
@@ -79,7 +79,7 @@ const words = {
     "mechanism": "At each model time, JavaScript calculates four point positions. The left view shows their x/y coordinates; the right shows the same IDs with a tilted depth view. The calculation runs locally in your browser; movement follows a defined geometric model."
   },
   "ru": {
-    "eyebrow": "JURI / PYTHON · JAVASCRIPT · WINDOWS",
+    "eyebrow": "HALVETH · LUCINETA",
     "title": "Я создаю локальные программы<br><em>и проверяемые инструменты.</em>",
     "intro": "Находить источники, хранить учётные данные, учиться и сравнивать правила моделей. Четыре проекта ведут прямо к приложению или понятной инструкции.",
     "try": "Четыре проекта",

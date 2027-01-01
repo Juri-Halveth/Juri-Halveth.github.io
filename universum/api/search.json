@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "31addffe81d6f43bb887a3a5c9c213a400cab4338c480cdf22969b567284dbc7",
+  "revision": "b6e0bccb143f2a546c56f8ba0ef28b959736c463826a0004721ffdc2624ad25b",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -52,14 +52,14 @@
     "catalogEntries": 17,
     "catalogProjectEntries": 15,
     "portfolioCards": 13,
-    "documents": 78,
-    "currentSearchDocuments": 37,
+    "documents": 77,
+    "currentSearchDocuments": 36,
     "historicalDocuments": 39,
     "defaultHiddenDocuments": 41,
     "withdrawnRepositoryEntries": 2,
     "uncataloguedPublicRepositories": 5,
     "modules": 10,
-    "independentSites": 7,
+    "independentSites": 6,
     "relations": 41
   },
   "documents": [
@@ -306,7 +306,7 @@
         "PROJECT0 KEEPER",
         "project:halveth-project0-keeper"
       ],
-      "text": "PROJECT0 KEEPER Lokale Zustände und Entscheidungen nachvollziehen. PowerShell-Werkzeuge und Zustandsdateien halten Beobachtungen, Kontinuität und nächste Prüfungen für ASTER, RACHEL und SHELLA auseinander. Lokale Projekte steuern Coordinate local projects Управлять локальными проектами PowerShell-Werkzeuge und Zustandsdateien für experimentelle lokale Auftrags- und Projektsteuerung. PowerShell tools and state files for experimental local task and project coordination. Инструменты PowerShell и файлы состояния для экспериментального локального управления задачами и проектами. PowerShell-Skripte und Zustandsdateien ordnen Beobachtungen, Kontinuität und Entscheidungen für ASTER, RACHEL und SHELLA. Lokale Projektzustände und nächste Prüfungen bleiben lesbar und nachvollziehbar. Der Quellprototyp ist weder ein gehosteter Steuerdienst noch ein Handels- oder Ertragsdienst.",
+      "text": "PROJECT0 KEEPER Lokale Zustände und Entscheidungen nachvollziehen. PowerShell-Werkzeuge und Zustandsdateien halten Beobachtungen, Kontinuität und nächste Prüfungen für Bestandsaufnahme, Verlauf und Prüfung auseinander. Lokale Projekte steuern Coordinate local projects Управлять локальными проектами PowerShell-Werkzeuge und Zustandsdateien für experimentelle lokale Auftrags- und Projektsteuerung. PowerShell tools and state files for experimental local task and project coordination. Инструменты PowerShell и файлы состояния для экспериментального локального управления задачами и проектами. PowerShell-Skripte und Zustandsdateien ordnen Beobachtungen, Kontinuität und Entscheidungen für Bestandsaufnahme, Verlauf und Prüfung. Lokale Projektzustände und nächste Prüfungen bleiben lesbar und nachvollziehbar. Der Quellprototyp ist weder ein gehosteter Steuerdienst noch ein Handels- oder Ertragsdienst.",
       "historical": true,
       "editorialState": "ARCHIVE",
       "freshness": {
@@ -608,9 +608,9 @@
       "repositoryId": "repo:juri-halveth/lucinet-seedspace",
       "kind": "catalog-entry",
       "title": {
-        "de": "NOVA · frühere Arbeit wiederfinden",
-        "en": "NOVA · recover earlier work",
-        "ru": "NOVA · находить прежние результаты"
+        "de": "LUCINET · frühere Arbeit wiederfinden",
+        "en": "LUCINET · recover earlier work",
+        "ru": "LUCINET · находить прежние результаты"
       },
       "summary": {
         "de": "Notizen und Code lokal durchsuchen, Korrekturen erhalten und mit belegtem nächsten Schritt weiterarbeiten.",
@@ -627,10 +627,10 @@
       },
       "aliases": [
         "lucinet-seedspace",
-        "LUCINET / NOVA",
+        "LUCINET / LUCINET",
         "project:lucinet-seedspace"
       ],
-      "text": "LUCINET / NOVA Frühere Arbeit quellgebunden fortsetzen. Die lokale Python-CLI indiziert Quellspans und Revisionen, erhält Korrekturen und schreibt prüfbare Ergebnis- und Fortsetzungsbelege. NOVA · frühere Arbeit wiederfinden NOVA · recover earlier work NOVA · находить прежние результаты Notizen und Code lokal durchsuchen, Korrekturen erhalten und mit belegtem nächsten Schritt weiterarbeiten. Search local notes and code, preserve corrections and continue with a recorded next step. Ищите в локальных заметках и коде, сохраняйте исправления и продолжайте с записанным следующим шагом. Eine lokale Python-CLI indiziert Quellspans und Revisionen von Notizen und Code und führt Korrekturen mit Belegen fort. Frühere Arbeit wird auffindbar, prüfbar und für einen nächsten Schritt anschlussfähig. Der öffentliche Einstieg bietet Quellcode und eine Offline-Demo, keinen gehosteten NOVA-Dienst. seedspace-capsules Seedspace · Lichtkapseln (DE) Seedspace · light capsules (DE) Seedspace · световые капсулы (DE) Eigenständige Browser-Szene: fünf Lichtkapseln werfen und Räume entfalten; kein NOVA-Dienst. Separate German-language browser scene: throw five light capsules to unfold scenes; not a NOVA service. Отдельная немецкоязычная браузерная сцена: бросьте пять световых капсул; это не сервис NOVA.",
+      "text": "LUCINET / LUCINET Frühere Arbeit quellgebunden fortsetzen. Die lokale Python-CLI indiziert Quellspans und Revisionen, erhält Korrekturen und schreibt prüfbare Ergebnis- und Fortsetzungsbelege. LUCINET · frühere Arbeit wiederfinden LUCINET · recover earlier work LUCINET · находить прежние результаты Notizen und Code lokal durchsuchen, Korrekturen erhalten und mit belegtem nächsten Schritt weiterarbeiten. Search local notes and code, preserve corrections and continue with a recorded next step. Ищите в локальных заметках и коде, сохраняйте исправления и продолжайте с записанным следующим шагом. Eine lokale Python-CLI indiziert Quellspans und Revisionen von Notizen und Code und führt Korrekturen mit Belegen fort. Frühere Arbeit wird auffindbar, prüfbar und für einen nächsten Schritt anschlussfähig. Der öffentliche Einstieg bietet Quellcode und eine Offline-Demo, keinen gehosteten LUCINET-Dienst. seedspace-capsules Seedspace · Lichtkapseln (DE) Seedspace · light capsules (DE) Seedspace · световые капсулы (DE) Eigenständige Browser-Szene: fünf Lichtkapseln werfen und Räume entfalten; kein LUCINET-Dienst. Separate German-language browser scene: throw five light capsules to unfold scenes; not a LUCINET service. Отдельная немецкоязычная браузерная сцена: бросьте пять световых капсул; это не сервис LUCINET.",
       "historical": true,
       "editorialState": "ARCHIVE",
       "freshness": {
@@ -1304,10 +1304,10 @@
         "Forschungszentrum",
         "Belegkatalog",
         "Forschungsplugins",
-        "NOVA",
+        "LUCINET",
         "halveth-bio-universe"
       ],
-      "text": "HALVETH Bio-Universe. Lokales Forschungszentrum mit einem begrenzten, datierten Belegkatalog und einer Grundlage für Forschungsplugins. Die öffentliche Repository-Beschreibung dokumentiert Umfang, Start und Grenzen. Stichworte: Bio-Universe, Forschungszentrum, Belegkatalog, Forschungsplugins, NOVA.",
+      "text": "HALVETH Bio-Universe. Lokales Forschungszentrum mit einem begrenzten, datierten Belegkatalog und einer Grundlage für Forschungsplugins. Die öffentliche Repository-Beschreibung dokumentiert Umfang, Start und Grenzen. Stichworte: Bio-Universe, Forschungszentrum, Belegkatalog, Forschungsplugins, LUCINET.",
       "historical": true,
       "editorialState": "ARCHIVE",
       "freshness": {
@@ -1550,12 +1550,12 @@
         "TRIAD",
         "Projektsteuerung",
         "PowerShell",
-        "ASTER",
-        "RACHEL",
-        "SHELLA",
+        "Bestandsaufnahme",
+        "Verlauf",
+        "Prüfung",
         "halveth-project0-keeper"
       ],
-      "text": "TRIAD · lokale Projektsteuerung. Experimentelle lokale Projektsteuerung mit PowerShell-Werkzeugen und Zustandsdateien. Quellprototyp; kein gehosteter Dienst. Stichworte: TRIAD, Projektsteuerung, PowerShell, ASTER, RACHEL, SHELLA.",
+      "text": "TRIAD · lokale Projektsteuerung. Experimentelle lokale Projektsteuerung mit PowerShell-Werkzeugen und Zustandsdateien. Quellprototyp; kein gehosteter Dienst. Stichworte: TRIAD, Projektsteuerung, PowerShell, Bestandsaufnahme, Verlauf, Prüfung.",
       "historical": false,
       "editorialState": "CURRENT",
       "primaryNames": [],
@@ -1871,12 +1871,12 @@
       },
       "aliases": [
         "Juri-Halveth",
-        "NOVA",
+        "LUCINET",
         "Seedspace",
         "SCARLET",
         "1001"
       ],
-      "text": "Juri-Halveth Juri · Projekt HALVETH: Softwarewerkzeuge, Zustandsmodelle und interaktive Erklärungen. Bedienbare Beispiele, Quellcode und Zusammenarbeit. Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. HALVETH verbindet diese Arbeiten mit ihren Quellständen und Prüfungen. Python · JavaScript · Windows · browserlokale Anwendungen. NOVA Seedspace SCARLET 1001",
+      "text": "Juri-Halveth Juri · Projekt HALVETH: Softwarewerkzeuge, Zustandsmodelle und interaktive Erklärungen. Bedienbare Beispiele, Quellcode und Zusammenarbeit. Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. HALVETH verbindet diese Arbeiten mit ihren Quellständen und Prüfungen. Python · JavaScript · Windows · browserlokale Anwendungen. LUCINET Seedspace SCARLET 1001",
       "historical": false,
       "editorialState": "CURRENT",
       "primaryNames": [],
@@ -1914,12 +1914,12 @@
         "HALVETH",
         "Entwicklerprofil",
         "Starship Lab",
-        "NOVA",
+        "LUCINET",
         "Tresor",
         "Technikkarte",
         "Juri-Halveth"
       ],
-      "text": "Juri · Entwicklerprofil. Öffentliches GitHub-Profil mit vier ausgewählten Arbeiten, datiertem Katalogbezug, interaktiven Beispielen und einer Schnittstellenkarte. Stichworte: Juri, HALVETH, Entwicklerprofil, Starship Lab, NOVA, Tresor, Technikkarte.",
+      "text": "Juri · Entwicklerprofil. Öffentliches GitHub-Profil mit vier ausgewählten Arbeiten, datiertem Katalogbezug, interaktiven Beispielen und einer Schnittstellenkarte. Stichworte: Juri, HALVETH, Entwicklerprofil, Starship Lab, LUCINET, Tresor, Technikkarte.",
       "historical": true,
       "editorialState": "ARCHIVE",
       "freshness": {
@@ -1952,7 +1952,7 @@
       },
       "aliases": [
         "Juri-Halveth.github.io",
-        "NOVA",
+        "LUCINET",
         "Seedspace",
         "SCARLET",
         "KORRIDOT",
@@ -1960,7 +1960,7 @@
         "Lichtpunkt",
         "1001"
       ],
-      "text": "Juri-Halveth.github.io Juri: lokale Software, nachvollziehbare Forschungswerkzeuge und interaktive Lernangebote. Vier Projekte zum direkten Einstieg. Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. Die Portfolio-Startseite zeigt direkt nutzbare Ergebnisse; die Projektübersicht führt zu Anwendung oder Anleitung und daneben zum Quellcode. Zwei Arbeitsproben zeigen Eingabe, Ergebnis und Gegenprobe. Person: Juri. Projekt: HALVETH. Namenszuordnung. NOVA Seedspace SCARLET KORRIDOT GG24 Lichtpunkt 1001",
+      "text": "Juri-Halveth.github.io Juri: lokale Software, nachvollziehbare Forschungswerkzeuge und interaktive Lernangebote. Vier Projekte zum direkten Einstieg. Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. Die Portfolio-Startseite zeigt direkt nutzbare Ergebnisse; die Projektübersicht führt zu Anwendung oder Anleitung und daneben zum Quellcode. Zwei Arbeitsproben zeigen Eingabe, Ergebnis und Gegenprobe. Person: Juri. Projekt: HALVETH. Namenszuordnung. LUCINET Seedspace SCARLET KORRIDOT GG24 Lichtpunkt 1001",
       "historical": false,
       "editorialState": "CURRENT",
       "primaryNames": [],
@@ -2024,9 +2024,9 @@
         "ru": "Lernstudio"
       },
       "summary": {
-        "de": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte EVE-Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse.",
-        "en": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte EVE-Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse.",
-        "ru": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte EVE-Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse."
+        "de": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse.",
+        "en": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse.",
+        "ru": "Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse."
       },
       "url": "https://juri-halveth.github.io/lernstudio/",
       "source": {
@@ -2041,11 +2041,11 @@
         "Missionen",
         "Wallet",
         "EIP-1193",
-        "EVE",
+        "Vertragsprojekt",
         "Vertragsforschung",
         "lernstudio"
       ],
-      "text": "Lernstudio. Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte EVE-Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse. Stichworte: Lernstudio, Lernpfade, Missionen, Wallet, EIP-1193, EVE, Vertragsforschung.",
+      "text": "Lernstudio. Lernplattform mit interaktiven Missionen und Lernpfaden. Die optionale Wallet-Anbindung zeigt freigegebene Adresse und Chain; das getrennte Vertragsprojekt ist ein lokal getesteter Forschungskandidat ohne Live-Adresse. Stichworte: Lernstudio, Lernpfade, Missionen, Wallet, EIP-1193, Vertragsprojekt, Vertragsforschung.",
       "historical": false,
       "editorialState": "CURRENT",
       "primaryNames": [],
@@ -2107,14 +2107,14 @@
       "githubRepositoryId": 1427050044,
       "kind": "repository",
       "title": {
-        "de": "NOVA · Quellen wiederfinden",
-        "en": "NOVA · find your sources",
-        "ru": "NOVA · поиск источников"
+        "de": "LUCINET · Quellen wiederfinden",
+        "en": "LUCINET · find your sources",
+        "ru": "LUCINET · поиск источников"
       },
       "summary": {
-        "de": "NOVA findet frühere Notizen und Quelltexte auf dem eigenen Rechner. Die Python-Demo zeigt, wie Korrekturen erhalten bleiben und ein früherer Arbeitsstand wieder geöffnet wird.",
-        "en": "NOVA finds earlier notes and source files on your computer. The Python demo shows how it preserves corrections and resumes earlier work.",
-        "ru": "NOVA находит прежние заметки и исходные файлы на вашем компьютере. Демоверсия на Python показывает, как сохранить исправления и продолжить работу."
+        "de": "LUCINET findet frühere Notizen und Quelltexte auf dem eigenen Rechner. Die Python-Demo zeigt, wie Korrekturen erhalten bleiben und ein früherer Arbeitsstand wieder geöffnet wird.",
+        "en": "LUCINET finds earlier notes and source files on your computer. The Python demo shows how it preserves corrections and resumes earlier work.",
+        "ru": "LUCINET находит прежние заметки и исходные файлы на вашем компьютере. Демоверсия на Python показывает, как сохранить исправления и продолжить работу."
       },
       "url": "https://github.com/Juri-Halveth/lucinet-seedspace",
       "source": {
@@ -2126,14 +2126,14 @@
       },
       "aliases": [
         "lucinet-seedspace",
-        "NOVA",
+        "LUCINET",
         "Seedspace"
       ],
-      "text": "NOVA · Quellen wiederfinden NOVA · find your sources NOVA · поиск источников NOVA findet frühere Notizen und Quelltexte auf dem eigenen Rechner. Die Python-Demo zeigt, wie Korrekturen erhalten bleiben und ein früherer Arbeitsstand wieder geöffnet wird. NOVA finds earlier notes and source files on your computer. The Python demo shows how it preserves corrections and resumes earlier work. NOVA находит прежние заметки и исходные файлы на вашем компьютере. Демоверсия на Python показывает, как сохранить исправления и продолжить работу.",
+      "text": "LUCINET · Quellen wiederfinden LUCINET · find your sources LUCINET · поиск источников LUCINET findet frühere Notizen und Quelltexte auf dem eigenen Rechner. Die Python-Demo zeigt, wie Korrekturen erhalten bleiben und ein früherer Arbeitsstand wieder geöffnet wird. LUCINET finds earlier notes and source files on your computer. The Python demo shows how it preserves corrections and resumes earlier work. LUCINET находит прежние заметки и исходные файлы на вашем компьютере. Демоверсия на Python показывает, как сохранить исправления и продолжить работу.",
       "historical": false,
       "editorialState": "CURRENT",
       "primaryNames": [
-        "NOVA",
+        "LUCINET",
         "Seedspace"
       ],
       "freshness": {
@@ -2149,9 +2149,9 @@
       "repositoryType": "project",
       "kind": "repository",
       "title": {
-        "de": "NOVA · lokale Quellen wiederfinden",
-        "en": "NOVA · lokale Quellen wiederfinden",
-        "ru": "NOVA · lokale Quellen wiederfinden"
+        "de": "LUCINET · lokale Quellen wiederfinden",
+        "en": "LUCINET · lokale Quellen wiederfinden",
+        "ru": "LUCINET · lokale Quellen wiederfinden"
       },
       "summary": {
         "de": "Lokale Python-Werkzeuge zum Wiederfinden früherer Notizen und Code, zum Bewahren von Korrekturen und zum nachvollziehbaren Fortsetzen von Forschung. Mit Offline-Demo.",
@@ -2166,7 +2166,7 @@
         "scope": "PUBLIC_README_DESCRIPTION_ONLY"
       },
       "aliases": [
-        "NOVA",
+        "LUCINET",
         "LUCINET",
         "Quellensuche",
         "Offline-Demo",
@@ -2174,7 +2174,7 @@
         "Forschungsfortsetzung",
         "lucinet-seedspace"
       ],
-      "text": "NOVA · lokale Quellen wiederfinden. Lokale Python-Werkzeuge zum Wiederfinden früherer Notizen und Code, zum Bewahren von Korrekturen und zum nachvollziehbaren Fortsetzen von Forschung. Mit Offline-Demo. Stichworte: NOVA, LUCINET, Quellensuche, Offline-Demo, Korrekturen, Forschungsfortsetzung.",
+      "text": "LUCINET · lokale Quellen wiederfinden. Lokale Python-Werkzeuge zum Wiederfinden früherer Notizen und Code, zum Bewahren von Korrekturen und zum nachvollziehbaren Fortsetzen von Forschung. Mit Offline-Demo. Stichworte: LUCINET, LUCINET, Quellensuche, Offline-Demo, Korrekturen, Forschungsfortsetzung.",
       "historical": true,
       "editorialState": "ARCHIVE",
       "freshness": {
@@ -3010,52 +3010,6 @@
         "Welt"
       ],
       "text": "SCARLET Question Simulation Welt Öffentliches HALVETH-Gedankenspiel mit einer interaktiven Welt. Dieser veröffentlichte Stand ist separat vom Repository-Katalog erfasst. A public HALVETH interactive thought experiment, recorded separately from repository snapshots. Открытый интерактивный мысленный эксперимент HALVETH, учтённый отдельно от снимков репозитория.",
-      "historical": false,
-      "editorialState": "CURRENT",
-      "freshness": {
-        "state": "NO_COMMIT_BINDING",
-        "observedHead": null,
-        "inventoryObservedAt": "2026-11-27T15:30:42.210Z"
-      }
-    },
-    {
-      "id": "site:verachel",
-      "repositoryId": null,
-      "kind": "site",
-      "visibility": "public",
-      "title": {
-        "de": "VERACHEL · Gaming mit Rachel",
-        "en": "VERACHEL · Gaming with Rachel",
-        "ru": "VERACHEL · Играем с Рэйчел"
-      },
-      "summary": {
-        "de": "Rachel ist Gamerin und streamt auf Twitch. Über die Website gelangt man zu ihrem Stream, ihrem Instagram-Profil und ihrer Discord-Community, in der Zuschauer ihre Lieblingsmomente teilen können.",
-        "en": "Rachel is a gamer who streams on Twitch. Her website links to her stream, her Instagram profile and her Discord community, where viewers can share their favourite moments.",
-        "ru": "Рэйчел играет в видеоигры и ведёт стримы на Twitch. На сайте собраны ссылки на её трансляции, Instagram и Discord, где зрители могут делиться любимыми моментами из стримов."
-      },
-      "url": "https://verachel.de/",
-      "source": {
-        "url": "https://verachel.de/",
-        "revision": null,
-        "observedAt": "2026-12-05T17:11:17.656Z",
-        "scope": "PUBLIC_WEBSITE_AND_CHANNEL_LINKS_ONLY",
-        "observedLinks": [
-          "https://www.twitch.tv/verachel",
-          "https://www.instagram.com/verachei/",
-          "https://discord.gg/yVKUAKREfW"
-        ],
-        "editorialBasis": "Project brief and prepared gaming website. Public observation covers the domain and channel links."
-      },
-      "aliases": [
-        "VERACHEL",
-        "verachel.de",
-        "Web & Social Media",
-        "Gaming",
-        "Twitch",
-        "Instagram",
-        "Discord"
-      ],
-      "text": "VERACHEL. Gaming mit Rachel. Website für eine Gamerin und Streamerin und ihre Community. Website for a gamer and Twitch streamer. Сайт стримерши и её игрового сообщества. Twitch Instagram Discord.",
       "historical": false,
       "editorialState": "CURRENT",
       "freshness": {

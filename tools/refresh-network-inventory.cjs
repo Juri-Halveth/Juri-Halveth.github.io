@@ -22,7 +22,7 @@ function summarizeReadme(text) {
     .map(plain)
     .filter(value => value.length >= 45 && !/(?:https?:\/\/|@|private|privat|confidential)/i.test(value));
   const excerpt = (paragraphs[0] || 'Public README observed; no suitable short description extracted.').slice(0, 480);
-  const terms = ['NOVA', 'Seedspace', 'SCARLET', 'KORRIDOT', 'GG24', 'Gitcoin', 'Hypercerts', 'Ethereum', 'Cosmos', 'EVM', 'GTC', 'Leviathan', 'IMBA', 'Doppelacht', 'Lichtpunkt', '1001', 'EVE', 'Oraichain', 'Quellensuche', 'Materialzellen'];
+  const terms = ['LUCINET', 'Seedspace', 'SCARLET', 'KORRIDOT', 'GG24', 'Gitcoin', 'Hypercerts', 'Ethereum', 'Cosmos', 'EVM', 'GTC', 'Leviathan', 'IMBA', 'Doppelacht', 'Lichtpunkt', '1001', 'EVE', 'Oraichain', 'Quellensuche', 'Materialzellen'];
   const aliases = terms.filter(term => new RegExp(`(^|[^\\p{L}\\p{N}])${term}([^\\p{L}\\p{N}]|$)`, 'iu').test(text));
   return {excerpt, aliases};
 }
