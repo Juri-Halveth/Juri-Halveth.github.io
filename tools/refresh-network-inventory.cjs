@@ -112,13 +112,14 @@ async function collectInventory({fetchImpl = globalThis.fetch, now = () => new D
       assert(publicBytes.length <= 1048576 && publicBytes.equals(bytes), `Anonymous README bytes differ: ${repo.name}`);
     }
     const text = new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+    const reviewedOnly = repo.name === 'halveth-project0-keeper';
     return {repositoryId: repositoryId(repo.name), githubRepositoryId: repo.id, name: repo.name, fullName: repo.full_name,
       url: repo.html_url, defaultBranch: repo.default_branch, visibility: 'public', fork: repo.fork, archived: repo.archived,
-      description: repo.description || '', homepage: repo.homepage || '', hasPages: repo.has_pages,
+      description: reviewedOnly ? '' : repo.description || '', homepage: repo.homepage || '', hasPages: repo.has_pages,
       createdAt: repo.created_at, updatedAt: repo.updated_at, pushedAt: repo.pushed_at,
       head: {revision: commit.sha, url: `${repo.html_url}/commit/${commit.sha}`, observedAt: headObservedAt, committedAt: commit.commit?.committer?.date || null},
       readme: {status: 'AVAILABLE', path: readme.path, url: `${repo.html_url}/blob/${commit.sha}/${readme.path.split('/').map(encodeURIComponent).join('/')}`, revision: commit.sha,
-        sha256: hash(bytes), bytes: bytes.length, observedAt: now(), ...summarizeReadme(text), mentionedRepositories: mentionedRepositories(text, allowlist)}};
+        sha256: hash(bytes), bytes: bytes.length, observedAt: now(), ...(reviewedOnly ? {excerpt: "[omitted]", aliases: [], excerptOmitted: true} : summarizeReadme(text)), mentionedRepositories: mentionedRepositories(text, allowlist)}};
   });
   repositories.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   return validateInventory({schema: 'halveth.public-network-inventory.v1', owner: OWNER, observedAt: now(), sourceUrl: SOURCE,

@@ -1,10 +1,10 @@
 {
   "schema": "halveth.agent-space.v1",
   "baseURL": "https://juri-halveth.github.io/universum/",
-  "revision": "21cde4e329653005a11e10392d5467b95c0f0cee6c6122dfe8a9fc2d60a51f35",
+  "revision": "ee4901033a5b1a810edafef10a3b65beec770037887b1dcb4f32d3e83af0f2df",
   "sourceDate": "2026-11-02",
-  "catalogSha256": "d61aca6ad912c9fa619957644f7cabd3c106ea241d2a28aeaf5a3b9689a3a18e",
-  "briefSha256": "f2504e9f3a7a50118f8dd9db166cde0f5c8c9e5787a24685056b43f4778d1bf2",
+  "catalogSha256": "70d29d283e1c4c1cf06936c33519b9537a0a9cd54d4934bda80272ea6be014fd",
+  "briefSha256": "96c413d4a6a688fc2c8e84b8b4f25a98f5fd214c713a11a3e27ee47e150a012b",
   "count": 17,
   "access": {
     "mode": "READ_PUBLIC",
@@ -41,7 +41,7 @@
     },
     {
       "id": "lucinet-seedspace",
-      "title": "LUCINET / NOVA",
+      "title": "LUCINET / LUCINET",
       "state": "Lokales Werkzeug",
       "entryType": "PROJECT",
       "editorialState": "CURRENT",
@@ -50,8 +50,8 @@
         "security"
       ],
       "path": "api/projects/lucinet-seedspace.json",
-      "bytes": 2291,
-      "sha256": "87be6d9c7d5a1525b23c3e807e46a3a5dc5136bcb6882572a8aa31825ff70fd9"
+      "bytes": 2306,
+      "sha256": "bad9f3377effefc736d1b0da6faefac09cb52f786fdae156839c3dbcb198646b"
     },
     {
       "id": "halveth-forschungslabor",
@@ -173,8 +173,8 @@
         "software"
       ],
       "path": "api/projects/halveth-project0-keeper.json",
-      "bytes": 1186,
-      "sha256": "b79358fdaaf4977d8b7879a9806578c80efcf12c05f1c78bdca61c5020b70b81"
+      "bytes": 1200,
+      "sha256": "3f6e52cc7430a6c5ffcc666727f5c07c01b340a40a4e49928d6c96fcc78c41b2"
     },
     {
       "id": "halveth-morrowind-genesis",

@@ -13,7 +13,7 @@
     "action": "Quellcode ansehen"
   },
   "capability": {
-    "core": "PowerShell-Skripte und Zustandsdateien ordnen Beobachtungen, Kontinuität und Entscheidungen für ASTER, RACHEL und SHELLA.",
+    "core": "PowerShell-Skripte und Zustandsdateien ordnen Beobachtungen, Kontinuität und Entscheidungen für Bestandsaufnahme, Verlauf und Prüfung.",
     "value": "Lokale Projektzustände und nächste Prüfungen bleiben lesbar und nachvollziehbar.",
     "boundary": "Der Quellprototyp ist weder ein gehosteter Steuerdienst noch ein Handels- oder Ertragsdienst."
   },

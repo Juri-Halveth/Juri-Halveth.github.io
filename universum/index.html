@@ -216,8 +216,8 @@
 
       <section id="labPanel" class="lab-panel" role="dialog" aria-modal="true" aria-labelledby="labTitle" hidden>
         <div class="lab-head"><div><span class="eyebrow">QUELLCODE / LOKAL</span><h2 id="labTitle" tabindex="-1">Bewegte Modelle</h2></div><button type="button" class="icon-button" id="closeLab" aria-label="Modellansicht schließen">×</button></div>
-        <p class="lab-intro">Lokale Modellkerne aus SCARLET, ENDECK, Perspektivkorridor und Field Difference; dazu PRO-ATLAS-Phase und Prüfmembran, ein fiktionaler RED-ROOM-Vergleich und ein Rachel-inspiriertes Auftragspaar. Jeder beschreibt seinen eigenen Modellzustand.</p>
-        <div class="lab-tabs" role="tablist" aria-label="Modell wählen"><button type="button" id="scarletTab" role="tab" aria-selected="true" aria-controls="scarletView">SCARLET · Zellökologie</button><button type="button" id="endeckTab" role="tab" aria-selected="false" aria-controls="endeckView">ENDECK · Projektion</button><button type="button" id="perspectiveTab" role="tab" aria-selected="false" aria-controls="perspectiveView">Korridor · 4 Ansichten</button><button type="button" id="redRoomTab" role="tab" aria-selected="false" aria-controls="redRoomView">RED ROOM · T±</button><button type="button" id="missionTab" role="tab" aria-selected="false" aria-controls="missionView">Rachel · Auftragspaar</button></div>
+        <p class="lab-intro">Lokale Modellkerne aus SCARLET, ENDECK, Perspektivkorridor und Field Difference; dazu PRO-ATLAS-Phase und Prüfmembran, ein fiktionaler RED-ROOM-Vergleich und ein lokales Auftragspaar. Jeder beschreibt seinen eigenen Modellzustand.</p>
+        <div class="lab-tabs" role="tablist" aria-label="Modell wählen"><button type="button" id="scarletTab" role="tab" aria-selected="true" aria-controls="scarletView">SCARLET · Zellökologie</button><button type="button" id="endeckTab" role="tab" aria-selected="false" aria-controls="endeckView">ENDECK · Projektion</button><button type="button" id="perspectiveTab" role="tab" aria-selected="false" aria-controls="perspectiveView">Korridor · 4 Ansichten</button><button type="button" id="redRoomTab" role="tab" aria-selected="false" aria-controls="redRoomView">RED ROOM · T±</button><button type="button" id="missionTab" role="tab" aria-selected="false" aria-controls="missionView">Auftrag und Gegenprobe</button></div>
         <div id="scarletView" role="tabpanel" aria-labelledby="scarletTab">
           <div class="lab-canvas-wrap"><canvas id="ecologyCanvas" width="640" height="320" aria-label="Lokale endliche Zellensimulation"></canvas><div class="lab-canvas-caption">DETERMINISTISCHES MODELL · KEINE AUSSENWIRKUNG</div></div>
           <div class="lab-metrics"><div><small>MODELLZEIT</small><strong id="ecoTime">0 ms</strong></div><div><small>ZELLEN</small><strong id="ecoCells">—</strong></div><div><small>KONTAKTE</small><strong id="ecoContacts">—</strong></div><div><small>SIGNALE</small><strong id="ecoSignals">—</strong></div></div>
@@ -245,11 +245,11 @@
           <p class="red-attribution">Unverändertes Quellmodul: <a href="https://github.com/Juri-Halveth/halveth-scarlet/blob/6913b81d3e2414b20149406cb3e2fe9bb314adf4/assets/red-room-swarm-model.mjs" target="_blank" rel="noopener noreferrer">Juri Janovski (Projekt HALVETH), @Juri-Halveth · SCARLET-Commit 6913b81 <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3h10v10"/></svg></a> · <a href="vendor/red-room/LICENSE-HALVETH-PIRL-2.0.md" target="_blank" rel="noopener noreferrer">HALVETH PIRL 2.0</a>. Adapter und UI sind lokale Ergänzungen; keine Billigung der neuen Oberfläche wird behauptet.</p>
         </div>
         <div id="missionView" role="tabpanel" aria-labelledby="missionTab" hidden>
-          <p class="model-copy">Eigenständige, Rachel-inspirierte lokale Demo: Ein Auftrag und sein Gegenauftrag sind getrennte Datensätze. Ausgleich ändert beide gemeinsam. Die echte Rachel-Ablage wird nicht berührt.</p>
+          <p class="model-copy">Ein Auftrag und sein Gegenauftrag sind getrennte Datensätze. Ausgleich ändert beide gemeinsam. Die Daten bleiben in dieser Ansicht.</p>
           <div class="mission-form"><label for="missionTitle">Auftrag</label><input id="missionTitle" type="text" maxlength="120" placeholder="Was soll erkundet werden?"><button id="missionCreate" type="button">Auftrag anlegen</button></div>
           <div id="missionBoard" class="mission-board" aria-live="polite"><article class="mission-card"><span>TEILCHEN / AUFTRAG</span><strong id="missionName">Noch kein Auftrag</strong><small id="missionStage">—</small></article><div class="mission-link" aria-hidden="true">⇄</div><article class="mission-card counter"><span>ANTITEILCHEN / GEGENAUFTRAG</span><strong id="counterName">Separat anlegen</strong><small id="counterStage">—</small></article></div>
           <div class="mission-controls"><button id="missionCounter" type="button" disabled>Gegenauftrag anlegen</button><button id="missionStart" type="button" disabled>Beide in Arbeit</button><button id="missionResolve" type="button" disabled>Paar ausgleichen</button><button id="missionRotate" type="button" aria-pressed="false">180° Ansicht</button><button id="missionExport" type="button" disabled>JSON exportieren</button></div>
-          <div id="missionResult" class="endeck-readout" aria-live="polite">Flüchtige lokale Sitzung. Kein Rachel-Speicher und kein Unternehmenssystem verbunden.</div>
+          <div id="missionResult" class="endeck-readout" aria-live="polite">Flüchtige lokale Sitzung. Kein Auftragsspeicher und kein Unternehmenssystem verbunden.</div>
           <div class="mission-journal"><span class="eyebrow">CHRONOLOGIE / LOKAL</span><ol id="missionJournal"><li>Noch kein Ereignis.</li></ol></div>
         </div>
       </section>
@@ -267,7 +267,7 @@
 
     <footer class="statusbar"><span>HALVETH / NETZ · BEOBACHTUNGSFENSTER OFFEN</span><span id="statusMessage" aria-live="polite">Bereit zum Fliegen</span><span>BROWSERFASSUNG · FLUGRAUM 2026-11-02</span></footer>
   </div>
-  <script src="data/catalog.js?v=810717c5fd47"></script>
+  <script src="data/catalog.js?v=1e01194f2c82"></script>
   <script src="vendor/scarlet/core.js"></script>
   <script src="vendor/scarlet/live-core.js"></script>
   <script src="engine.js"></script>
@@ -282,8 +282,8 @@
   <script src="atlas-model.js"></script>
   <script src="atlas-ui.js"></script>
   <script src="flight-model.js?v=3d012c87ada6"></script>
-  <script src="teaser-manifest.js?v=8bace4b4d036"></script>
-  <script src="data/briefs.js?v=eb4896ef4ee3"></script>
+  <script src="teaser-manifest.js?v=1ab6e791961b"></script>
+  <script src="data/briefs.js?v=b4ab111568d8"></script>
   <script src="app.js?v=9905ce2654f2"></script>
   <script src="scarlet-projection-delta.js"></script>
   <script src="scarlet-delta-ui.js"></script>

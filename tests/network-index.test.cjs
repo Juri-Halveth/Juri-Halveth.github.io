@@ -44,8 +44,8 @@ test('shared query finds recent entry points and keeps withdrawn presentations o
   const {searchNetwork} = await import('../network-search.mjs');
   const {search} = makeNetworkIndex(root);
   for (const [query, id] of [['KORRIDOT', 'module:console-only:korridot'], ['GG24', 'module:console-only:gg24'], ['Lichtpunkt', 'module:website:lichtpunkt']]) assert.ok(searchNetwork(search, query).some(doc => doc.id === id), query);
-  assert.equal(searchNetwork(search, 'NOVA')[0].repositoryId, 'repo:juri-halveth/lucinet-seedspace');
-  for (const name of ['NOVA','Bio-Universe','JBL WAN']) {
+  assert.equal(searchNetwork(search, 'LUCINET')[0].repositoryId, 'repo:juri-halveth/lucinet-seedspace');
+  for (const name of ['LUCINET','Bio-Universe','JBL WAN']) {
     const product = searchNetwork(search, name)[0];
     assert.ok(product.primaryNames.includes(name));
     const reviewed = require('../data/network-readme-descriptions.json').documents.find(row => row.repositoryId === product.repositoryId && row.source.readmeSha256);

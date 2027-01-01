@@ -433,7 +433,7 @@
       "visibility": "public",
       "fork": false,
       "archived": false,
-      "description": "TRIAD: experimentelle lokale Projektsteuerung mit PowerShell-Werkzeugen und Zustandsdateien für ASTER, RACHEL und SHELLA. Quellprototyp, kein gehosteter Dienst.",
+      "description": "",
       "homepage": "",
       "hasPages": false,
       "createdAt": "2026-09-21T11:10:20Z",
@@ -457,11 +457,12 @@
         "connectorObservedAt": "2026-11-27T15:28:47.000Z",
         "anonymousByteVerifiedAt": "2026-11-27T15:29:52.953Z",
         "gitBlobSha1": "63bb799360bcb1e26dee84bef657b09ade2b9ec3",
-        "excerpt": "PowerShell-Werkzeuge und Zustandsdateien für die experimentelle Steuerung von ASTER, RACHEL und SHELLA. Der aktuelle Quellstand dokumentiert Beobachtung, Kontinuität, Entscheidungen und Prüfungen; ein Handels- oder Ertragsdienst ist darin nicht enthalten.",
+        "excerpt": "[omitted]",
         "aliases": [],
         "mentionedRepositories": [
           "Juri-Halveth.github.io"
-        ]
+        ],
+        "excerptOmitted": true
       }
     },
     {

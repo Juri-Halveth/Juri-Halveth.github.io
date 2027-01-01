@@ -24,7 +24,7 @@
       ['Variante zurückverfolgen', 'Eine Variante ableiten und Elternbezug, Snapshot, Replay und JSON-Export prüfen.'],
       ['Zellmodell abgrenzen', 'GStarLiving zeigt endliche Modellereignisse; ein Replay prüft keine äußere Wirklichkeit.']
     ]),
-    'lucinet-seedspace': item('lucinet-seedspace', 'LUCINET / NOVA', diagram('nova',
+    'lucinet-seedspace': item('lucinet-seedspace', 'LUCINET / LUCINET', diagram('nova',
       'Schematische Suche: Notizen und Code führen über eine Korrektur zum nächsten belegten Schritt.',
       'https://github.com/Juri-Halveth/lucinet-seedspace/tree/6d0e91c056caee46e2ca2d4faaf7bcdd1975dddc'), [
       ['CLI-Demo starten', 'python nova/nova.py --workspace ./nova-demo demo erzeugt einen lokalen Beispielbestand.'],
@@ -113,7 +113,7 @@
       'PowerShell-Fenster neben einer schematischen lokalen Zustandsdatei.',
       'https://github.com/Juri-Halveth/halveth-project0-keeper/tree/f4349d013efb7105e2875784a0c7c16d2026e3da'), [
       ['Skripte öffnen', 'Im Repository scripts/ und die Zustandsdateien unter constellation/ lesen.'],
-      ['TRIAD verfolgen', 'Zustandsdateien dokumentieren Beobachtung, Kontinuität und Entscheidungen für ASTER, RACHEL und SHELLA.'],
+      ['TRIAD verfolgen', 'Zustandsdateien dokumentieren Beobachtung, Kontinuität und Entscheidungen für Bestandsaufnahme, Verlauf und Prüfung.'],
       ['Scope einordnen', 'Der Quellzweig ist experimentelle Projektsteuerung, kein Handels- oder Ertragsdienst.']
     ]),
     'halveth-morrowind-genesis': item('halveth-morrowind-genesis', 'MORROWIND GENESIS', diagram('morrowind',

@@ -3,7 +3,7 @@
 const {validateProjects}=require('./validate-projects.cjs');
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const order=['lucinet-seedspace','halveth-tresor','mein-lernportal','halveth-field-difference-lab'];
-const names=['NOVA','Tresor','Mein Lernportal','Field Difference Lab'];
+const names=['LUCINET','Tresor','Mein Lernportal','Field Difference Lab'];
 const words={
  de:{title:'Vier Projekte. Vier klare Aufgaben.',label:'ZUM EINSTIEG',source:'Quellstand',snapshot:'Projektquellen abgerufen am',more:'Quellcode',kind:['Quellen wiederfinden','Zugangsdaten verwalten','Selbstständig lernen','Modellregeln vergleichen']},
  en:{title:'Four projects. Four clear tasks.',label:'START HERE',source:'Source revision',snapshot:'Project sources retrieved on',more:'Source code',kind:['Recover sources','Manage credentials','Learn independently','Compare model rules']},

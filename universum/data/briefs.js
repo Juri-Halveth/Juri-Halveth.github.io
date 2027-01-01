@@ -20,7 +20,7 @@ window.HALVETH_BRIEFS =
       "id": "lucinet-seedspace",
       "core": "Eine lokale Python-CLI indiziert Quellspans und Revisionen von Notizen und Code und führt Korrekturen mit Belegen fort.",
       "value": "Frühere Arbeit wird auffindbar, prüfbar und für einen nächsten Schritt anschlussfähig.",
-      "boundary": "Der öffentliche Einstieg bietet Quellcode und eine Offline-Demo, keinen gehosteten NOVA-Dienst.",
+      "boundary": "Der öffentliche Einstieg bietet Quellcode und eine Offline-Demo, keinen gehosteten LUCINET-Dienst.",
       "state": "Lokales Werkzeug",
       "reviewedSource": {
         "url": "https://github.com/Juri-Halveth/lucinet-seedspace/tree/6d0e91c056caee46e2ca2d4faaf7bcdd1975dddc",
@@ -159,7 +159,7 @@ window.HALVETH_BRIEFS =
     },
     "halveth-project0-keeper": {
       "id": "halveth-project0-keeper",
-      "core": "PowerShell-Skripte und Zustandsdateien ordnen Beobachtungen, Kontinuität und Entscheidungen für ASTER, RACHEL und SHELLA.",
+      "core": "PowerShell-Skripte und Zustandsdateien ordnen Beobachtungen, Kontinuität und Entscheidungen für Bestandsaufnahme, Verlauf und Prüfung.",
       "value": "Lokale Projektzustände und nächste Prüfungen bleiben lesbar und nachvollziehbar.",
       "boundary": "Der Quellprototyp ist weder ein gehosteter Steuerdienst noch ein Handels- oder Ertragsdienst.",
       "state": "Lokaler Prototyp",

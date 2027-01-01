@@ -1,7 +1,7 @@
 {
   "schema": "halveth.project-context.v1",
   "id": "lucinet-seedspace",
-  "title": "LUCINET / NOVA",
+  "title": "LUCINET / LUCINET",
   "entryType": "PROJECT",
   "editorialState": "CURRENT",
   "categories": [
@@ -23,9 +23,9 @@
         "ru": "Seedspace · световые капсулы (DE)"
       },
       "description": {
-        "de": "Eigenständige Browser-Szene: fünf Lichtkapseln werfen und Räume entfalten; kein NOVA-Dienst.",
-        "en": "Separate German-language browser scene: throw five light capsules to unfold scenes; not a NOVA service.",
-        "ru": "Отдельная немецкоязычная браузерная сцена: бросьте пять световых капсул; это не сервис NOVA."
+        "de": "Eigenständige Browser-Szene: fünf Lichtkapseln werfen und Räume entfalten; kein LUCINET-Dienst.",
+        "en": "Separate German-language browser scene: throw five light capsules to unfold scenes; not a LUCINET service.",
+        "ru": "Отдельная немецкоязычная браузерная сцена: бросьте пять световых капсул; это не сервис LUCINET."
       },
       "source": {
         "url": "https://github.com/Juri-Halveth/lucinet-seedspace/blob/66e13a7b6bc7976963ec5d26ad055232fa57ab3a/index.html",
@@ -38,7 +38,7 @@
   "capability": {
     "core": "Eine lokale Python-CLI indiziert Quellspans und Revisionen von Notizen und Code und führt Korrekturen mit Belegen fort.",
     "value": "Frühere Arbeit wird auffindbar, prüfbar und für einen nächsten Schritt anschlussfähig.",
-    "boundary": "Der öffentliche Einstieg bietet Quellcode und eine Offline-Demo, keinen gehosteten NOVA-Dienst."
+    "boundary": "Der öffentliche Einstieg bietet Quellcode und eine Offline-Demo, keinen gehosteten LUCINET-Dienst."
   },
   "source": {
     "repository": "Juri-Halveth/lucinet-seedspace",

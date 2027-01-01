@@ -101,8 +101,8 @@ function makeNetworkIndex(root) {
         url: latestReview.source.url, revision: latestReview.source.revision, observedAt: latestReview.source.observedAt
       };
       add({id: `readme:${repo.repositoryId}:${repo.head.revision}`, repositoryId: repo.repositoryId, githubRepositoryId: repo.githubRepositoryId, kind: 'repository',
-      title: localized(repo.name), summary: localized(repo.readme.excerpt), url: repo.url,
-      source: {url: repo.readme.url, revision: repo.head.revision, observedAt: repo.readme.observedAt, scope: 'PUBLIC_README_AUTOMATIC_EXCERPT_NOT_EDITORIAL_REVIEW'},
+      title: localized(repo.name), summary: repo.readme.excerptOmitted ? {de:'Öffentlicher Quellstand. Beschreibung ausstehend.',en:'Public source. Description pending.',ru:'Открытый код. Описание готовится.'} : localized(repo.readme.excerpt), url: repo.url,
+      source: {url: repo.readme.url, revision: repo.head.revision, observedAt: repo.readme.observedAt, scope: repo.readme.excerptOmitted ? 'PUBLIC_README_METADATA_ONLY' : 'PUBLIC_README_AUTOMATIC_EXCERPT_NOT_EDITORIAL_REVIEW'},
       aliases: [repo.name, ...repo.readme.aliases], text: [repo.name, repo.description, repo.readme.excerpt, ...repo.readme.aliases].join(' '), historical: false,
       ...(priorDescription ? {priorDescription} : {}),
       editorialState: withdrawn.has(repo.name) ? 'WITHDRAWN_FROM_PORTFOLIO' : 'CURRENT'});
