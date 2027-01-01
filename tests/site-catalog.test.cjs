@@ -252,3 +252,12 @@ test('handbook command retains a bounded horizontal scroll container',()=>{
   assert.ok(doc.querySelector('.legacy-destination pre code'));
  }
 });
+
+test('project control inventory retains revision metadata only',()=>{
+ const row=require('../data/network-inventory.json').repositories.find(r=>r.name==='halveth-project0-keeper');
+ assert.equal(row.description,'');
+ assert.equal(row.readme.excerptOmitted,true);
+ assert.equal(row.readme.excerpt,'[omitted]');
+ assert.deepEqual(row.readme.aliases,[]);
+ assert.equal(row.readme.revision,row.head.revision);
+});

@@ -1,6 +1,6 @@
 {
   "schema": "halveth.network-search.v1",
-  "revision": "b6e0bccb143f2a546c56f8ba0ef28b959736c463826a0004721ffdc2624ad25b",
+  "revision": "24a1b7d9ae53839451491210f2dad5c62124f1e7c811093280c24c9c6f26def1",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -1871,12 +1871,12 @@
       },
       "aliases": [
         "Juri-Halveth",
-        "LUCINET",
+        "NOVA",
         "Seedspace",
         "SCARLET",
         "1001"
       ],
-      "text": "Juri-Halveth Juri · Projekt HALVETH: Softwarewerkzeuge, Zustandsmodelle und interaktive Erklärungen. Bedienbare Beispiele, Quellcode und Zusammenarbeit. Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. HALVETH verbindet diese Arbeiten mit ihren Quellständen und Prüfungen. Python · JavaScript · Windows · browserlokale Anwendungen. LUCINET Seedspace SCARLET 1001",
+      "text": "Juri-Halveth Juri · Projekt HALVETH: Softwarewerkzeuge, Zustandsmodelle und interaktive Erklärungen. Bedienbare Beispiele, Quellcode und Zusammenarbeit. Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. HALVETH verbindet diese Arbeiten mit ihren Quellständen und Prüfungen. Python · JavaScript · Windows · browserlokale Anwendungen. NOVA Seedspace SCARLET 1001",
       "historical": false,
       "editorialState": "CURRENT",
       "primaryNames": [],
@@ -1952,7 +1952,7 @@
       },
       "aliases": [
         "Juri-Halveth.github.io",
-        "LUCINET",
+        "NOVA",
         "Seedspace",
         "SCARLET",
         "KORRIDOT",
@@ -1960,7 +1960,7 @@
         "Lichtpunkt",
         "1001"
       ],
-      "text": "Juri-Halveth.github.io Juri: lokale Software, nachvollziehbare Forschungswerkzeuge und interaktive Lernangebote. Vier Projekte zum direkten Einstieg. Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. Die Portfolio-Startseite zeigt direkt nutzbare Ergebnisse; die Projektübersicht führt zu Anwendung oder Anleitung und daneben zum Quellcode. Zwei Arbeitsproben zeigen Eingabe, Ergebnis und Gegenprobe. Person: Juri. Projekt: HALVETH. Namenszuordnung. LUCINET Seedspace SCARLET KORRIDOT GG24 Lichtpunkt 1001",
+      "text": "Juri-Halveth.github.io Juri: lokale Software, nachvollziehbare Forschungswerkzeuge und interaktive Lernangebote. Vier Projekte zum direkten Einstieg. Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. Die Portfolio-Startseite zeigt direkt nutzbare Ergebnisse; die Projektübersicht führt zu Anwendung oder Anleitung und daneben zum Quellcode. Zwei Arbeitsproben zeigen Eingabe, Ergebnis und Gegenprobe. Person: Juri. Projekt: HALVETH. Namenszuordnung. NOVA Seedspace SCARLET KORRIDOT GG24 Lichtpunkt 1001",
       "historical": false,
       "editorialState": "CURRENT",
       "primaryNames": [],

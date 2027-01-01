@@ -1,6 +1,6 @@
 {
   "schema": "halveth.public-network.v1",
-  "revision": "b6e0bccb143f2a546c56f8ba0ef28b959736c463826a0004721ffdc2624ad25b",
+  "revision": "24a1b7d9ae53839451491210f2dad5c62124f1e7c811093280c24c9c6f26def1",
   "observedAt": "2026-11-27T15:30:42.210Z",
   "coverage": {
     "mode": "PUBLIC_METADATA_AND_REVIEWED_ENTRY_DESCRIPTIONS",
@@ -65,7 +65,7 @@
   "sources": [
     {
       "path": "data/network-inventory.json",
-      "sha256": "77d2f89bdfac8b20e66300d667df82b3b7a2daf2a94960ce0756cf9010eb3935",
+      "sha256": "80a1dbcd071ab5d77ad217ee783fe80d717296cf6991eb0cc5f5b61a24248e95",
       "role": "CURRENT_PUBLIC_INVENTORY"
     },
     {
@@ -117,7 +117,7 @@
   "search": {
     "json": "search.json",
     "module": "search.mjs",
-    "sha256": "48bd11110821e5ae203a595be0a7ca7a4a857b4fe65b55026406866a526ca647",
+    "sha256": "1b5635540bc2b4c01f7c113b91c892f4b122cceb4cd65d6fbf501aea8845f93a",
     "queryModule": "../../network-search.mjs"
   },
   "repositories": [

@@ -22,7 +22,7 @@ function summarizeReadme(text) {
     .map(plain)
     .filter(value => value.length >= 45 && !/(?:https?:\/\/|@|private|privat|confidential)/i.test(value));
   const excerpt = (paragraphs[0] || 'Public README observed; no suitable short description extracted.').slice(0, 480);
-  const terms = ['LUCINET', 'Seedspace', 'SCARLET', 'KORRIDOT', 'GG24', 'Gitcoin', 'Hypercerts', 'Ethereum', 'Cosmos', 'EVM', 'GTC', 'Leviathan', 'IMBA', 'Doppelacht', 'Lichtpunkt', '1001', 'EVE', 'Oraichain', 'Quellensuche', 'Materialzellen'];
+  const terms = ['NOVA', 'Seedspace', 'SCARLET', 'KORRIDOT', 'GG24', 'Gitcoin', 'Hypercerts', 'Ethereum', 'Cosmos', 'EVM', 'GTC', 'Leviathan', 'IMBA', 'Doppelacht', 'Lichtpunkt', '1001', 'EVE', 'Oraichain', 'Quellensuche', 'Materialzellen'];
   const aliases = terms.filter(term => new RegExp(`(^|[^\\p{L}\\p{N}])${term}([^\\p{L}\\p{N}]|$)`, 'iu').test(text));
   return {excerpt, aliases};
 }
@@ -112,13 +112,14 @@ async function collectInventory({fetchImpl = globalThis.fetch, now = () => new D
       assert(publicBytes.length <= 1048576 && publicBytes.equals(bytes), `Anonymous README bytes differ: ${repo.name}`);
     }
     const text = new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+    const reviewedOnly = repo.name === 'halveth-project0-keeper';
     return {repositoryId: repositoryId(repo.name), githubRepositoryId: repo.id, name: repo.name, fullName: repo.full_name,
       url: repo.html_url, defaultBranch: repo.default_branch, visibility: 'public', fork: repo.fork, archived: repo.archived,
-      description: repo.description || '', homepage: repo.homepage || '', hasPages: repo.has_pages,
+      description: reviewedOnly ? '' : repo.description || '', homepage: repo.homepage || '', hasPages: repo.has_pages,
       createdAt: repo.created_at, updatedAt: repo.updated_at, pushedAt: repo.pushed_at,
       head: {revision: commit.sha, url: `${repo.html_url}/commit/${commit.sha}`, observedAt: headObservedAt, committedAt: commit.commit?.committer?.date || null},
       readme: {status: 'AVAILABLE', path: readme.path, url: `${repo.html_url}/blob/${commit.sha}/${readme.path.split('/').map(encodeURIComponent).join('/')}`, revision: commit.sha,
-        sha256: hash(bytes), bytes: bytes.length, observedAt: now(), ...summarizeReadme(text), mentionedRepositories: mentionedRepositories(text, allowlist)}};
+        sha256: hash(bytes), bytes: bytes.length, observedAt: now(), ...(reviewedOnly ? {excerpt: "[omitted]", aliases: [], excerptOmitted: true} : summarizeReadme(text)), mentionedRepositories: mentionedRepositories(text, allowlist)}};
   });
   repositories.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   return validateInventory({schema: 'halveth.public-network-inventory.v1', owner: OWNER, observedAt: now(), sourceUrl: SOURCE,

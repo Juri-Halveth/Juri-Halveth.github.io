@@ -243,7 +243,7 @@
         "gitBlobSha1": "c6f9dac8629980649f1267c0e031eaff2bca698d",
         "excerpt": "Public HALVETH context: Network search · Portfolio. The shared search covers public repository metadata, reviewed source descriptions and selected public entry points. Its coverage and source dates are stated in the index; dated descriptions are available through the archive selection.",
         "aliases": [
-          "LUCINET"
+          "NOVA"
         ],
         "mentionedRepositories": [
           "Juri-Halveth.github.io"
@@ -370,7 +370,7 @@
         "gitBlobSha1": "9a11111b0f64568d22b0a24b985e3bd6bf5cbfbf",
         "excerpt": "Kleine Werkzeuge. Konkrete Modelle. Nachvollziehbare Prüfungen. Dieses Repository enthält ausgewählte lokale JavaScript- und Python-Bausteine sowie Browserexperimente von Juri im Projekt HALVETH. Eingaben, Grenzen und Gegenproben stehen bei den jeweiligen Modulen.",
         "aliases": [
-          "LUCINET",
+          "NOVA",
           "1001"
         ],
         "mentionedRepositories": [
@@ -433,7 +433,7 @@
       "visibility": "public",
       "fork": false,
       "archived": false,
-      "description": "TRIAD: experimentelle lokale Projektsteuerung mit PowerShell-Werkzeugen und Zustandsdateien für Bestandsaufnahme, Verlauf und Prüfung. Quellprototyp, kein gehosteter Dienst.",
+      "description": "",
       "homepage": "",
       "hasPages": false,
       "createdAt": "2026-09-21T11:10:20Z",
@@ -457,11 +457,12 @@
         "connectorObservedAt": "2026-11-27T15:28:47.000Z",
         "anonymousByteVerifiedAt": "2026-11-27T15:29:52.953Z",
         "gitBlobSha1": "63bb799360bcb1e26dee84bef657b09ade2b9ec3",
-        "excerpt": "PowerShell-Werkzeuge und Zustandsdateien für die experimentelle Steuerung von Bestandsaufnahme, Verlauf und Prüfung. Der aktuelle Quellstand dokumentiert Beobachtung, Kontinuität, Entscheidungen und Prüfungen; ein Handels- oder Ertragsdienst ist darin nicht enthalten.",
+        "excerpt": "[omitted]",
         "aliases": [],
         "mentionedRepositories": [
           "Juri-Halveth.github.io"
-        ]
+        ],
+        "excerptOmitted": true
       }
     },
     {
@@ -803,7 +804,7 @@
         "gitBlobSha1": "051fdc56c6e67fb1aa3c86db06e6d68220fb83ff",
         "excerpt": "Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. HALVETH verbindet diese Arbeiten mit ihren Quellständen und Prüfungen. Python · JavaScript · Windows · browserlokale Anwendungen.",
         "aliases": [
-          "LUCINET",
+          "NOVA",
           "Seedspace",
           "SCARLET",
           "1001"
@@ -855,7 +856,7 @@
         "gitBlobSha1": "411954a2c94b63b455fb35eb101f285dff04a26c",
         "excerpt": "Ich entwickle lokale Werkzeuge, Webanwendungen und interaktive Modelle. Die Portfolio-Startseite zeigt direkt nutzbare Ergebnisse; die Projektübersicht führt zu Anwendung oder Anleitung und daneben zum Quellcode. Zwei Arbeitsproben zeigen Eingabe, Ergebnis und Gegenprobe. Person: Juri. Projekt: HALVETH. Namenszuordnung.",
         "aliases": [
-          "LUCINET",
+          "NOVA",
           "Seedspace",
           "SCARLET",
           "KORRIDOT",
@@ -905,7 +906,7 @@
         "gitBlobSha1": "5b8bb6adfdc30aae3f5d00dbf0d5d95d0f93b13a",
         "excerpt": "Kostenlose Lernplattform mit interaktiven Lektionen und eigenen Lernpfaden. Veröffentlichte Inhalte sind ohne Pflichtkonto oder Kauf direkt zugänglich; bestehende Konten bleiben optional. Ohne Konto liegt der Lernfortschritt im Browser.",
         "aliases": [
-          "Vertragsprojekt"
+          "EVE"
         ],
         "mentionedRepositories": [
           "halveth-forschungslabor",
@@ -974,7 +975,7 @@
       "visibility": "public",
       "fork": false,
       "archived": false,
-      "description": "LUCINET: lokale Quellen wiederfinden, Korrekturen erhalten und Forschung nachvollziehbar fortsetzen. Python-CLI mit Offline-Demo.",
+      "description": "NOVA: lokale Quellen wiederfinden, Korrekturen erhalten und Forschung nachvollziehbar fortsetzen. Python-CLI mit Offline-Demo.",
       "homepage": "https://github.com/Juri-Halveth/lucinet-seedspace",
       "hasPages": true,
       "createdAt": "2026-10-20T13:16:11Z",
@@ -998,9 +999,9 @@
         "connectorObservedAt": "2026-11-27T15:28:47.000Z",
         "anonymousByteVerifiedAt": "2026-11-27T15:29:59.605Z",
         "gitBlobSha1": "c4a3e313ff2493f18c37f15e26b02df1e6f00c2f",
-        "excerpt": "LUCINET ist ein lokales Python-Werkzeug für Menschen, die mit vielen Notizen, Quelltexten und Forschungsständen arbeiten: Es findet Quellen wieder, erhält Korrekturen und schreibt auf, worauf ein Ergebnis beruht und was als Nächstes ansteht.",
+        "excerpt": "NOVA ist ein lokales Python-Werkzeug für Menschen, die mit vielen Notizen, Quelltexten und Forschungsständen arbeiten: Es findet Quellen wieder, erhält Korrekturen und schreibt auf, worauf ein Ergebnis beruht und was als Nächstes ansteht.",
         "aliases": [
-          "LUCINET",
+          "NOVA",
           "Seedspace"
         ],
         "mentionedRepositories": [
